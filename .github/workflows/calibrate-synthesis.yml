@@ -1,0 +1,273 @@
+name: Calibrate synthesis
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: '要校準的集數（兩位數，如 01）'
+        required: true
+        default: '01'
+        type: string
+      upload_cache:
+        description: '合成後是否將該集 cue 快取上傳至 Release 資產'
+        required: true
+        default: true
+        type: boolean
+      cache_release_tag:
+        description: '快取來源與上傳目標的版本 tag（空白代表最新的 vX.Y.Z 版本 tag）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    # Shares one Azure Speech resource (F0 request limit and paid characters) with release.yml.
+    concurrency:
+      group: azure-speech-synthesis
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate inputs and secrets
+        id: context
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EPISODE: ${{ inputs.episode }}
+          UPLOAD_CACHE: ${{ inputs.upload_cache }}
+          INPUT_CACHE_TAG: ${{ inputs.cache_release_tag }}
+          TTS_KEY: ${{ secrets.TTS_KEY }}
+          TTS_REGION: ${{ secrets.TTS_REGION }}
+          BUDGET: ${{ vars.TTS_MONTHLY_CHAR_BUDGET }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
+        run: |
+          set -euo pipefail
+
+          if ! [[ "$EPISODE" =~ ^[0-9]{2}$ ]]; then
+            echo "Input episode must be two digits. Received: $EPISODE" >&2
+            exit 1
+          fi
+
+          HAS_MISSING=false
+
+          if [ -z "$TTS_KEY" ]; then
+            echo "Missing required secret: TTS_KEY" >&2
+            HAS_MISSING=true
+          fi
+
+          if [ -z "$TTS_REGION" ]; then
+            echo "Missing required secret: TTS_REGION" >&2
+            HAS_MISSING=true
+          fi
+
+          if ! [[ "$BUDGET" =~ ^[0-9]+$ ]]; then
+            echo "Repository variable TTS_MONTHLY_CHAR_BUDGET is missing or is not a non-negative integer." >&2
+            HAS_MISSING=true
+          fi
+
+          if ! [[ "$TTS_MAX_REQUESTS_PER_MINUTE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Repository variable TTS_MAX_REQUESTS_PER_MINUTE must be a positive integer. Received: $TTS_MAX_REQUESTS_PER_MINUTE" >&2
+            HAS_MISSING=true
+          fi
+
+          if [ "$HAS_MISSING" = true ]; then
+            exit 1
+          fi
+
+          TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE} - *.xml" | head -n 1)"
+          if [ -z "$TRANSCRIPT" ]; then
+            echo "No transcript found for episode $EPISODE." >&2
+            exit 1
+          fi
+
+          CACHE_TAG="$INPUT_CACHE_TAG"
+          if [ -z "$CACHE_TAG" ]; then
+            CACHE_TAG="$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          fi
+
+          if [ "$UPLOAD_CACHE" = "true" ]; then
+            if [ -z "$CACHE_TAG" ]; then
+              echo "No version tag is available for the cache upload. Set cache_release_tag or disable upload_cache." >&2
+              exit 1
+            fi
+            gh release view "$CACHE_TAG" > /dev/null
+          fi
+
+          echo "transcript=$TRANSCRIPT" >> "$GITHUB_OUTPUT"
+          echo "cache_tag=$CACHE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg and native dependencies
+        run: |
+          set -euo pipefail
+
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg build-essential ca-certificates libasound2-dev libssl-dev wget
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test and publish synthesis tool
+        run: |
+          set -euo pipefail
+
+          dotnet test tests/PodcastSynthesis.Tests -c Release
+          dotnet publish tools/PodcastSynthesis/PodcastSynthesis.csproj -c Release -o artifacts/podcast-synthesis
+
+      - name: Restore existing cue cache
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EPISODE: ${{ inputs.episode }}
+          CACHE_TAG: ${{ steps.context.outputs.cache_tag }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p cue-cache
+
+          if [ -n "$CACHE_TAG" ]; then
+            gh release download "$CACHE_TAG" --pattern "cue-cache-${EPISODE}.*" --dir cue-cache || true
+          fi
+
+          ls -l cue-cache
+
+      - name: Estimate and budget gate
+        env:
+          EPISODE: ${{ inputs.episode }}
+          TRANSCRIPT: ${{ steps.context.outputs.transcript }}
+          BUDGET: ${{ vars.TTS_MONTHLY_CHAR_BUDGET }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
+        run: |
+          set -euo pipefail
+
+          printf '%s\n' "$TRANSCRIPT" > /tmp/calibration_files.txt
+
+          set +e
+          dotnet artifacts/podcast-synthesis/PodcastSynthesis.dll estimate \
+            --input-list /tmp/calibration_files.txt \
+            --cache-dir cue-cache \
+            --budget "$BUDGET" \
+            --max-requests-per-minute "$TTS_MAX_REQUESTS_PER_MINUTE" \
+            --output estimate.json | tee /tmp/estimate.txt
+          ESTIMATE_STATUS=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "### Character estimate (episode $EPISODE)"
+            echo '```'
+            tail -n 4 /tmp/estimate.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$ESTIMATE_STATUS" -ne 0 ]; then
+            echo "estimate exited with code $ESTIMATE_STATUS. No synthesis was started." >&2
+            exit "$ESTIMATE_STATUS"
+          fi
+
+      - name: Synthesize episode
+        id: synthesize
+        timeout-minutes: 90
+        env:
+          SPEECH_KEY: ${{ secrets.TTS_KEY }}
+          SPEECH_REGION: ${{ secrets.TTS_REGION }}
+          TRANSCRIPT: ${{ steps.context.outputs.transcript }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
+        run: |
+          set -uo pipefail
+
+          mkdir -p calibration-out
+          BASENAME="$(basename "${TRANSCRIPT%.xml}")"
+          SYNTH_EXIT=1
+
+          for ATTEMPT in 1 2 3; do
+            echo "Synthesizing $TRANSCRIPT (attempt $ATTEMPT/3)..."
+            dotnet artifacts/podcast-synthesis/PodcastSynthesis.dll synthesize \
+              --input "$TRANSCRIPT" \
+              --mp3 "calibration-out/$BASENAME.mp3" \
+              --vtt "calibration-out/$BASENAME.vtt" \
+              --report calibration-out/report.json \
+              --cache-dir cue-cache \
+              --max-requests-per-minute "$TTS_MAX_REQUESTS_PER_MINUTE"
+            SYNTH_EXIT=$?
+            echo "Synthesis exit code: $SYNTH_EXIT"
+
+            if [ "$SYNTH_EXIT" -ne 1 ] && [ "$SYNTH_EXIT" -ne 4 ]; then
+              break
+            fi
+            sleep 5
+          done
+
+          echo "exit_code=$SYNTH_EXIT" >> "$GITHUB_OUTPUT"
+
+      - name: Upload calibration artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calibration-${{ inputs.episode }}
+          path: |
+            calibration-out/*
+            cue-cache/cue-cache-${{ inputs.episode }}.flac
+            cue-cache/cue-cache-${{ inputs.episode }}.json
+            estimate.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Upload cue cache to release
+        if: always() && inputs.upload_cache
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EPISODE: ${{ inputs.episode }}
+          CACHE_TAG: ${{ steps.context.outputs.cache_tag }}
+        run: |
+          set -euo pipefail
+
+          FLAC="cue-cache/cue-cache-${EPISODE}.flac"
+          INDEX="cue-cache/cue-cache-${EPISODE}.json"
+
+          if [ -z "$CACHE_TAG" ]; then
+            echo "No cache tag was resolved. Nothing to upload."
+            exit 0
+          fi
+
+          if [ -f "$FLAC" ] && [ -f "$INDEX" ]; then
+            gh release upload "$CACHE_TAG" "$FLAC" --clobber
+            gh release upload "$CACHE_TAG" "$INDEX" --clobber
+          else
+            echo "No cue cache files exist for episode $EPISODE. Nothing to upload."
+          fi
+
+      - name: Summarize and set job result
+        if: always()
+        env:
+          SYNTH_EXIT: ${{ steps.synthesize.outputs.exit_code }}
+        run: |
+          set -uo pipefail
+
+          if [ -f calibration-out/report.json ]; then
+            {
+              echo "### Calibration result"
+              echo
+              echo "Synthesis exit code: ${SYNTH_EXIT:-unknown}"
+              echo
+              echo "| Gate | Status | Measured | Threshold | Worst cue |"
+              echo "| --- | --- | --- | --- | --- |"
+              jq -r '(.gates // {}) | to_entries[] | "| \(.key) | \(.value.status) | \(.value.measured) | \(.value.threshold) | \(.value.worstCueIndex) |"' calibration-out/report.json
+              echo
+              jq -r '"Characters: estimatedAll=\(.characters.estimatedAll) estimatedAzure=\(.characters.estimatedAzure) azureRequests=\(.characters.azureRequests) cacheHits=\(.characters.cacheHits)"' calibration-out/report.json
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ -z "${SYNTH_EXIT:-}" ]; then
+            echo "::error::Synthesis did not run."
+            exit 1
+          fi
+
+          exit "$SYNTH_EXIT"

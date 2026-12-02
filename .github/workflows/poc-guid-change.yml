@@ -1,0 +1,50 @@
+name: YouTube GUID PoC
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode number
+        required: true
+        default: '30'
+        type: string
+      suffix:
+        description: GUID suffix
+        required: true
+        default: poc
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare PoC feed
+        shell: pwsh
+        env:
+          EPISODE: ${{ inputs.episode }}
+          SUFFIX: ${{ inputs.suffix }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path pages -Force | Out-Null
+          Invoke-WebRequest 'https://cloudywing.github.io/software-english-podcast/rss.xml' -OutFile pages/rss.xml
+          [xml]$feed = Get-Content -Raw pages/rss.xml
+          $matches = @($feed.rss.channel.item | Where-Object { $_.guid.'#text' -eq "sep-episode-$env:EPISODE" })
+          if ($matches.Count -ne 1) { throw "Expected one matching episode, found $($matches.Count)." }
+          $matches[0].guid.'#text' = "sep-episode-$env:EPISODE-$env:SUFFIX"
+          $matches[0].description = "$($matches[0].description)`ncontent-version: $env:SUFFIX"
+          $feed.Save((Join-Path $PWD 'pages/rss.xml'))
+          Copy-Item feed/cover.png pages/cover.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
