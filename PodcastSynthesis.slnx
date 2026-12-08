@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="tools/PodcastSynthesis/PodcastSynthesis.csproj" />
+  <Project Path="tests/PodcastSynthesis.Tests/PodcastSynthesis.Tests.csproj" />
+</Solution>

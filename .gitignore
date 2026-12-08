@@ -29,6 +29,11 @@ temp/
 !.claude/CLAUDE.md
 !.claude/skills/
 
+bin/
+obj/
+artifacts/
+TestResults/
+
 # ---- 備份與暫存 ----
 *.bak
 *.tmp
