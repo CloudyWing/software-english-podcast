@@ -21,6 +21,7 @@ temp/
 !scripts/Batch-Convert.ps1
 !scripts/Convert-Podcast.ps1
 !scripts/Convert-ChangedEpisodes.ps1
+!scripts/Test-CoverImage.ps1
 !scripts/Select-Episodes.ps1
 !scripts/Get-ReleaseAssetPlan.ps1
 !tests/fixtures/**/*.ps1
