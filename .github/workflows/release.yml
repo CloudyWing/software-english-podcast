@@ -10,6 +10,16 @@ on:
         description: '要重新生成音訊的 tag（如 v1.0.0）'
         required: true
         type: string
+      episodes:
+        description: '只處理指定集數（分批執行），格式如 01-15 或 01,03,07-09；空白代表全部變更集數。指定時不建立 feed 與 Pages'
+        required: false
+        default: ''
+        type: string
+      include_episodes:
+        description: '強制重做指定集數（格式同 episodes），即使逐字稿相對前一版沒有變更；加入本次處理清單，不是分批模式，照常建立 feed 與 Pages。不可與 episodes 同時指定'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -93,6 +103,13 @@ jobs:
   generate-audio:
     needs: [prepare-release]
     runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    # Shares one Azure Speech resource (F0 request limit and paid characters) with calibrate-synthesis.yml.
+    concurrency:
+      group: azure-speech-synthesis
+      cancel-in-progress: false
+    outputs:
+      pages_ready: ${{ steps.pages_ready.outputs.ready }}
 
     steps:
       - name: Checkout
@@ -103,19 +120,54 @@ jobs:
 
       - name: Detect changed transcripts
         id: changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EPISODES: ${{ github.event.inputs.episodes }}
+          INCLUDE_EPISODES: ${{ github.event.inputs.include_episodes }}
         run: |
           set -euo pipefail
+
+          if [ -n "$EPISODES" ] && [ -n "$INCLUDE_EPISODES" ]; then
+            echo "Inputs episodes and include_episodes cannot both be set. Use episodes to run a batch, or include_episodes to redo episodes whose transcripts did not change." >&2
+            exit 1
+          fi
 
           CURRENT_TAG="${{ needs.prepare-release.outputs.tag }}"
           VERSION_TAGS=$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)
           PREV_TAG=$(printf '%s\n' "$VERSION_TAGS" | grep -Fvx "$CURRENT_TAG" | head -n 1 || true)
+          FORCE_ALL=false
+
+          if [ -n "$PREV_TAG" ]; then
+            VTT_COUNT=$(gh release view "$PREV_TAG" --json assets --jq '[.assets[].name | select(endswith(".vtt"))] | length' || echo 0)
+            if [ "$VTT_COUNT" = "0" ]; then
+              echo "Previous release $PREV_TAG has no VTT assets. Synthesizing all transcripts." >&2
+              FORCE_ALL=true
+            fi
+          fi
 
           if [ -z "$PREV_TAG" ]; then
             echo "No previous tag found. Converting all transcripts." >&2
             find transcripts -name "*.xml" | sort > /tmp/changed_files.txt
+          elif [ "$FORCE_ALL" = true ]; then
+            find transcripts -name "*.xml" | sort > /tmp/changed_files.txt
           else
             echo "Comparing ${PREV_TAG}..${CURRENT_TAG}" >&2
             git diff --name-only --diff-filter=ACMR "${PREV_TAG}..${CURRENT_TAG}" -- 'transcripts/*.xml' > /tmp/changed_files.txt
+          fi
+
+          if [ -n "$INCLUDE_EPISODES" ]; then
+            echo "Adding episodes to the change list: $INCLUDE_EPISODES" >&2
+            pwsh scripts/Select-Episodes.ps1 -InputDir transcripts -Episodes "$INCLUDE_EPISODES" -OutputFile /tmp/included_files.txt
+            cat /tmp/changed_files.txt /tmp/included_files.txt | LC_ALL=C sort -u > /tmp/merged_files.txt
+            mv /tmp/merged_files.txt /tmp/changed_files.txt
+          fi
+
+          PARTIAL=false
+          if [ -n "$EPISODES" ]; then
+            echo "Selecting episodes: $EPISODES" >&2
+            pwsh scripts/Select-Episodes.ps1 -ListFile /tmp/changed_files.txt -Episodes "$EPISODES" -OutputFile /tmp/selected_files.txt
+            mv /tmp/selected_files.txt /tmp/changed_files.txt
+            PARTIAL=true
           fi
 
           if [ -s /tmp/changed_files.txt ]; then
@@ -125,6 +177,116 @@ jobs:
           fi
 
           echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
+          echo "force_all=$FORCE_ALL" >> "$GITHUB_OUTPUT"
+          echo "partial=$PARTIAL" >> "$GITHUB_OUTPUT"
+
+      - name: Carry over previous release MP3s
+        id: carry_over
+        # Runs whenever a previous release exists, also when no transcript changed, so the new release holds MP3s before the assemble step.
+        if: steps.changed.outputs.previous_tag != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare-release.outputs.tag }}
+          PREVIOUS_TAG: ${{ steps.changed.outputs.previous_tag }}
+        run: |
+          set -euo pipefail
+
+          CARRY_DIR="/tmp/carry-over"
+          DOWNLOAD_DIR="$CARRY_DIR/download"
+          EXTRACT_DIR="$CARRY_DIR/extracted"
+          ALIGNED_DIR="$CARRY_DIR/aligned"
+
+          rm -rf "$CARRY_DIR"
+          mkdir -p "$DOWNLOAD_DIR" "$EXTRACT_DIR" "$ALIGNED_DIR"
+
+          # The new release must already hold its asset list, otherwise nothing is uploaded and this step fails.
+          gh release view "$TAG" --json assets --jq '.assets[].name' > "$CARRY_DIR/existing-assets.txt"
+
+          gh release download "$PREVIOUS_TAG" --pattern "*.mp3" --dir "$DOWNLOAD_DIR" || true
+          gh release download "$PREVIOUS_TAG" --pattern "software-english-podcast-${PREVIOUS_TAG}-mp3.zip" --dir "$DOWNLOAD_DIR" || true
+
+          PREVIOUS_ARCHIVE="$DOWNLOAD_DIR/software-english-podcast-${PREVIOUS_TAG}-mp3.zip"
+          if [ -f "$PREVIOUS_ARCHIVE" ]; then
+            python3 - "$PREVIOUS_ARCHIVE" "$EXTRACT_DIR" <<'PY' || echo "::warning::Could not extract $PREVIOUS_ARCHIVE. Continuing with the loose MP3 assets."
+          import sys
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive_file = Path(sys.argv[1])
+          output_dir = Path(sys.argv[2])
+
+          with ZipFile(archive_file) as zip_file:
+              zip_file.extractall(output_dir)
+          PY
+          fi
+
+          align_copy() {
+            local source_dir="$1"
+
+            [ -d "$source_dir" ] || return 0
+
+            find "$source_dir" -type f -name "*.mp3" -print0 | while IFS= read -r -d '' FILE; do
+              BASENAME="$(basename "$FILE")"
+              if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
+                EPISODE_NUMBER="${BASH_REMATCH[1]}"
+                TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
+
+                if [ -n "$TRANSCRIPT" ]; then
+                  cp "$FILE" "$ALIGNED_DIR/$(basename "${TRANSCRIPT%.xml}").mp3"
+                fi
+              fi
+            done
+          }
+
+          # Loose MP3 assets first, then the ones extracted from the archive overwrite same-named files.
+          align_copy "$DOWNLOAD_DIR"
+          align_copy "$EXTRACT_DIR"
+
+          UPLOADED=0
+          SKIPPED=0
+          FAILED=0
+
+          # GitHub rewrites asset names (a space becomes a dot), so presence is decided by the shared plan script, not by file name.
+          pwsh -NoProfile -File scripts/Get-ReleaseAssetPlan.ps1 -ExistingAssetsFile "$CARRY_DIR/existing-assets.txt" -LocalDir "$ALIGNED_DIR" -Extension mp3 > "$CARRY_DIR/plan.txt"
+
+          while IFS=$'\t' read -r STATE LABEL; do
+            FILE="$ALIGNED_DIR/$LABEL"
+            # Aligned names start with "Episode NN - ", so the episode number is the two characters after "Episode ".
+            EPISODE_NUMBER="${LABEL:8:2}"
+
+            if [ "$STATE" = "present" ]; then
+              echo "Episode $EPISODE_NUMBER already present"
+              SKIPPED=$((SKIPPED + 1))
+              continue
+            fi
+
+            echo "Uploading $LABEL..."
+            if gh release upload "$TAG" "$FILE#$LABEL" < /dev/null; then
+              UPLOADED=$((UPLOADED + 1))
+            else
+              echo "::warning::Could not upload $LABEL. Continuing with the remaining files."
+              FAILED=$((FAILED + 1))
+            fi
+          done < "$CARRY_DIR/plan.txt"
+
+          MISSING=0
+          while IFS= read -r TRANSCRIPT; do
+            NAME="$(basename "${TRANSCRIPT%.xml}")"
+            if [ ! -f "$ALIGNED_DIR/$NAME.mp3" ]; then
+              echo "The previous release has no MP3 for $NAME"
+              MISSING=$((MISSING + 1))
+            fi
+          done < <(find transcripts -maxdepth 1 -type f -name "Episode *.xml" | sort)
+
+          {
+            echo "### Carry over previous release MP3s"
+            echo
+            echo "- Uploaded: $UPLOADED"
+            echo "- Already present, skipped: $SKIPPED"
+            echo "- Episodes without a previous MP3: $MISSING"
+            echo "- Upload failures: $FAILED"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Validate release inputs
         if: steps.changed.outputs.has_changes == 'true'
@@ -133,10 +295,16 @@ jobs:
           TAG: ${{ needs.prepare-release.outputs.tag }}
           TTS_KEY: ${{ secrets.TTS_KEY }}
           TTS_REGION: ${{ secrets.TTS_REGION }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
         run: |
           set -euo pipefail
 
           HAS_MISSING=false
+
+          if ! [[ "$TTS_MAX_REQUESTS_PER_MINUTE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Repository variable TTS_MAX_REQUESTS_PER_MINUTE must be a positive integer. Received: $TTS_MAX_REQUESTS_PER_MINUTE" >&2
+            HAS_MISSING=true
+          fi
 
           if [ -z "$TTS_KEY" ]; then
             echo "Missing required secret: TTS_KEY" >&2
@@ -154,76 +322,34 @@ jobs:
 
           gh release view "$TAG" > /dev/null
 
-      - name: Convert transcripts to MP3
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Prepare synthesis tool
         if: steps.changed.outputs.has_changes == 'true'
-        id: convert
-        env:
-          TTS_KEY: ${{ secrets.TTS_KEY }}
-          TTS_REGION: ${{ secrets.TTS_REGION }}
         run: |
           set -euo pipefail
 
-          MAX_RETRY=3
-          mkdir -p release-assets
-          > /tmp/success_list.txt
-          > /tmp/failed_list.txt
+          sudo apt-get install -y build-essential ca-certificates libasound2-dev libssl-dev wget
 
-          while IFS= read -r FILE; do
-            [ -z "$FILE" ] && continue
+      - name: Setup .NET SDK
+        if: steps.changed.outputs.has_changes == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
 
-            if [ ! -f "$FILE" ]; then
-              echo "File $FILE does not exist, skipping..."
-              continue
-            fi
-
-            ATTEMPT=0
-            SUCCESS=false
-            OUTPUT_FILE="release-assets/$(basename "${FILE%.xml}.mp3")"
-
-            while [ $ATTEMPT -lt $MAX_RETRY ]; do
-              ATTEMPT=$((ATTEMPT + 1))
-              echo "Converting $FILE (attempt $ATTEMPT/$MAX_RETRY)..."
-
-              if pwsh scripts/Convert-Podcast.ps1 \
-                -InputFile "$FILE" \
-                -ApiKey "$TTS_KEY" \
-                -Region "$TTS_REGION" \
-                -OutputFile "$OUTPUT_FILE"; then
-                SUCCESS=true
-                echo "$OUTPUT_FILE" >> /tmp/success_list.txt
-                break
-              fi
-
-              echo "Retry $ATTEMPT/$MAX_RETRY for $FILE"
-              sleep 5
-            done
-
-            if [ "$SUCCESS" = false ]; then
-              echo "$FILE" >> /tmp/failed_list.txt
-            fi
-          done < /tmp/changed_files.txt
-
-          if [ -s /tmp/success_list.txt ]; then
-            echo "has_success=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_success=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          if [ -s /tmp/failed_list.txt ]; then
-            echo "has_failures=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_failures=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Report failures
-        if: steps.convert.outputs.has_failures == 'true'
+      - name: Test and publish synthesis tool
+        if: steps.changed.outputs.has_changes == 'true'
         run: |
-          echo "❌ The following files failed to convert after 3 retries:"
-          cat /tmp/failed_list.txt
-          exit 1
+          set -euo pipefail
 
-      - name: Assemble complete MP3 release assets
-        if: steps.changed.outputs.has_changes == 'false' || (steps.convert.outputs.has_success == 'true' && steps.convert.outputs.has_failures != 'true')
+          dotnet test tests/PodcastSynthesis.Tests -c Release
+          dotnet publish tools/PodcastSynthesis/PodcastSynthesis.csproj -c Release -o artifacts/podcast-synthesis
+
+      - name: Restore cue cache
+        if: steps.changed.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.prepare-release.outputs.tag }}
@@ -231,16 +357,204 @@ jobs:
         run: |
           set -euo pipefail
 
+          TOOL="artifacts/podcast-synthesis/PodcastSynthesis.dll"
+          PREVIOUS_DIR="cue-cache-previous"
+          CURRENT_DIR="cue-cache-current"
+
+          RESTORED_HASHES="/tmp/cue-cache-from-this-tag.sha256"
+
+          rm -rf cue-cache "$PREVIOUS_DIR" "$CURRENT_DIR" "$RESTORED_HASHES"
+          mkdir -p cue-cache "$PREVIOUS_DIR" "$CURRENT_DIR"
+          : > "$RESTORED_HASHES"
+
+          if [ -n "$PREVIOUS_TAG" ]; then
+            gh release download "$PREVIOUS_TAG" --pattern 'cue-cache-*' --dir "$PREVIOUS_DIR" || true
+          fi
+
+          gh release download "$TAG" --pattern 'cue-cache-*' --dir "$CURRENT_DIR" || true
+
+          # A cue cache is a FLAC and a JSON index that only work as a pair. An interrupted upload can leave this tag's
+          # release with a new FLAC next to an old or missing index, and mixing that with the previous tag's files would
+          # invalidate the whole episode and pay for its cues again. The two sources stay in separate directories, each
+          # episode is verified with the tool's own cache loader, and only a complete pair from one source is copied.
+          dotnet "$TOOL" verify-cache --cache-dir "$CURRENT_DIR" > /tmp/cache-current.txt
+          dotnet "$TOOL" verify-cache --cache-dir "$PREVIOUS_DIR" > /tmp/cache-previous.txt
+
+          EPISODES="$(cat /tmp/cache-current.txt /tmp/cache-previous.txt | awk '{print $1}' | sort -u)"
+          for NUMBER in $EPISODES; do
+            if grep -qx "$NUMBER loaded" /tmp/cache-current.txt; then
+              SOURCE_DIR="$CURRENT_DIR"
+              SOURCE_NAME="$TAG"
+            elif grep -qx "$NUMBER loaded" /tmp/cache-previous.txt; then
+              SOURCE_DIR="$PREVIOUS_DIR"
+              SOURCE_NAME="$PREVIOUS_TAG"
+            else
+              echo "Episode $NUMBER: no complete cue cache pair in $TAG or in the previous release. Its cues will be synthesized again."
+              continue
+            fi
+            cp "$SOURCE_DIR/cue-cache-${NUMBER}.flac" "$SOURCE_DIR/cue-cache-${NUMBER}.json" cue-cache/
+            if [ "$SOURCE_DIR" = "$CURRENT_DIR" ]; then
+              # The pair already sits in this tag's release. Its hashes let the upload step skip it when synthesis leaves it unchanged.
+              (cd cue-cache && sha256sum "cue-cache-${NUMBER}.flac" "cue-cache-${NUMBER}.json") >> "$RESTORED_HASHES"
+            fi
+            echo "Episode $NUMBER: restored the cue cache pair from $SOURCE_NAME."
+          done
+
+          echo "Restored cache files:"
+          ls -l cue-cache
+
+      - name: Estimate and budget gate
+        if: steps.changed.outputs.has_changes == 'true'
+        env:
+          BUDGET: ${{ vars.TTS_MONTHLY_CHAR_BUDGET }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
+        run: |
+          set -euo pipefail
+
+          if ! [[ "$BUDGET" =~ ^[0-9]+$ ]]; then
+            echo "Repository variable TTS_MONTHLY_CHAR_BUDGET is missing or is not a non-negative integer. No synthesis was started." >&2
+            exit 1
+          fi
+
+          set +e
+          dotnet artifacts/podcast-synthesis/PodcastSynthesis.dll estimate \
+            --input-list /tmp/changed_files.txt \
+            --cache-dir cue-cache \
+            --budget "$BUDGET" \
+            --max-requests-per-minute "$TTS_MAX_REQUESTS_PER_MINUTE" \
+            --output estimate.json | tee /tmp/estimate.txt
+          ESTIMATE_STATUS=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "### Character estimate"
+            echo '```'
+            tail -n 4 /tmp/estimate.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$ESTIMATE_STATUS" -ne 0 ]; then
+            echo "estimate exited with code $ESTIMATE_STATUS. No synthesis was started." >&2
+            exit "$ESTIMATE_STATUS"
+          fi
+
+          ESTIMATED_MINUTES="$(jq -r '.total.estimatedMinutes' estimate.json)"
+          if ! [[ "$ESTIMATED_MINUTES" =~ ^[0-9]+$ ]]; then
+            echo "estimate.json has no usable total.estimatedMinutes (value: $ESTIMATED_MINUTES). No synthesis was started." >&2
+            exit 1
+          fi
+
+          if [ "$ESTIMATED_MINUTES" -gt 240 ]; then
+            echo "estimatedMinutes=$ESTIMATED_MINUTES is greater than 240. Split the run into batches with the episodes input. No synthesis was started." >&2
+            exit 1
+          fi
+
+      - name: Convert transcripts to MP3 and VTT
+        if: steps.changed.outputs.has_changes == 'true'
+        id: convert
+        timeout-minutes: 270
+        env:
+          TTS_KEY: ${{ secrets.TTS_KEY }}
+          TTS_REGION: ${{ secrets.TTS_REGION }}
+          TTS_MAX_REQUESTS_PER_MINUTE: ${{ vars.TTS_MAX_REQUESTS_PER_MINUTE || '18' }}
+        run: |
+          set -uo pipefail
+
+          mkdir -p release-assets synthesis-reports
+
+          pwsh scripts/Convert-ChangedEpisodes.ps1 \
+            -ChangedList /tmp/changed_files.txt \
+            -OutputDir release-assets \
+            -CacheDir cue-cache \
+            -ReportDir synthesis-reports \
+            -ToolPath artifacts/podcast-synthesis/PodcastSynthesis.dll \
+            -ResultFile /tmp/batch-result.json
+          echo "Batch script exit code: $?"
+
+          if [ -s /tmp/batch-result.json ]; then
+            if jq -e 'any(.[]; .status == "pass")' /tmp/batch-result.json > /dev/null; then
+              echo "has_success=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "has_success=false" >> "$GITHUB_OUTPUT"
+            fi
+
+            if jq -e 'any(.[]; .status == "failed")' /tmp/batch-result.json > /dev/null; then
+              echo "has_failures=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "has_failures=false" >> "$GITHUB_OUTPUT"
+            fi
+
+            if jq -e 'any(.[]; .status == "gate-failed")' /tmp/batch-result.json > /dev/null; then
+              echo "has_gate_failures=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "has_gate_failures=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "The batch script did not produce a result file." >&2
+            echo "has_success=false" >> "$GITHUB_OUTPUT"
+            echo "has_failures=true" >> "$GITHUB_OUTPUT"
+            echo "has_gate_failures=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Assemble complete release assets
+        if: always() && (steps.changed.outputs.has_changes == 'false' || steps.convert.outcome != 'skipped')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare-release.outputs.tag }}
+          PREVIOUS_TAG: ${{ steps.changed.outputs.previous_tag }}
+          HAS_FAILURES: ${{ steps.convert.outputs.has_failures }}
+          HAS_GATE_FAILURES: ${{ steps.convert.outputs.has_gate_failures }}
+          PARTIAL: ${{ steps.changed.outputs.partial }}
+          CONVERT_OUTCOME: ${{ steps.convert.outcome }}
+        run: |
+          set -euo pipefail
+
           ARCHIVE_DIR="archive-mp3"
+          VTT_DIR="archive-vtt"
           DOWNLOAD_DIR="previous-release-assets"
           PREVIOUS_ARCHIVE_DIR="previous-release-archive"
+          CURRENT_DIR="current-release-assets"
+          PLAN_DIR="/tmp/assemble-plan"
+          GATE_FAILED_DIR="gate-failed-outputs"
+          BATCH_RESULT="/tmp/batch-result.json"
           ARCHIVE_FILE="software-english-podcast-${TAG}-mp3.zip"
 
-          rm -rf "$ARCHIVE_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR"
-          mkdir -p "$ARCHIVE_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" release-assets
+          rm -rf "$ARCHIVE_DIR" "$VTT_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" "$CURRENT_DIR" "$PLAN_DIR" "$GATE_FAILED_DIR"
+          mkdir -p "$ARCHIVE_DIR" "$VTT_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" "$CURRENT_DIR" "$PLAN_DIR" release-assets
+
+          # Cue caches hold already paid synthesis results. Upload them first so they reach the release whatever happens next.
+          # Each episode uploads its FLAC and then its index, so a new index in the release implies that its new FLAC is already there.
+          # A pair restored from this tag whose FLAC and index are both unchanged is not uploaded again, because replacing an
+          # asset deletes it first and an interruption in between would lose cues that this tag already holds.
+          # An interruption between two files leaves a mismatch for one episode at most, which the next restore detects and
+          # replaces with the previous release's pair.
+          RESTORED_HASHES="/tmp/cue-cache-from-this-tag.sha256"
+          for FLAC in cue-cache/cue-cache-*.flac; do
+            [ -e "$FLAC" ] || continue
+            INDEX="${FLAC%.flac}.json"
+            if [ ! -f "$INDEX" ]; then
+              echo "::warning::$FLAC has no index file next to it. It was not uploaded."
+              continue
+            fi
+            FLAC_HASH="$(cd cue-cache && sha256sum "${FLAC#cue-cache/}")"
+            INDEX_HASH="$(cd cue-cache && sha256sum "${INDEX#cue-cache/}")"
+            if [ -f "$RESTORED_HASHES" ] && grep -qxF "$FLAC_HASH" "$RESTORED_HASHES" && grep -qxF "$INDEX_HASH" "$RESTORED_HASHES"; then
+              echo "${FLAC#cue-cache/} and ${INDEX#cue-cache/} are unchanged from the $TAG release. They were not uploaded again."
+              continue
+            fi
+            gh release upload "$TAG" "$FLAC" --clobber
+            gh release upload "$TAG" "$INDEX" --clobber
+          done
+          for INDEX in cue-cache/cue-cache-*.json; do
+            [ -e "$INDEX" ] || continue
+            if [ ! -f "${INDEX%.json}.flac" ]; then
+              echo "::warning::$INDEX has no FLAC file next to it. It was not uploaded."
+            fi
+          done
 
           if [ -n "$PREVIOUS_TAG" ]; then
             gh release download "$PREVIOUS_TAG" --pattern "*.mp3" --dir "$DOWNLOAD_DIR" || true
+            gh release download "$PREVIOUS_TAG" --pattern "*.vtt" --dir "$DOWNLOAD_DIR" || true
             gh release download "$PREVIOUS_TAG" --pattern "software-english-podcast-${PREVIOUS_TAG}-mp3.zip" --dir "$DOWNLOAD_DIR" || true
 
             PREVIOUS_ARCHIVE="$DOWNLOAD_DIR/software-english-podcast-${PREVIOUS_TAG}-mp3.zip"
@@ -259,17 +573,46 @@ jobs:
             fi
           fi
 
-          for SOURCE_DIR in "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" release-assets; do
-            [ -d "$SOURCE_DIR" ] || continue
+          # The assets this release already holds (an earlier run of the same tag) are newer than the previous release's.
+          # The asset list is read once. The download check and the upload decisions below use this same list, and GitHub
+          # rewrites asset names, so assets are matched by the shared plan script, not by file name.
+          gh release view "$TAG" --json assets --jq '.assets[].name' > "$PLAN_DIR/existing-assets.txt"
 
-            find "$SOURCE_DIR" -type f -name "*.mp3" -print0 | while IFS= read -r -d '' MP3; do
-              BASENAME="$(basename "$MP3")"
+          # An asset the release lists must download completely, otherwise the staging directory would mix versions.
+          # An extension the release does not list is skipped. Listing and download use the same case-sensitive match as
+          # the gh download pattern, so an asset such as Bonus.MP3, which the pattern never downloads, is not expected here.
+          for EXTENSION in mp3 vtt; do
+            grep -E -- "\.${EXTENSION}$" "$PLAN_DIR/existing-assets.txt" > "$PLAN_DIR/listed-$EXTENSION.txt" || true
+            if [ -s "$PLAN_DIR/listed-$EXTENSION.txt" ]; then
+              if ! gh release download "$TAG" --pattern "*.${EXTENSION}" --dir "$CURRENT_DIR"; then
+                echo "::error::Could not download the $EXTENSION assets that release $TAG holds. No MP3, VTT or ZIP was uploaded (the cue cache was already uploaded in the first step). Run the workflow again."
+                exit 1
+              fi
+
+              pwsh -NoProfile -File scripts/Get-ReleaseAssetPlan.ps1 -ExistingAssetsFile "$PLAN_DIR/listed-$EXTENSION.txt" -LocalDir "$CURRENT_DIR" -Extension "$EXTENSION" -CheckReleaseAssets > "$PLAN_DIR/downloaded-$EXTENSION.txt"
+              NOT_DOWNLOADED="$(awk -F '\t' '$1 == "missing" { print $2 }' "$PLAN_DIR/downloaded-$EXTENSION.txt" | paste -sd ' ' -)"
+              if [ -n "$NOT_DOWNLOADED" ]; then
+                echo "::error::Release $TAG lists $EXTENSION assets that were not downloaded: $NOT_DOWNLOADED. No MP3, VTT or ZIP was uploaded (the cue cache was already uploaded in the first step). Run the workflow again."
+                exit 1
+              fi
+            fi
+          done
+
+          align_copy() {
+            local source_dir="$1"
+            local extension="$2"
+            local destination_dir="$3"
+
+            [ -d "$source_dir" ] || return 0
+
+            find "$source_dir" -type f -name "*.${extension}" -print0 | while IFS= read -r -d '' FILE; do
+              BASENAME="$(basename "$FILE")"
               if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
                 EPISODE_NUMBER="${BASH_REMATCH[1]}"
                 TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
 
                 if [ -n "$TRANSCRIPT" ]; then
-                  TARGET_NAME="$(basename "${TRANSCRIPT%.xml}.mp3")"
+                  TARGET_NAME="$(basename "${TRANSCRIPT%.xml}.${extension}")"
                 else
                   TARGET_NAME="$BASENAME"
                 fi
@@ -277,17 +620,54 @@ jobs:
                 TARGET_NAME="$BASENAME"
               fi
 
-              cp "$MP3" "$ARCHIVE_DIR/$TARGET_NAME"
+              cp "$FILE" "$destination_dir/$TARGET_NAME"
             done
+          }
+
+          # Previous release assets first, then the assets this release already holds, then this run's passing episodes.
+          # The archives therefore match the assets the release holds, which keeps the MP3, VTT, ZIP, Pages and RSS on one version.
+          for SOURCE_DIR in "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" "$CURRENT_DIR"; do
+            align_copy "$SOURCE_DIR" mp3 "$ARCHIVE_DIR"
+            align_copy "$SOURCE_DIR" vtt "$VTT_DIR"
           done
 
-          while IFS= read -r TRANSCRIPT; do
-            TARGET_MP3="$ARCHIVE_DIR/$(basename "${TRANSCRIPT%.xml}.mp3")"
+          PASS_NAMES=""
+          if [ -f "$BATCH_RESULT" ]; then
+            while IFS= read -r FILE; do
+              BASENAME="$(basename "${FILE%.xml}")"
+              PASS_NAMES+="$BASENAME"$'\n'
+              cp "release-assets/$BASENAME.mp3" "$ARCHIVE_DIR/$BASENAME.mp3"
+              cp "release-assets/$BASENAME.vtt" "$VTT_DIR/$BASENAME.vtt"
+            done < <(jq -r '.[] | select(.status == "pass") | .file' "$BATCH_RESULT")
 
-            if [ ! -f "$TARGET_MP3" ]; then
-              echo "Missing MP3 for transcript: $TRANSCRIPT" >&2
-              exit 1
-            fi
+            # Outputs of episodes that failed a validation gate are kept for inspection only and never replace the previous release assets.
+            while IFS= read -r FILE; do
+              BASENAME="$(basename "${FILE%.xml}")"
+              mkdir -p "$GATE_FAILED_DIR"
+              cp "release-assets/$BASENAME.mp3" "$GATE_FAILED_DIR/" || true
+              cp "release-assets/$BASENAME.vtt" "$GATE_FAILED_DIR/" || true
+            done < <(jq -r '.[] | select(.status == "gate-failed") | .file' "$BATCH_RESULT")
+          fi
+
+          STRICT=true
+          if [ "$HAS_FAILURES" = "true" ] || [ "$HAS_GATE_FAILURES" = "true" ] || [ "$PARTIAL" = "true" ]; then
+            STRICT=false
+          fi
+          if [ "$CONVERT_OUTCOME" != "success" ] && [ "$CONVERT_OUTCOME" != "skipped" ]; then
+            STRICT=false
+          fi
+
+          while IFS= read -r TRANSCRIPT; do
+            NAME="$(basename "${TRANSCRIPT%.xml}")"
+            for REQUIRED in "$ARCHIVE_DIR/$NAME.mp3" "$VTT_DIR/$NAME.vtt"; do
+              if [ ! -f "$REQUIRED" ]; then
+                if [ "$STRICT" = true ]; then
+                  echo "Missing asset for transcript $TRANSCRIPT: $REQUIRED" >&2
+                  exit 1
+                fi
+                echo "::warning::Missing asset for transcript $TRANSCRIPT: $REQUIRED"
+              fi
+            done
           done < <(find transcripts -maxdepth 1 -type f -name "Episode *.xml" | sort)
 
           python3 - "$ARCHIVE_FILE" <<'PY'
@@ -303,20 +683,67 @@ jobs:
                   zip_file.write(mp3, arcname=mp3.name)
           PY
 
-          find "$ARCHIVE_DIR" -maxdepth 1 -type f -name "*.mp3" -print0 | sort -z | while IFS= read -r -d '' MP3; do
-            LABEL="$(basename "$MP3")"
-            echo "Uploading $LABEL..."
-            gh release upload "$TAG" "$MP3#$LABEL" --clobber
+          # Only episodes that passed in this run overwrite release assets. Every other MP3 and VTT is uploaded only when the
+          # release does not hold it yet (taken from the previous release), so an existing asset is never deleted or rolled back.
+          # The decisions use the asset list read before the downloads.
+          pwsh -NoProfile -File scripts/Get-ReleaseAssetPlan.ps1 -ExistingAssetsFile "$PLAN_DIR/existing-assets.txt" -LocalDir "$ARCHIVE_DIR" -Extension mp3 > "$PLAN_DIR/plan-mp3.txt"
+          pwsh -NoProfile -File scripts/Get-ReleaseAssetPlan.ps1 -ExistingAssetsFile "$PLAN_DIR/existing-assets.txt" -LocalDir "$VTT_DIR" -Extension vtt > "$PLAN_DIR/plan-vtt.txt"
+
+          # Assets the release does not hold yet are added without overwriting anything.
+          for EXTENSION in vtt mp3; do
+            if [ "$EXTENSION" = "mp3" ]; then DIRECTORY="$ARCHIVE_DIR"; else DIRECTORY="$VTT_DIR"; fi
+
+            while IFS=$'\t' read -r STATE LABEL; do
+              if grep -Fxq -- "${LABEL%.$EXTENSION}" <<< "$PASS_NAMES"; then
+                continue
+              elif [ "$STATE" = "present" ]; then
+                echo "Keeping existing $LABEL"
+              else
+                echo "Uploading $LABEL (not in the release yet)..."
+                gh release upload "$TAG" "$DIRECTORY/$LABEL#$LABEL" < /dev/null
+              fi
+            done < "$PLAN_DIR/plan-$EXTENSION.txt"
+          done
+
+          # Episodes that passed in this run replace their VTT and MP3 as a pair, VTT first. When one upload fails the job
+          # stops at once, so the release never goes on to publish a ZIP, feed or Pages built from a half replaced pair.
+          mapfile -t PASS_LIST < <(printf '%s' "$PASS_NAMES" | sed '/^$/d')
+          for INDEX in "${!PASS_LIST[@]}"; do
+            NAME="${PASS_LIST[$INDEX]}"
+
+            for EXTENSION in vtt mp3; do
+              if [ "$EXTENSION" = "mp3" ]; then DIRECTORY="$ARCHIVE_DIR"; else DIRECTORY="$VTT_DIR"; fi
+
+              echo "Uploading $NAME.$EXTENSION (replaced in this run)..."
+              if ! gh release upload "$TAG" "$DIRECTORY/$NAME.$EXTENSION#$NAME.$EXTENSION" --clobber < /dev/null; then
+                REDO=""
+                for REMAINING in "${PASS_LIST[@]:$INDEX}"; do
+                  if [[ "$REMAINING" =~ ^Episode\ ([0-9]{2})\  ]]; then REDO+="${BASH_REMATCH[1]},"; else REDO+="$REMAINING,"; fi
+                done
+                REDO="${REDO%,}"
+
+                # A batch run (episodes input) is redone with the same input. include_episodes would add every changed episode.
+                if [ "$PARTIAL" = "true" ]; then REDO_INPUT="episodes"; else REDO_INPUT="include_episodes"; fi
+
+                {
+                  echo "## Release assets are not consistent"
+                  echo
+                  echo "The upload of \`$NAME.$EXTENSION\` failed. The release may now hold a mix of new and previous assets for this episode (for example a new VTT with the previous MP3), or no MP3 for it at all, because the upload replaces an existing asset by deleting it first. The episodes listed below were not uploaded or may be incomplete."
+                  echo
+                  echo "Episodes to redo: $REDO"
+                  echo
+                  echo "Run the workflow again with \`$REDO_INPUT=$REDO\` for tag $TAG. The cue cache is already uploaded, so cached cues are not charged again when the cache restores completely."
+                } >> "$GITHUB_STEP_SUMMARY"
+                echo "::error::Upload of $NAME.$EXTENSION failed, so the release may hold mismatched or missing assets. Run again with $REDO_INPUT=$REDO for tag $TAG."
+                exit 1
+              fi
+            done
           done
 
           gh release upload "$TAG" "$ARCHIVE_FILE#Software English Podcast ${TAG} MP3.zip" --clobber
 
-      - name: Install ffmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-
       - name: Build podcast feed
+        if: steps.convert.outputs.has_failures != 'true' && steps.convert.outputs.has_gate_failures != 'true' && steps.changed.outputs.partial != 'true'
         env:
           FEED_OWNER_EMAIL: ${{ vars.FEED_OWNER_EMAIL }}
         run: |
@@ -327,11 +754,13 @@ jobs:
             exit 1
           fi
 
-          mkdir -p pages
+          mkdir -p pages/captions
           cp feed/cover.png pages/cover.png
           pwsh scripts/Build-Feed.ps1 \
             -TranscriptDir transcripts \
             -Mp3Dir archive-mp3 \
+            -VttDir archive-vtt \
+            -CaptionOutputDir pages/captions \
             -OutputFile pages/rss.xml \
             -RepoOwner "${{ github.repository_owner }}" \
             -RepoName "${{ github.event.repository.name }}" \
@@ -339,12 +768,70 @@ jobs:
             -OwnerEmail "$FEED_OWNER_EMAIL"
 
       - name: Upload GitHub Pages artifact
+        id: pages
+        if: steps.convert.outputs.has_failures != 'true' && steps.convert.outputs.has_gate_failures != 'true' && steps.changed.outputs.partial != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages
 
+      - name: Mark pages ready
+        id: pages_ready
+        if: steps.pages.outcome == 'success'
+        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload synthesis reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthesis-reports
+          path: |
+            synthesis-reports/*.report.json
+            /tmp/batch-result.json
+            estimate.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Upload gate-failed outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-failed-outputs
+          path: gate-failed-outputs
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Fail when episodes did not pass
+        if: always() && (steps.convert.outputs.has_failures == 'true' || steps.convert.outputs.has_gate_failures == 'true')
+        run: |
+          set -uo pipefail
+
+          {
+            echo "## Episodes that did not pass"
+            echo
+            echo "| Episode | Exit code | Attempts | Status | Failed gates |"
+            echo "| --- | --- | --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f /tmp/batch-result.json ]; then
+            jq -r '.[] | select(.status != "pass") | [.file, (.exitCode | tostring), (.attempts | tostring), .status, ((.failedGates // []) | if type == "array" then join(",") else tostring end)] | join("|")' /tmp/batch-result.json | while IFS='|' read -r FILE CODE ATTEMPTS STATUS GATES; do
+              REPORT="synthesis-reports/$(basename "${FILE%.xml}").report.json"
+              DETAIL="$GATES"
+              if [ -f "$REPORT" ]; then
+                DETAIL=$(jq -r '[(.gates // {}) | to_entries[] | select(.value.status == "fail") | "\(.key)=\(.value.measured) (threshold \(.value.threshold))"] | join("; ")' "$REPORT")
+              fi
+              echo "| $(basename "$FILE") | $CODE | $ATTEMPTS | $STATUS | ${DETAIL:--} |" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::$(basename "$FILE") ended with status $STATUS (exit code $CODE, $ATTEMPTS attempts)"
+            done
+          else
+            echo "| (no result file) | - | - | failed | - |" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The batch script did not produce a result file."
+          fi
+
+          exit 1
+
   publish-pages:
     needs: [generate-audio]
+    if: needs.generate-audio.outputs.pages_ready == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages

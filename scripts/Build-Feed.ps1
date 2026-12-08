@@ -9,6 +9,13 @@ param(
     [string]$Mp3Dir,
 
     [Parameter(Mandatory)]
+    [ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
+    [string]$VttDir,
+
+    [Parameter(Mandatory)]
+    [string]$CaptionOutputDir,
+
+    [Parameter(Mandatory)]
     [string]$OutputFile,
 
     [Parameter(Mandatory)]
@@ -60,6 +67,26 @@ function Get-ReleaseAssetName {
 
     $normalizedName = [regex]::Replace($FileName, '[^A-Za-z0-9._-]+', '.')
     [regex]::Replace($normalizedName, '\.+', '.')
+}
+
+function Assert-WebVttFile {
+    param(
+        [Parameter(Mandatory)]
+        [string]$VttPath,
+
+        [Parameter(Mandatory)]
+        [string]$EpisodeNumber
+    )
+
+    $text = [System.IO.File]::ReadAllText($VttPath, [System.Text.UTF8Encoding]::new($false)).TrimStart([char]0xFEFF)
+    $firstLine = ($text -split "`n")[0].TrimEnd("`r")
+    if ($firstLine -notmatch '^WEBVTT(\s|$)') {
+        throw "Episode $EpisodeNumber 的 VTT 首行不是 WEBVTT：$VttPath。"
+    }
+
+    if (-not $text.Contains('-->')) {
+        throw "Episode $EpisodeNumber 的 VTT 不含任何 cue：$VttPath。"
+    }
 }
 
 function Get-EpisodeDuration {
@@ -118,6 +145,8 @@ function Get-PublicationDate {
 try {
     $resolvedTranscriptDir = (Resolve-Path -LiteralPath $TranscriptDir).Path
     $resolvedMp3Dir = (Resolve-Path -LiteralPath $Mp3Dir).Path
+    $resolvedVttDir = (Resolve-Path -LiteralPath $VttDir).Path
+    $feedRootUrl = $FeedBaseUrl.TrimEnd('/')
     $repositoryRoot = Invoke-NativeCommand `
         -Command 'git' `
         -Arguments @('-C', $resolvedTranscriptDir, 'rev-parse', '--show-toplevel') `
@@ -139,9 +168,16 @@ try {
             throw "找不到 Episode $episodeNumber 對應的 MP3：$mp3Path。"
         }
 
+        $vttPath = Join-Path $resolvedVttDir "$($transcript.BaseName).vtt"
+        if (-not (Test-Path -LiteralPath $vttPath -PathType Leaf)) {
+            throw "找不到 Episode $episodeNumber 對應的 VTT：$vttPath。"
+        }
+        Assert-WebVttFile -VttPath $vttPath -EpisodeNumber $episodeNumber
+
         $publicationDate = Get-PublicationDate -RepositoryRoot $repositoryRoot -TranscriptPath $transcript.FullName
         $releaseAssetName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).mp3"
         $encodedFileName = [Uri]::EscapeDataString($releaseAssetName)
+        $captionFileName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).vtt"
 
         [pscustomobject]@{
             EpisodeNumber = $episodeNumber
@@ -151,6 +187,9 @@ try {
             Duration = Get-EpisodeDuration -Mp3Path $mp3Path
             EnclosureUrl = "https://github.com/$RepoOwner/$RepoName/releases/latest/download/$encodedFileName"
             EnclosureLength = (Get-Item -LiteralPath $mp3Path).Length
+            VttPath = $vttPath
+            CaptionFileName = $captionFileName
+            CaptionUrl = "$feedRootUrl/captions/" + [Uri]::EscapeDataString($captionFileName)
         }
     }
 
@@ -166,11 +205,17 @@ try {
         $null = New-Item -ItemType Directory -Path $outputDirectory -Force
     }
 
-    $feedRootUrl = $FeedBaseUrl.TrimEnd('/')
+    $resolvedCaptionDir = [System.IO.Path]::GetFullPath($CaptionOutputDir)
+    $null = New-Item -ItemType Directory -Path $resolvedCaptionDir -Force
+    foreach ($episode in $episodes) {
+        Copy-Item -LiteralPath $episode.VttPath -Destination (Join-Path $resolvedCaptionDir $episode.CaptionFileName) -Force
+    }
+
     $feedUrl = "$feedRootUrl/rss.xml"
     $coverUrl = "$feedRootUrl/cover.png"
     $itunesNamespace = 'http://www.itunes.com/dtds/podcast-1.0.dtd'
     $atomNamespace = 'http://www.w3.org/2005/Atom'
+    $podcastNamespace = 'https://podcastindex.org/namespace/1.0'
     $settings = [System.Xml.XmlWriterSettings]::new()
     $settings.Encoding = [System.Text.UTF8Encoding]::new($false)
     $settings.Indent = $true
@@ -184,6 +229,7 @@ try {
         $writer.WriteAttributeString('version', '2.0')
         $writer.WriteAttributeString('xmlns', 'itunes', $null, $itunesNamespace)
         $writer.WriteAttributeString('xmlns', 'atom', $null, $atomNamespace)
+        $writer.WriteAttributeString('xmlns', 'podcast', $null, $podcastNamespace)
         $writer.WriteStartElement('channel')
         $writer.WriteElementString('title', 'Software English Podcast')
         $writer.WriteElementString('description', '工程師技術英語 Podcast，透過中英對話、發音示範與職場情境學習軟體開發詞彙。')
@@ -221,6 +267,11 @@ try {
             $writer.WriteAttributeString('url', $episode.EnclosureUrl)
             $writer.WriteAttributeString('length', $episode.EnclosureLength.ToString([System.Globalization.CultureInfo]::InvariantCulture))
             $writer.WriteAttributeString('type', 'audio/mpeg')
+            $writer.WriteEndElement()
+            $writer.WriteStartElement('podcast', 'transcript', $podcastNamespace)
+            $writer.WriteAttributeString('url', $episode.CaptionUrl)
+            $writer.WriteAttributeString('type', 'text/vtt')
+            $writer.WriteAttributeString('language', 'zh-TW')
             $writer.WriteEndElement()
             $writer.WriteElementString('itunes', 'duration', $itunesNamespace, $episode.Duration)
             $writer.WriteElementString('itunes', 'episode', $itunesNamespace, ([int]$episode.EpisodeNumber).ToString([System.Globalization.CultureInfo]::InvariantCulture))

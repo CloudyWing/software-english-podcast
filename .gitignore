@@ -20,6 +20,10 @@ temp/
 !scripts/Build-Feed.ps1
 !scripts/Batch-Convert.ps1
 !scripts/Convert-Podcast.ps1
+!scripts/Convert-ChangedEpisodes.ps1
+!scripts/Select-Episodes.ps1
+!scripts/Get-ReleaseAssetPlan.ps1
+!tests/fixtures/**/*.ps1
 
 # ---- AI 工具工作目錄 ----
 *local.md
@@ -33,6 +37,7 @@ bin/
 obj/
 artifacts/
 TestResults/
+cue-cache/
 
 # ---- 備份與暫存 ----
 *.bak
