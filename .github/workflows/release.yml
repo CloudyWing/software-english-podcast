@@ -759,6 +759,9 @@ jobs:
 
           mkdir -p pages/captions
           cp feed/cover.png pages/cover.png
+          # The home page and the privacy policy are required by the Google OAuth consent screen in production.
+          cp feed/index.html pages/index.html
+          cp feed/privacy.html pages/privacy.html
           pwsh scripts/Build-Feed.ps1 \
             -TranscriptDir transcripts \
             -Mp3Dir archive-mp3 \
