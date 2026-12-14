@@ -462,14 +462,17 @@ jobs:
 
           mkdir -p release-assets synthesis-reports
 
+          # The shell runs with -e. The batch script returns 1 when an episode did not pass, and the outputs below
+          # must still be written, so the exit code is captured with || instead of ending the step.
+          BATCH_EXIT=0
           pwsh scripts/Convert-ChangedEpisodes.ps1 \
             -ChangedList /tmp/changed_files.txt \
             -OutputDir release-assets \
             -CacheDir cue-cache \
             -ReportDir synthesis-reports \
             -ToolPath artifacts/podcast-synthesis/PodcastSynthesis.dll \
-            -ResultFile /tmp/batch-result.json
-          echo "Batch script exit code: $?"
+            -ResultFile /tmp/batch-result.json || BATCH_EXIT=$?
+          echo "Batch script exit code: $BATCH_EXIT"
 
           if [ -s /tmp/batch-result.json ]; then
             if jq -e 'any(.[]; .status == "pass")' /tmp/batch-result.json > /dev/null; then
@@ -804,6 +807,8 @@ jobs:
         if: always() && (steps.convert.outputs.has_failures == 'true' || steps.convert.outputs.has_gate_failures == 'true')
         run: |
           set -uo pipefail
+          # The summary is best effort. The step must still end with exit 1 at the bottom.
+          set +e
 
           {
             echo "## Episodes that did not pass"

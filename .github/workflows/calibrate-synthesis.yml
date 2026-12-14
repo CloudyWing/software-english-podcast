@@ -189,14 +189,15 @@ jobs:
 
           for ATTEMPT in 1 2 3; do
             echo "Synthesizing $TRANSCRIPT (attempt $ATTEMPT/3)..."
+            # The shell runs with -e, so a non-zero exit code must be captured with || to keep the step going.
+            SYNTH_EXIT=0
             dotnet artifacts/podcast-synthesis/PodcastSynthesis.dll synthesize \
               --input "$TRANSCRIPT" \
               --mp3 "calibration-out/$BASENAME.mp3" \
               --vtt "calibration-out/$BASENAME.vtt" \
               --report calibration-out/report.json \
               --cache-dir cue-cache \
-              --max-requests-per-minute "$TTS_MAX_REQUESTS_PER_MINUTE"
-            SYNTH_EXIT=$?
+              --max-requests-per-minute "$TTS_MAX_REQUESTS_PER_MINUTE" || SYNTH_EXIT=$?
             echo "Synthesis exit code: $SYNTH_EXIT"
 
             if [ "$SYNTH_EXIT" -ne 1 ] && [ "$SYNTH_EXIT" -ne 4 ]; then
@@ -250,6 +251,8 @@ jobs:
           SYNTH_EXIT: ${{ steps.synthesize.outputs.exit_code }}
         run: |
           set -uo pipefail
+          # The summary is best effort. A failing jq must not replace the synthesis exit code below.
+          set +e
 
           if [ -f calibration-out/report.json ]; then
             {
