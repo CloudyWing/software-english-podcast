@@ -53,7 +53,7 @@ public sealed class GateEvaluator {
             double? reportedMs = item.ReportedDuration?.TotalMilliseconds;
             if (!item.FromCache && reportedMs is not null) {
                 a4Applicable = true;
-                a4.Add(Math.Abs(reportedMs.Value - pcmMs), index);
+                a4.Add(Math.Max(0, reportedMs.Value - pcmMs), index);
             }
 
             int start = (int)Math.Min(timing.StartSample * SynthesisThresholds.BytesPerSample, decoded.Length);

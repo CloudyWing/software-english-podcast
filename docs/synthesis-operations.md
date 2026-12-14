@@ -195,16 +195,16 @@ gh workflow run calibrate-synthesis.yml -f episode=01
 
 `gates` 物件含 A1 至 A6，每個閘門有 `status`（`pass`、`warn`、`fail`、`na`）、`measured`、`threshold` 與 `worstCueIndex`。校準時需要的欄位如下。
 
-| 門檻 | 閘門位置 | 逐 cue 量測欄位 | 目前初值 |
+| 門檻 | 閘門位置 | 逐 cue 量測欄位 | 目前門檻 |
 | --- | --- | --- | --- |
-| A3 靜音歸屬 | `gates.A3` | `cues[*].leadingSilenceSamples`、`cues[*].trailingSilenceSamples`，除以 24 為毫秒 | 超過 500 ms 為 `warn`，超過 800 ms 為 `fail` |
-| A4 時長交叉檢查 | `gates.A4` | `cues[*].durationDiffMs`，為 SDK 回報時長與 PCM 換算時長之差 | 20 ms |
+| A3 靜音歸屬 | `gates.A3` | `cues[*].leadingSilenceSamples`、`cues[*].trailingSilenceSamples`，除以 24 為毫秒 | 超過 1500 ms 為 `warn`，超過 2500 ms 為 `fail` |
+| A4 時長交叉檢查 | `gates.A4` | `cues[*].durationDiffMs`，為 SDK 回報時長減 PCM 換算時長 | 只在 PCM 比 SDK 回報時長短超過 20 ms 時為 `fail`；PCM 較長不計 |
 | A5 MP3 接縫 | `gates.A5` | `totals.decodedSampleDiff`，為 MP3 解碼樣本數與總樣本數之差 | 576 樣本 |
-| A6 內容對位 | `gates.A6` | `cues[*].onsetDiffSamples`，為解碼後與原始 PCM 的起音位置差 | 2400 樣本 |
+| A6 內容對位 | `gates.A6` | `cues[*].onsetDiffSamples`，為解碼後與原始 PCM 的起音位置差 | 960 樣本 |
 
 A1 與 A2 由整數樣本數推導，結構上恆成立，不需要校準。A5 已用 `ffprobe` 實測確認，同樣不校準。
 
-快取命中的 cue 沒有 SDK 回報時長，其 `reportedDurationMs` 與 `durationDiffMs` 為 `null`，A4 只統計本次實際合成的 cue。`characters` 區塊含 `estimatedAll`、`estimatedAzure`、`azureRequests` 與 `cacheHits`，`cache` 區塊記錄快取載入狀態與寫入的條目數。
+快取命中的 cue 沒有 SDK 回報時長，其 `reportedDurationMs` 與 `durationDiffMs` 為 `null`，A4 只統計本次實際合成的 cue。短句的 PCM 會被補到最小長度，補白不計入回報時長（此為校準實測觀察，官方文件未明述），所以 PCM 比回報時長長屬正常現象，`gates.A4.measured` 取 `durationDiffMs` 與 0 的較大值。`characters` 區塊含 `estimatedAll`、`estimatedAzure`、`azureRequests` 與 `cacheHits`，`cache` 區塊記錄快取載入狀態與寫入的條目數。
 
 `throttle` 區塊含 `maxRequestsPerMinute` 與 `rateLimitedResponses`。`maxRequestsPerMinute` 是本次生效的每分鐘請求上限，未設定時為 `null`。`rateLimitedResponses` 是本次收到的 429 次數。校準後該值為 0，表示 18 的設定足夠保守。該值大於 0 時，將 `TTS_MAX_REQUESTS_PER_MINUTE` 調低再執行下一批，例如 16。
 

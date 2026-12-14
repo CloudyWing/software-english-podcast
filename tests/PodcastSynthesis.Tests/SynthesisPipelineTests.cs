@@ -72,7 +72,7 @@ public sealed class SynthesisPipelineTests {
     [Test]
     [Category("RequiresFfmpeg")]
     public async Task RunAsync_LongLeadingSilence_KeepsOutputsAndFailsA3Async() {
-        FakeSpeechSynthesisClient client = new() { LeadingSilenceMarker = "Second", LeadingSilenceMs = 900 };
+        FakeSpeechSynthesisClient client = new() { LeadingSilenceMarker = "Second", LeadingSilenceMs = SynthesisThresholds.SilenceFailMs + 100 };
 
         PipelineResult result = await new SynthesisPipeline(client, new FfmpegMp3Encoder())
             .RunAsync(input, mp3, vtt, report, null, CancellationToken.None);
@@ -86,7 +86,7 @@ public sealed class SynthesisPipelineTests {
             Assert.That(json.RootElement.GetProperty("failedGates").EnumerateArray().Select(e => e.GetString()), Is.EqualTo(new[] { "A3" }));
             Assert.That(a3.GetProperty("status").GetString(), Is.EqualTo("fail"));
             Assert.That(a3.GetProperty("worstCueIndex").GetInt32(), Is.EqualTo(2));
-            Assert.That(a3.GetProperty("measured").GetDouble(), Is.GreaterThanOrEqualTo(900));
+            Assert.That(a3.GetProperty("measured").GetDouble(), Is.GreaterThanOrEqualTo(SynthesisThresholds.SilenceFailMs + 100));
         }
     }
 

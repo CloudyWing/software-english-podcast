@@ -10,11 +10,14 @@ namespace PodcastSynthesis.Tests;
 
 public sealed class GateEvaluatorTests {
     private const int Body = 4800;
+    private const int SamplesPerMs = SynthesisThresholds.SampleRate / 1000;
+    private const int WarnSamples = SynthesisThresholds.SilenceWarnMs * SamplesPerMs;
+    private const int FailSamples = SynthesisThresholds.SilenceFailMs * SamplesPerMs;
 
-    [TestCase(12000, GateStatus.Pass)]
-    [TestCase(12001, GateStatus.Warn)]
-    [TestCase(19200, GateStatus.Warn)]
-    [TestCase(19201, GateStatus.Fail)]
+    [TestCase(WarnSamples, GateStatus.Pass)]
+    [TestCase(WarnSamples + 1, GateStatus.Warn)]
+    [TestCase(FailSamples, GateStatus.Warn)]
+    [TestCase(FailSamples + 1, GateStatus.Fail)]
     public void Evaluate_LeadingSilence_ClassifiesA3AtBoundaries(int leadingSamples, GateStatus expected) {
         IReadOnlyList<CueAudio> audio = [Audio(1, leadingSamples, Body, 100)];
 
@@ -23,9 +26,13 @@ public sealed class GateEvaluatorTests {
         Assert.That(a3.Status, Is.EqualTo(expected));
     }
 
-    [TestCase(20.0, GateStatus.Pass)]
-    [TestCase(20.5, GateStatus.Fail)]
-    public void Evaluate_ReportedDurationOffset_ClassifiesA4AtBoundary(double offsetMs, GateStatus expected) {
+    [TestCase(SynthesisThresholds.DurationToleranceMs, GateStatus.Pass)]
+    [TestCase(SynthesisThresholds.DurationToleranceMs + 0.5, GateStatus.Fail)]
+    [TestCase(SynthesisThresholds.DurationToleranceMs + 1, GateStatus.Fail)]
+    [TestCase(-995.0, GateStatus.Pass)]
+    [TestCase(-SynthesisThresholds.DurationToleranceMs, GateStatus.Pass)]
+    [TestCase(-(SynthesisThresholds.DurationToleranceMs + 1), GateStatus.Pass)]
+    public void Evaluate_ReportedDurationOffset_ClassifiesA4OnlyWhenPcmIsShorter(double offsetMs, GateStatus expected) {
         IReadOnlyList<CueAudio> audio = [Audio(1, 100, Body, 100, offsetMs)];
 
         GateResult a4 = Evaluate(audio, Concat(audio)).Gates.Single(gate => gate.GateId == "A4");
@@ -49,8 +56,8 @@ public sealed class GateEvaluatorTests {
         Assert.That(a5.Status, Is.EqualTo(expected));
     }
 
-    [TestCase(2400, GateStatus.Pass)]
-    [TestCase(2401, GateStatus.Fail)]
+    [TestCase(SynthesisThresholds.OnsetToleranceSamples, GateStatus.Pass)]
+    [TestCase(SynthesisThresholds.OnsetToleranceSamples + 1, GateStatus.Fail)]
     public void Evaluate_OnsetShift_ClassifiesA6AtBoundaries(int shiftSamples, GateStatus expected) {
         IReadOnlyList<CueAudio> audio = [Audio(1, 100, Body, 100)];
         byte[] decoded = new byte[shiftSamples * 2].Concat(Concat(audio)).ToArray();
@@ -95,8 +102,8 @@ public sealed class GateEvaluatorTests {
 
     [Test]
     public void Evaluate_MultipleViolations_ReportsEveryGate() {
-        IReadOnlyList<CueAudio> audio = [Audio(1, 25000, Body, 100, 80)];
-        byte[] decoded = new byte[6000 * 2].Concat(Concat(audio)).ToArray();
+        IReadOnlyList<CueAudio> audio = [Audio(1, FailSamples + SamplesPerMs, Body, 100, SynthesisThresholds.DurationToleranceMs + 60)];
+        byte[] decoded = new byte[(SynthesisThresholds.OnsetToleranceSamples + 1000) * 2].Concat(Concat(audio)).ToArray();
 
         GateEvaluation evaluation = Evaluate(audio, decoded);
 
