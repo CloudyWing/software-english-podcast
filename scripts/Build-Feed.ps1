@@ -69,6 +69,29 @@ function Get-ReleaseAssetName {
     [regex]::Replace($normalizedName, '\.+', '.')
 }
 
+function Get-ContentVersion {
+    param(
+        [Parameter(Mandatory)]
+        [string]$TranscriptPath
+    )
+
+    $bytes = [System.IO.File]::ReadAllBytes($TranscriptPath)
+    $start = 0
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+        $start = 3
+    }
+
+    $normalized = [System.Collections.Generic.List[byte]]::new($bytes.Length)
+    for ($i = $start; $i -lt $bytes.Length; $i++) {
+        if ($bytes[$i] -ne 0x0D) {
+            $normalized.Add($bytes[$i])
+        }
+    }
+
+    $hash = [System.Security.Cryptography.SHA256]::HashData($normalized.ToArray())
+    [System.BitConverter]::ToString($hash).Replace('-', '').ToLowerInvariant().Substring(0, 8)
+}
+
 function Assert-WebVttFile {
     param(
         [Parameter(Mandatory)]
@@ -174,6 +197,7 @@ try {
         }
         Assert-WebVttFile -VttPath $vttPath -EpisodeNumber $episodeNumber
 
+        $contentVersion = Get-ContentVersion -TranscriptPath $transcript.FullName
         $publicationDate = Get-PublicationDate -RepositoryRoot $repositoryRoot -TranscriptPath $transcript.FullName
         $releaseAssetName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).mp3"
         $encodedFileName = [Uri]::EscapeDataString($releaseAssetName)
@@ -182,7 +206,8 @@ try {
         [pscustomobject]@{
             EpisodeNumber = $episodeNumber
             Title = $transcript.BaseName
-            Guid = "sep-episode-$episodeNumber"
+            ContentVersion = $contentVersion
+            Guid = "sep-episode-$episodeNumber-$contentVersion"
             PublicationDate = $publicationDate
             Duration = Get-EpisodeDuration -Mp3Path $mp3Path
             EnclosureUrl = "https://github.com/$RepoOwner/$RepoName/releases/latest/download/$encodedFileName"
@@ -257,7 +282,7 @@ try {
         foreach ($episode in ($episodes | Sort-Object PublicationDate -Descending)) {
             $writer.WriteStartElement('item')
             $writer.WriteElementString('title', $episode.Title)
-            $writer.WriteElementString('description', $episode.Title)
+            $writer.WriteElementString('description', "$($episode.Title)`ncontent-version: $($episode.ContentVersion)")
             $writer.WriteStartElement('guid')
             $writer.WriteAttributeString('isPermaLink', 'false')
             $writer.WriteString($episode.Guid)
