@@ -73,9 +73,9 @@ gh run list --workflow calibrate-synthesis.yml --status queued
 
 ## 分批執行
 
-以 18 個請求每分鐘計算，30 集全部合成約需 4,716 個請求，節流下限為 262 分鐘（依撰寫時的內容估算）。`release.yml` 的 job 上限為 330 分鐘，合成步驟上限為 270 分鐘，且估算步驟在預估時間大於 240 分鐘時拒絕執行，因此第一批 30 集拆成兩次執行。
+以 18 個請求每分鐘計算，30 集全部合成的節流時間超過 240 分鐘，目前的請求數與分鐘數以下方的 `estimate` 命令取得。`release.yml` 的 job 上限為 330 分鐘，合成步驟上限為 270 分鐘，且估算步驟在預估時間大於 240 分鐘時拒絕執行，因此第一批 30 集拆成兩次執行。
 
-`release.yml` 的 `workflow_dispatch` 有 `episodes` 輸入，用來指定本次只處理哪幾集。
+`release.yml` 的 `workflow_dispatch` 有 `episodes` 輸入，用來從本次變更的集數中篩選要處理的集數。逐字稿相對前一版沒有變更的集數要重做時，改用 `include_episodes`（見「強制重做集數」）。
 
 | 寫法 | 範例 | 意義 |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ gh workflow run release.yml -f tag=vX.Y.Z -f include_episodes=05
 
 ### 彙整資產中斷後的修復
 
-`Assemble complete release assets` 步驟以本次 tag Release 現有的資產為基準。步驟開始時先取得該 tag 的資產清單，清單中有 MP3 或 VTT 時，這些資產必須全部下載成功，下載失敗或缺少任何一個時步驟失敗，錯誤訊息列出缺少的檔案，步驟不上傳 MP3、VTT 與 ZIP，快取已在步驟開頭上傳，重跑同一個 tag 即可。清單中沒有某個副檔名的資產時，略過該副檔名的下載，缺少的集數從前一版補齊。清單與下載都區分副檔名的大小寫，副檔名為大寫的資產（例如手動附加的 `Bonus.MP3`）不屬於下載對象，不影響這個步驟的成敗。
+`Assemble complete release assets` 步驟以本次 tag Release 現有的資產為基準。步驟開始時先取得該 tag 的資產清單，清單中有 MP3 或 VTT 時，這些資產必須全部下載成功，下載失敗或缺少任何一個時步驟失敗，錯誤訊息列出缺少的檔案，步驟不上傳 MP3、VTT 與 ZIP，快取已在步驟開頭上傳，重跑同一個 tag 即可。清單中沒有某個副檔名的資產時，略過該副檔名的下載，缺少的集數從前一版補齊。在 Linux runner 上，清單與下載都區分副檔名的大小寫（此行為 GitHub CLI 官方手冊未明述），副檔名為大寫的資產（例如手動附加的 `Bonus.MP3`）不屬於下載對象，不影響這個步驟的成敗。
 
 本輪通過的集數逐集上傳，每集先上傳 VTT，再上傳 MP3。任一上傳失敗時 job 立即失敗，不上傳 ZIP，也不建立 feed 與 Pages。步驟摘要與錯誤標註列出失敗的檔案，以及需要重做的集數（失敗的那一集與尚未上傳的集數）。
 
@@ -167,7 +167,7 @@ RSS 每集的 `pubDate` 依集數決定，第 1 集最新、集數越大越舊�
 
 ## 執行校準
 
-校準 workflow 對單一集執行完整合成，產出 `report.json`，供定案 A3、A4、A6 門檻使用。它使用既有的 `TTS_KEY`、`TTS_REGION` secrets，使用者不需要在本機持有金鑰。
+校準 workflow 對單一集執行完整合成，產出 `report.json`，供日後重新檢視 A3、A4、A6 門檻使用。它使用既有的 `TTS_KEY`、`TTS_REGION` secrets，使用者不需要在本機持有金鑰。
 
 ```powershell
 gh workflow run calibrate-synthesis.yml -f episode=01
@@ -214,7 +214,7 @@ A1 與 A2 由整數樣本數推導，結構上恆成立，不需要校準。A5 �
 
 ## 估算與實際計費比對
 
-校準前後各記錄一次 Azure 入口網站該 Speech 資源的合成字元指標，兩次的差值與 `characters.estimatedAzure` 比較，並記入下表。⚠️ 待確認：指標名稱與更新延遲以 Azure 入口網站實際顯示為準。
+校準前後各記錄一次 Azure 入口網站該 Speech 資源的合成字元指標（指標名稱為 `Synthesized Characters`），兩次的差值與 `characters.estimatedAzure` 比較，並記入下表。⚠️ 待確認：更新延遲以 Azure 入口網站實際顯示為準。
 
 | 日期 | 集數 | `estimatedAzure` | 入口網站差值 | 差異 |
 | --- | --- | --- | --- | --- |
@@ -243,7 +243,14 @@ A1 與 A2 由整數樣本數推導，結構上恆成立，不需要校準。A5 �
 1. 開啟 artifact `synthesis-reports` 中該集的 `report.json`，確認 `failedGates` 與各閘門的 `measured`。
 2. 下載 `gate-failed-outputs`，抽聽第一個、中間與最後一個 cue。播放到 `startMs` 加該 cue 的前導靜音再加 300 ms，聽到的句子應與 VTT 該 cue 的顯示文字相同。`startMs` 前 100 ms 時顯示的應為前一個 cue。
 3. 若量測值屬於可接受的合成特性，依 `report.json` 的實測值決定新門檻，修改 `SynthesisThresholds.cs`。量測值與新門檻的決策紀錄寫在 commit 訊息。
-4. 提交修改，推送新的版本 tag，例如 `vX.Y.Z` 之後的 `vX.Y.(Z+1)`。`release.yml` 以 tag 指向的 commit 取出程式碼，門檻修改發生在原 tag 之後，以 `-f tag=vX.Y.Z` 重跑同一個 tag 仍使用舊門檻，所以需要新 tag。推送新 tag 自動啟動的執行不帶 `episodes` 與 `include_episodes`，行為依前一版 Release 的 VTT 而定。前一版有至少一個 VTT 時，只處理逐字稿相對前一版有變更的集數。沒有變更時不呼叫 Azure。帶入步驟照常執行，新 tag 的 Release 因此有前一版的 MP3。彙整資產時則因未通過的集數缺少 VTT 而失敗，不上傳 VTT 與 ZIP，也不建立 feed 與 Pages，這是預期的結果，Release 要到步驟 5 完成才有這些集數的 VTT。前一版沒有任何 VTT 時（例如前一版 tag 的全部集數都未通過閘門），工作流程把全部逐字稿列入處理，沒有快取的 cue 會呼叫 Azure 並花用額度。額度由預算閘門與預估時間閘門把關，兩者任一未通過時，該次執行在合成之前失敗。要避免這個自動執行花用額度，推送前先將 `TTS_MONTHLY_CHAR_BUDGET` 暫設為 `1`。待呼叫字元數 `callChars` 大於 1 時，預算閘門在合成前以結束碼 6 失敗。`callChars` 為 0（全部 cue 命中快取）時閘門會通過，但合成全部取自快取，不呼叫 Azure。執行步驟 5 之前改回實際預算。
+4. 提交修改，推送新的版本 tag，例如 `vX.Y.Z` 之後的 `vX.Y.(Z+1)`。`release.yml` 以 tag 指向的 commit 取出程式碼，門檻修改發生在原 tag 之後，以 `-f tag=vX.Y.Z` 重跑同一個 tag 仍使用舊門檻，所以需要新 tag。
+
+   推送新 tag 自動啟動的執行不帶 `episodes` 與 `include_episodes`，行為依前一版 Release 的 VTT 而定。
+
+   - 前一版有至少一個 VTT 時，只處理逐字稿相對前一版有變更的集數。沒有變更時不呼叫 Azure。帶入步驟照常執行，新 tag 的 Release 因此有前一版的 MP3。彙整資產時則因未通過的集數缺少 VTT 而失敗，不上傳 VTT 與 ZIP，也不建立 feed 與 Pages，這是預期的結果，Release 要到步驟 5 完成才有這些集數的 VTT。
+   - 前一版沒有任何 VTT 時（例如前一版 tag 的全部集數都未通過閘門），工作流程把全部逐字稿列入處理，沒有快取的 cue 會呼叫 Azure 並花用額度。額度由預算閘門與預估時間閘門把關，兩者任一未通過時，該次執行在合成之前失敗。
+
+   要避免這個自動執行花用額度，推送前先將 `TTS_MONTHLY_CHAR_BUDGET` 暫設為 `1`。待呼叫字元數 `callChars` 大於 1 時，預算閘門在合成前以結束碼 6 失敗。`callChars` 為 0（全部 cue 命中快取）時閘門會通過，但合成全部取自快取，不呼叫 Azure。執行步驟 5 之前改回實際預算。
 5. 以新 tag 帶入 `include_episodes` 手動執行，指定未通過閘門的集數，說明見「強制重做集數」。工作流程還原前一版 Release 的快取，快取完整命中時已合成的 cue 不再呼叫 Azure，閘門以新門檻重新評估。快取缺件、下載不完整或驗證失敗時，缺少的 cue 會重新合成並花用額度，估算步驟摘要的 `callChars` 可事先確認。其餘集數沿用前一版 Release 的 MP3 與 VTT，缺 MP3 或 VTT 的集數需一併列入。
 
    ```powershell
@@ -272,7 +279,7 @@ dotnet run --project tools/PodcastSynthesis -c Release -- verify-cache --cache-d
 
 下列項目屬於凍結範圍，自第一次將快取上傳至 Release 起不得改動。
 
-- 切句規則 R1 至 R9。
+- 工具將 Episode XML 切成 cue 的規則（`tools/PodcastSynthesis/Cues/` 的切句邏輯）。
 - `SsmlCueBuilder` 的輸出，以及 `voice`、`mstts:express-as`、`prosody`、`lang` 屬性的沿用方式。
 - 輸出格式 `Raw24Khz16BitMonoPcm`。
 
@@ -287,10 +294,10 @@ dotnet run --project tools/PodcastSynthesis -c Release -- verify-cache --cache-d
    - 執行 `estimate --input-dir transcripts --max-requests-per-minute 18 --output estimate-all.json`，取得 30 集全量的 `callChars` 與 `estimatedMinutes`。
    - 以 `Select-Episodes.ps1 -InputDir transcripts -Episodes 01-15 -OutputFile first.txt` 與 `-Episodes 16-30 -OutputFile second.txt` 產生兩個清單，各自以 `estimate --input-list` 取得每一次執行的 `callChars` 與 `estimatedMinutes`。
    - 設定 `TTS_MONTHLY_CHAR_BUDGET`，值不小於兩次中較大的 `callChars`，並對照 Azure 剩餘額度。`TTS_MAX_REQUESTS_PER_MINUTE` 不設定即為 18。
-3. 執行 `calibrate-synthesis.yml`，取得 A3、A4、A6 的實測值，並從 `throttle.rateLimitedResponses` 確認 18 的設定足夠保守。依實測值決定門檻後修改 `SynthesisThresholds.cs`，決策紀錄寫在 commit 訊息。校準的快取上傳到前一版 tag 的 Release，第一次執行的第 1 集因此命中快取。
-4. 更換 `feed/cover.png` 並通過 `scripts/Test-CoverImage.ps1`。
-5. 確認 YouTube PoC 結果已記錄。第一批會部署 GitHub Pages，覆蓋 PoC 的暫時內容。PoC 成功時，RSS transcript 與 guid 內容版本的改動需先完成，使同一版 Release 同時帶入新 guid，避免 30 集二次 ingestion。
-6. 合成 workflow 共用同一個 concurrency group，不會並行執行，見「每分鐘請求上限」。同時知悉步驟 8 至步驟 9 之間會出現暫時狀態。部分集數是新的音檔，其餘仍是前一版的音檔，RSS 記錄的 enclosure 長度與新音檔暫時不符，至步驟 9 完成後才一致。
+3. 確認門檻已依第 1 集的校準結果定案（見 `SynthesisThresholds.cs`）。A3 超過 1500 ms 為警告、超過 2500 ms 為失敗；A4 只在 PCM 比回報時長短超過 20 ms 時失敗；A6 為 960 樣本。日後可再執行 `calibrate-synthesis.yml` 重新檢視門檻，並從 `throttle.rateLimitedResponses` 確認 18 的設定足夠保守。校準的快取會上傳到前一版 tag 的 Release。
+4. 以 `scripts/Test-CoverImage.ps1` 確認 `feed/cover.png` 符合規格。
+5. 確認 `Build-Feed.ps1` 產出的 guid 已帶入內容版本。第一批發布會以此 guid 部署 RSS，YouTube 會為各集建立新影片，舊影片由字幕同步刪除。YouTube 依新 guid 建立新影片為本專案實測結果，官方文件未明述。
+6. 合成 workflow 共用同一個 concurrency group，不會並行執行，見「每分鐘請求上限」。同時知悉步驟 8 與步驟 9 之間會出現暫時狀態。部分集數是新的音檔，其餘仍是前一版的音檔，RSS 記錄的 enclosure 長度與新音檔暫時不符，至步驟 9 完成後才一致。
 7. 推送版本 tag。tag 推送自動啟動的 `release.yml` 預期在預算閘門或預估時間閘門失敗（全量的 `estimatedMinutes` 大於 240），不會發出任何合成請求，Azure 資源的合成字元指標不會增加。在這之前，`Carry over previous release MP3s` 會把前一版的全部 MP3 帶入新版 Release。Release 建立之後到帶入完成之前（包含取出程式碼與偵測變更的時間）仍有缺檔期，這段期間 `releases/latest/download` 取得不到 MP3，帶入完成後才取得前一版的音檔。可用下列命令確認帶入結果，預期結果為 30。
 
    ```powershell
@@ -311,6 +318,6 @@ dotnet run --project tools/PodcastSynthesis -c Release -- verify-cache --cache-d
 
 重跑時，`Carry over previous release MP3s` 不會把已被新音檔取代的集數換回前一版。彙整資產也只覆寫本輪通過的集數，Release 上已存在的其他 MP3 與 VTT 不會被刪除或換回前一版。
 
-`TTS_MONTHLY_CHAR_BUDGET` 未設定時，`release.yml` 會在任何合成之前失敗，預估時間大於 240 分鐘，或 `TTS_MAX_REQUESTS_PER_MINUTE` 不是正整數時也是。步驟的順序由本文件規範，不由機制強制。
+`TTS_MONTHLY_CHAR_BUDGET` 未設定、預估時間大於 240 分鐘，或 `TTS_MAX_REQUESTS_PER_MINUTE` 不是正整數時，`release.yml` 會在任何合成之前失敗。步驟的順序由本文件規範，不由機制強制。
 
 不花額度的探針是將 `TTS_MONTHLY_CHAR_BUDGET` 暫設為 `1`，再以 `-f episodes=01-15` 觸發 `release.yml`。預算閘門只在 `callChars` 大於預算時以結束碼 6 失敗，第一批尚無快取，`callChars` 大於 1，因此 job 會在預算閘門失敗，步驟摘要含 `callChars`、`budget` 與 `estimatedMinutes`。若該批全部命中快取（`callChars` 為 0），閘門會通過，合成取自快取而不呼叫 Azure。測試後將變數改回實際預算。
