@@ -1,0 +1,35 @@
+[
+  {
+    "id": "old-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion",
+      "publishedAt": "2026-11-01T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: 35a17653",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "newer-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: 00000000",
+      "publishedAt": "2026-11-25T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  }
+]

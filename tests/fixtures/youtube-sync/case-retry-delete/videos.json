@@ -1,0 +1,24 @@
+[
+  {
+    "id": "old-05",
+    "snippet": {
+      "title": "Episode 05 - Version Control - Advanced Git & Debugging",
+      "description": "Episode 05 - Version Control - Advanced Git & Debugging",
+      "publishedAt": "2026-11-01T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-05",
+    "snippet": {
+      "title": "Episode 05 - Version Control - Advanced Git & Debugging",
+      "description": "Episode 05 - Version Control - Advanced Git & Debugging\ncontent-version: a139b73f",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "cur-01",
+    "snippet": {
+      "title": "Episode 01 - Computer Science Basics - Hardware & Network Protocols",
+      "description": "Episode 01 - Computer Science Basics - Hardware & Network Protocols\ncontent-version: b6f2575e",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-02",
+    "snippet": {
+      "title": "Episode 02 - Computer Science - Algorithms & Data Structures",
+      "description": "Episode 02 - Computer Science - Algorithms & Data Structures\ncontent-version: ae37cfa1",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-03",
+    "snippet": {
+      "title": "Episode 03 - Operation Systems - Linux Terminal & Distributions",
+      "description": "Episode 03 - Operation Systems - Linux Terminal & Distributions\ncontent-version: a4093576",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-04",
+    "snippet": {
+      "title": "Episode 04 - Version Control - Git Basics & Collaboration",
+      "description": "Episode 04 - Version Control - Git Basics & Collaboration\ncontent-version: b16a3b56",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-05",
+    "snippet": {
+      "title": "Episode 05 - Version Control - Advanced Git & Debugging",
+      "description": "Episode 05 - Version Control - Advanced Git & Debugging\ncontent-version: a139b73f",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-06",
+    "snippet": {
+      "title": "Episode 06 - Database - SQL & Structured Data",
+      "description": "Episode 06 - Database - SQL & Structured Data\ncontent-version: 91bb23b6",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-07",
+    "snippet": {
+      "title": "Episode 07 - Database - NoSQL & Modern Data Stack",
+      "description": "Episode 07 - Database - NoSQL & Modern Data Stack\ncontent-version: 1b657b35",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-08",
+    "snippet": {
+      "title": "Episode 08 - Data Engineering - Big Data & Streaming",
+      "description": "Episode 08 - Data Engineering - Big Data & Streaming\ncontent-version: 6dc87d7d",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-09",
+    "snippet": {
+      "title": "Episode 09 - Backend Development - .NET CSharp Basics & OOP",
+      "description": "Episode 09 - Backend Development - .NET CSharp Basics & OOP\ncontent-version: 2df32a68",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-10",
+    "snippet": {
+      "title": "Episode 10 - Backend Development - .NET CSharp Advanced & Architecture",
+      "description": "Episode 10 - Backend Development - .NET CSharp Advanced & Architecture\ncontent-version: 2a8ab44e",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-11",
+    "snippet": {
+      "title": "Episode 11 - Web Development - HTTP Protocols & API Design",
+      "description": "Episode 11 - Web Development - HTTP Protocols & API Design\ncontent-version: b9a07916",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-12",
+    "snippet": {
+      "title": "Episode 12 - Web Development - Frontend Ecosystem & Browsers",
+      "description": "Episode 12 - Web Development - Frontend Ecosystem & Browsers\ncontent-version: 856311ad",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-13",
+    "snippet": {
+      "title": "Episode 13 - UI UX Design - Wireframing & Prototyping",
+      "description": "Episode 13 - UI UX Design - Wireframing & Prototyping\ncontent-version: 4407e65b",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-14",
+    "snippet": {
+      "title": "Episode 14 - Mobile Development - iOS & Android Ecosystem",
+      "description": "Episode 14 - Mobile Development - iOS & Android Ecosystem\ncontent-version: 47e46625",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-15",
+    "snippet": {
+      "title": "Episode 15 - Data Science - Python & Modern AI Technologies",
+      "description": "Episode 15 - Data Science - Python & Modern AI Technologies\ncontent-version: 3e3a8b18",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-16",
+    "snippet": {
+      "title": "Episode 16 - DevOps - CI-CD & Containerization",
+      "description": "Episode 16 - DevOps - CI-CD & Containerization\ncontent-version: cf829381",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-17",
+    "snippet": {
+      "title": "Episode 17 - Quality Assurance - Testing & TDD",
+      "description": "Episode 17 - Quality Assurance - Testing & TDD\ncontent-version: 0ca8d3e6",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-18",
+    "snippet": {
+      "title": "Episode 18 - Cloud Computing - AWS, Azure & Infrastructure",
+      "description": "Episode 18 - Cloud Computing - AWS, Azure & Infrastructure\ncontent-version: fdd0f2e9",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-19",
+    "snippet": {
+      "title": "Episode 19 - Architecture - Design Patterns & Principles",
+      "description": "Episode 19 - Architecture - Design Patterns & Principles\ncontent-version: a8bd1916",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-20",
+    "snippet": {
+      "title": "Episode 20 - Architecture - Distributed Systems & Scalability",
+      "description": "Episode 20 - Architecture - Distributed Systems & Scalability\ncontent-version: e2dca9fd",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-21",
+    "snippet": {
+      "title": "Episode 21 - Microservices - API Gateway & Service Mesh",
+      "description": "Episode 21 - Microservices - API Gateway & Service Mesh\ncontent-version: d109eae5",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-22",
+    "snippet": {
+      "title": "Episode 22 - Web3 - Blockchain & Smart Contracts",
+      "description": "Episode 22 - Web3 - Blockchain & Smart Contracts\ncontent-version: 25fdede4",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-23",
+    "snippet": {
+      "title": "Episode 23 - Security - Threats & Attack Vectors",
+      "description": "Episode 23 - Security - Threats & Attack Vectors\ncontent-version: 93e3e9c1",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-24",
+    "snippet": {
+      "title": "Episode 24 - Security - Defense Mechanisms & Compliance",
+      "description": "Episode 24 - Security - Defense Mechanisms & Compliance\ncontent-version: 9f07d5ab",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-25",
+    "snippet": {
+      "title": "Episode 25 - Developer Tools - IDEs & Communication",
+      "description": "Episode 25 - Developer Tools - IDEs & Communication\ncontent-version: 7e9672cd",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-26",
+    "snippet": {
+      "title": "Episode 26 - Soft Skills - Communication & Problem Solving",
+      "description": "Episode 26 - Soft Skills - Communication & Problem Solving\ncontent-version: 8b82637a",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-27",
+    "snippet": {
+      "title": "Episode 27 - Soft Skills - Meeting Management & Status Updates",
+      "description": "Episode 27 - Soft Skills - Meeting Management & Status Updates\ncontent-version: 751ef294",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-28",
+    "snippet": {
+      "title": "Episode 28 - Project Management - Planning & Design",
+      "description": "Episode 28 - Project Management - Planning & Design\ncontent-version: 3b59e17e",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-29",
+    "snippet": {
+      "title": "Episode 29 - Project Management - Execution & Delivery",
+      "description": "Episode 29 - Project Management - Execution & Delivery\ncontent-version: 01ffc0ec",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: 35a17653",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  }
+]
