@@ -161,6 +161,10 @@ RSS 的音檔連結指向 `releases/latest/download/<檔名>`，而新版 Releas
 
 帶入使兩次執行之間出現暫時狀態。部分集數是新的 MP3，其餘仍是前一版的 MP3，而 Pages 上的 RSS 仍是前一版，其 enclosure 長度與新 MP3 暫時不符，至第二次執行完成後才一致。這是預期中的狀態，不需要處理。
 
+## RSS 集數排序
+
+RSS 每集的 `pubDate` 依集數決定，第 1 集最新、集數越大越舊。修訂內容使 guid 改變時，`pubDate` 不變。YouTube Studio 的 Podcast 設定有「預設影片順序」，依發布日期由新到舊排列時，第 1 集會顯示在最上面。
+
 ## 執行校準
 
 校準 workflow 對單一集執行完整合成，產出 `report.json`，供定案 A3、A4、A6 門檻使用。它使用既有的 `TTS_KEY`、`TTS_REGION` secrets，使用者不需要在本機持有金鑰。

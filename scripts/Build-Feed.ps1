@@ -139,30 +139,23 @@ function Get-EpisodeDuration {
     '{0:D2}:{1:D2}:{2:D2}' -f $totalHours, $duration.Minutes, $duration.Seconds
 }
 
+# pubDate 只由集數決定：以固定基準時間加上依集數遞減的分鐘位移，使第 1 集最新、集數越大越舊。
+# 基準時間必須早於任何實際發布時間；集數為 2 位數，位移最大 99 分鐘。
+$script:EpisodeDateBase = [DateTimeOffset]::new(2026, 8, 1, 0, 0, 0, [TimeSpan]::Zero)
+$script:EpisodeDateOffsetCeiling = 100
+
 function Get-PublicationDate {
     param(
         [Parameter(Mandatory)]
-        [string]$RepositoryRoot,
-
-        [Parameter(Mandatory)]
-        [string]$TranscriptPath
+        [string]$EpisodeNumber
     )
 
-    $relativePath = [System.IO.Path]::GetRelativePath($RepositoryRoot, $TranscriptPath).Replace('\', '/')
-    $commitDate = Invoke-NativeCommand `
-        -Command 'git' `
-        -Arguments @('-C', $RepositoryRoot, 'log', '-1', '--format=%cI', '--', $relativePath) `
-        -FailureMessage "無法取得 transcript 的 Git commit 時間：$relativePath。"
-
-    if ([string]::IsNullOrWhiteSpace($commitDate)) {
-        throw "Git 歷史中找不到 transcript：$relativePath。"
+    $number = [int]$EpisodeNumber
+    if ($number -lt 1 -or $number -ge $script:EpisodeDateOffsetCeiling) {
+        throw "Episode 編號超出 pubDate 支援範圍 1 到 $($script:EpisodeDateOffsetCeiling - 1)：$EpisodeNumber。"
     }
 
-    [DateTimeOffset]::Parse(
-        $commitDate,
-        [System.Globalization.CultureInfo]::InvariantCulture,
-        [System.Globalization.DateTimeStyles]::RoundtripKind
-    )
+    $script:EpisodeDateBase.AddMinutes($script:EpisodeDateOffsetCeiling - $number)
 }
 
 try {
@@ -170,10 +163,6 @@ try {
     $resolvedMp3Dir = (Resolve-Path -LiteralPath $Mp3Dir).Path
     $resolvedVttDir = (Resolve-Path -LiteralPath $VttDir).Path
     $feedRootUrl = $FeedBaseUrl.TrimEnd('/')
-    $repositoryRoot = Invoke-NativeCommand `
-        -Command 'git' `
-        -Arguments @('-C', $resolvedTranscriptDir, 'rev-parse', '--show-toplevel') `
-        -FailureMessage '無法判斷 Git repository 根目錄。'
 
     $transcripts = @(Get-ChildItem -LiteralPath $resolvedTranscriptDir -File -Filter '*.xml' | Sort-Object Name)
     if ($transcripts.Count -ne 30) {
@@ -198,7 +187,7 @@ try {
         Assert-WebVttFile -VttPath $vttPath -EpisodeNumber $episodeNumber
 
         $contentVersion = Get-ContentVersion -TranscriptPath $transcript.FullName
-        $publicationDate = Get-PublicationDate -RepositoryRoot $repositoryRoot -TranscriptPath $transcript.FullName
+        $publicationDate = Get-PublicationDate -EpisodeNumber $episodeNumber
         $releaseAssetName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).mp3"
         $encodedFileName = [Uri]::EscapeDataString($releaseAssetName)
         $captionFileName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).vtt"
