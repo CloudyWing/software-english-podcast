@@ -4,7 +4,7 @@
 
 這是一個為了滿足我個人學習需求而製作的 Side Project。
 
-因為買了單字書卻沒時間看，查發音又很麻煩，所以決定用工程師的方式解決這個問題 —— 自己寫腳本、串 API，生出一個可以陪我通勤的 Podcast。
+因為買了單字書卻沒時間看，查發音又很麻煩，所以決定用工程師的方式解決這個問題，自己寫腳本、串 API，生出一個可以陪我通勤的 Podcast。
 
 目標很簡單：**聽懂關鍵字、矯正台式發音、學會怎麼在工作中使用這些詞。**
 
@@ -22,8 +22,12 @@
 2. **角色 (Voices)**：
    - **曉臻**：中文主持人。由 `zh-TW-HsiaoChenNeural` 飾演。負責引導話題、提供背景脈絡，並替聽眾提出疑問。
    - **Phoebe**：英文技術專家。由 `en-US-PhoebeMultilingualNeural` 飾演。負責發音示範、技術解說，以及職場溝通的情境演練。
-   - **特別調整**：加上了 `Cheerful` 風格，讓她們聽起來像在聊天，而不是機器人唸經。
-3. **自動化 (Scripts)**：寫了 PowerShell 腳本，一鍵把 30 集 SSML 全部轉成 MP3。
+   - **風格標記**：劇本以 `mstts:express-as` 標記 `cheerful` 風格，但兩個語音都不支援此風格，服務端不會套用。語音支援表見 [Microsoft Learn 語音支援表](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)。
+3. **自動化 (Scripts)**：
+   - **合成與字幕**：`PodcastSynthesis`（.NET 工具）以 Azure Speech SDK 逐句合成，整集音訊單次編碼成 MP3，同時產出時間對齊的 WebVTT 字幕。合成結果以句為單位快取，修訂劇本時只重新合成改動的句子。
+   - **額度控管**：CI 的 `release.yml` 與 `calibrate-synthesis.yml` 受 `TTS_MONTHLY_CHAR_BUDGET` 預算閘門限制，超出預算時不會呼叫 Azure。本機執行不受此閘門限制，合成前可先用 `estimate` 離線估算字元數。
+   - **發布**：GitHub Actions 把 MP3、字幕與快取上傳到 Release，並將含字幕連結的 RSS 部署到 GitHub Pages。
+   - **YouTube**：`Sync-YouTubeCaptions` 腳本把字幕上傳到 YouTube 影片，並刪除同一集的舊版影片，設定方式見 [YouTube 字幕同步設定](docs/youtube-setup.md)。
 
 ## 📂 專案結構
 
@@ -31,15 +35,25 @@
 graph TD
     Root[SoftwareEnglishPodcast] --> Transcripts[transcripts/]
     Root --> Scripts[scripts/]
+    Root --> Tools[tools/]
+    Root --> Tests[tests/]
+    Root --> Docs[docs/]
     Root --> Workflows[.github/workflows/]
-    Root --> AgentSkills[.agent/skills/]
+    Root --> AgentSkills[.claude/skills/]
 ```
 
 - **transcripts/**: 每一集的內容 (XML)。
-- **scripts/**: 轉換用的工具程式（本機手動執行）。
+- **scripts/**: 轉換、發布 RSS 與 YouTube 字幕同步用的腳本（轉換腳本可在本機手動執行）。
+- **tools/**: `PodcastSynthesis` 合成工具，輸出 MP3、WebVTT 字幕與合成報告。
+- **tests/**: 合成工具的單元測試，以及腳本測試用的 fixture。
+- **docs/**: 操作文件。
+  - [`synthesis-operations.md`](docs/synthesis-operations.md)：合成、估算、預算、校準與快取。
+  - [`youtube-setup.md`](docs/youtube-setup.md)：YouTube 字幕同步的設定教學。
 - **.github/workflows/**: CI/CD 自動化流程。
-  - `release.yml`：push tag 時建立 GitHub Release，自動轉換變更的 SSML 並上傳 MP3，也支援手動指定 tag 重跑。
-- **.agent/skills/**: AI 技能定義目錄。
+  - `release.yml`：push tag 時建立 GitHub Release，自動合成變更的集數並上傳 MP3、字幕與快取，全部通過後發布 RSS，也支援手動指定 tag 重跑。
+  - `calibrate-synthesis.yml`：手動執行，對單一集合成並產出量測報告，供調整驗證門檻。
+  - `youtube-sync.yml`：每天排程，同步 YouTube 字幕並清理舊版影片。
+- **.claude/skills/**: AI 技能定義目錄。
   - `podcast-episode/`：Episode XML 生成規範。
   - `podcast-vocab/`：詞彙擴充流程規範。
 
@@ -67,21 +81,45 @@ Podcast RSS feed：<https://cloudywing.github.io/software-english-podcast/rss.xm
 
 ### 本機手動執行
 
+需要 .NET SDK 與 `ffmpeg`（需在 `PATH` 中）。
+
 ```powershell
 # 設定 Azure Speech Key
 $env:TTS_KEY = "your_key"
 $env:TTS_REGION = "eastasia"
 
-# 一次轉換所有集數
+# Azure Speech 免費層（F0）每 60 秒只接受 20 個請求，建議限制為 18
+$env:TTS_MAX_REQUESTS_PER_MINUTE = "18"
+
+# 先離線估算字元數，不會呼叫 Azure，也不需要金鑰
+dotnet run --project tools/PodcastSynthesis -c Release -- estimate --input-dir transcripts --max-requests-per-minute 18
+
+# 一次轉換所有集數，MP3、字幕與報告輸出到 assets/，句子快取放在 cue-cache/
 ./scripts/Batch-Convert.ps1
 
 # 或單獨轉換某一集
-./scripts/Convert-Podcast.ps1 -InputFile "transcripts/Episode 01 - ..." -ApiKey $env:TTS_KEY -Region $env:TTS_REGION
+./scripts/Convert-Podcast.ps1 -InputFile "transcripts/Episode 01 - ..." -OutputFile "assets/Episode 01.mp3" -CacheDir cue-cache
 ```
+
+`Convert-Podcast.ps1` 預設用 `dotnet run` 執行 `tools/PodcastSynthesis`；已發布 `PodcastSynthesis.dll` 時，以 `-ToolPath` 指定路徑即可。`-MaxRequestsPerMinute` 參數與 `TTS_MAX_REQUESTS_PER_MINUTE` 環境變數擇一設定每分鐘請求上限，兩者都未設定時不限制。
+
+### GitHub Actions
+
+發布流程使用下列設定。
+
+| 設定 | 類型 | 說明 |
+| --- | --- | --- |
+| `TTS_KEY`、`TTS_REGION` | Secret | Azure Speech 的金鑰與區域 |
+| `TTS_MONTHLY_CHAR_BUDGET` | Variable | 單次執行允許送往 Azure 的字元數上限（非負整數），必須設定，未設定時 `release.yml` 在合成之前失敗 |
+| `TTS_MAX_REQUESTS_PER_MINUTE` | Variable | 每分鐘請求上限，選填，未設定時為 18 |
+| `FEED_OWNER_EMAIL` | Variable | RSS 擁有者的電子郵件，產生 feed 時必填 |
+| `YOUTUBE_CLIENT_ID`、`YOUTUBE_CLIENT_SECRET`、`YOUTUBE_REFRESH_TOKEN` | Secret | YouTube 字幕同步使用，取得方式見 [YouTube 字幕同步設定](docs/youtube-setup.md) |
+
+估算、預算、校準、分批執行與閘門失敗的處理，見 [合成操作手冊](docs/synthesis-operations.md)。
 
 ## 🔗 Reference
 
-- [Speech Synthesis Markup Language (SSML) overview](https://learn.microsoft.com/zh-tw/azure/ai-services/speech-service/speech-synthesis-markup-voice)
+- [Speech Synthesis Markup Language (SSML) overview](https://learn.microsoft.com/zh-tw/azure/ai-services/speech-service/speech-synthesis-markup)
 
 ## ⚠️ Disclaimer
 
