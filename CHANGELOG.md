@@ -1,5 +1,34 @@
 # Changelog
 
+## v3.0.0
+
+### New Features
+
+- 合成時同時產出 WebVTT 字幕。新增 `PodcastSynthesis` 工具（.NET），以 Azure Speech SDK 逐句合成，字幕時間取自實際合成的音訊位置，顯示文字取 SSML `<sub>` 的原文，整集音訊單次編碼成 24kHz MP3，取代原本的逐段 MP3 串接。
+- RSS 每個 item 加入 `<podcast:transcript>`，字幕隨 MP3 上傳到 GitHub Release，並發布到 GitHub Pages。
+- RSS 的 guid 改為 `sep-episode-NN-<內容版本>`，內容版本由逐字稿內容的雜湊決定，item 說明末尾加入 `content-version:` 一行。逐字稿修訂後，該集 guid 改變，YouTube 會依 RSS 建立新影片。
+- 新增 YouTube 字幕同步 workflow `youtube-sync.yml`。每天排程把字幕上傳到各集的當前影片，並刪除同一集的舊版影片，以狀態檔記錄已同步的內容版本，沒有變動的集數不呼叫 YouTube API。設定方式見 `docs/youtube-setup.md`。
+- 以句為單位快取合成結果並增量合成，快取以 FLAC 與索引 JSON 隨 Release 資產保存。修訂劇本時只有改動的句子會呼叫 Azure。
+- 新增合成前的字元數估算（`estimate`），逐集與合計列出待合成字元數，並可扣除快取命中的部分。新增每月預算閘門，單次執行的待合成字元數超過 repo variable `TTS_MONTHLY_CHAR_BUDGET` 時，在呼叫 Azure 之前停止。
+- 新增校準 workflow `calibrate-synthesis.yml`，對單一集合成並上傳量測報告，供調整驗證門檻。
+- 驗證閘門未通過時保留 MP3、字幕與報告，不再刪除已產出的檔案。單一集數失敗不中斷其餘集數，最後彙整列出未通過的集數。
+- 新增每分鐘請求上限，配合 Azure Speech 免費層（F0）每 60 秒 20 個請求的限制。CI 預設為 18，可由 repo variable `TTS_MAX_REQUESTS_PER_MINUTE` 調整，遇到 429 時依節流等待後重試。
+- `release.yml` 新增 `episodes` 輸入，第一批全部集數可拆成兩次執行，並加入預估時間閘門與逾時設定。合成之前先帶入前一版 Release 的 MP3 到新版 Release，縮短分批期間音檔連結取不到檔案的時間。
+- `release.yml` 新增 `include_episodes` 輸入，指定的集數即使逐字稿沒有變更也會重新處理，用於調整門檻後重新評估未通過的集數。
+- 新 Release 建立時不設為 latest，資產彙整完成、Pages 準備部署時才切換，合成期間 RSS 的音檔連結仍指向前一版。重跑非最高版本的 tag 只更新該 tag 的 Release 資產，不切換 latest，也不部署 Pages。
+- Release 資產 `asset-versions.json` 記錄每集 MP3 與字幕的成對版本，上傳中斷造成兩者版本不一致時，下一次彙整會停止並列出要以 `include_episodes` 重做的集數。
+- 句級快取還原時，本 tag 與前一版都沒有完整的快取配對時，往更早的版本回溯，最多 5 個版本，發布與校準共用同一套還原邏輯。
+- 驗證閘門門檻依第 1 集的校準結果定案：靜音超過 1500 ms 警告、超過 2500 ms 失敗；時長交叉檢查只在音訊比 SDK 回報短超過 20 ms 時失敗；MP3 對位容許差為 40 ms。
+- RSS 每集的 `pubDate` 改由集數決定，第 1 集最新、集數越大越舊，修訂內容時位置不變，YouTube 播放清單與 Podcast App 依發布時間排序時為第 1 集到最後一集。
+- GitHub Pages 新增首頁與隱私權政策頁，供 YouTube 字幕同步的 Google OAuth 應用程式發布為正式版。
+- 更換 Podcast 共用封面，並新增 `scripts/Test-CoverImage.ps1` 檢查封面規格。
+- 新增 `docs/synthesis-operations.md`，說明估算、預算、校準、分批執行、閘門失敗與快取的操作。
+
+### BREAKING CHANGES
+
+- 首次發布後，30 集的 RSS guid 同時改變，Podcast App 會將各集視為新的一集，YouTube 會重新建立 30 支影片。YouTube 字幕同步完成後，舊版影片會被刪除，舊影片的觀看紀錄與留言隨之消失。
+- 合成改由 `PodcastSynthesis` 工具執行，`Convert-Podcast.ps1` 不再以 Azure REST 直接合成，原有的字元批次參數隨之移除。
+
 ## v2.2.1 (2026-08-01)
 
 ### Bug Fixes
