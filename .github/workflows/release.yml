@@ -506,6 +506,11 @@ jobs:
           rm -rf "$ARCHIVE_DIR" "$VTT_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" "$CURRENT_DIR" "$PLAN_DIR" "$GATE_FAILED_DIR"
           mkdir -p "$ARCHIVE_DIR" "$VTT_DIR" "$DOWNLOAD_DIR" "$PREVIOUS_ARCHIVE_DIR" "$CURRENT_DIR" "$PLAN_DIR" release-assets
 
+          # Progress of the pair uploads, read by the step Report interrupted run when this step is cancelled or times out.
+          PROGRESS_DIR="/tmp/assemble-progress"
+          rm -rf "$PROGRESS_DIR"
+          mkdir -p "$PROGRESS_DIR"
+
           # Cue caches hold already paid synthesis results. Upload them first so they reach the release whatever happens next.
           # Each episode uploads its FLAC and then its index, so a new index in the release implies that its new FLAC is already there.
           # A pair restored from this tag whose FLAC and index are both unchanged is not uploaded again, because replacing an
@@ -833,6 +838,10 @@ jobs:
               exit 1
             fi
           fi
+
+          if [ "${#PASS_LIST[@]}" -gt 0 ]; then
+            printf '%s\n' "${PASS_LIST[@]}" > "$PROGRESS_DIR/pending.txt"
+          fi
           for INDEX in "${!PASS_LIST[@]}"; do
             NAME="${PASS_LIST[$INDEX]}"
 
@@ -860,12 +869,116 @@ jobs:
                   echo "Run the workflow again with \`$REDO_INPUT=$REDO\` for tag $TAG. The cue cache is already uploaded, so cached cues are not charged again when the cache restores completely."
                 } >> "$GITHUB_STEP_SUMMARY"
                 echo "::error::Upload of $NAME.$EXTENSION failed, so the release may hold mismatched or missing assets. Run again with $REDO_INPUT=$REDO for tag $TAG."
+                : > "$PROGRESS_DIR/summary-written"
                 exit 1
               fi
             done
+
+            echo "$NAME" >> "$PROGRESS_DIR/done.txt"
           done
 
           gh release upload "$TAG" "$ARCHIVE_FILE#Software English Podcast ${TAG} MP3.zip" --clobber
+          : > "$PROGRESS_DIR/complete"
+
+      - name: Report interrupted run
+        # Runs after a cancellation or a timeout too. It reads what the earlier steps left on disk, not step outcomes.
+        if: always()
+        env:
+          TAG: ${{ needs.prepare-release.outputs.tag }}
+          PARTIAL: ${{ steps.changed.outputs.partial }}
+          CONVERT_HAS_FAILURES: ${{ steps.convert.outputs.has_failures }}
+        run: |
+          set -uo pipefail
+          # The summary is best effort and must not change the result of the job.
+          set +e
+
+          PROGRESS_DIR="/tmp/assemble-progress"
+          if [ "$PARTIAL" = "true" ]; then REDO_INPUT="episodes"; else REDO_INPUT="include_episodes"; fi
+
+          # The synthesis step writes its outputs in its last lines. Without them it was cancelled or ran into its time limit.
+          if [ -d synthesis-reports ] && [ -z "$CONVERT_HAS_FAILURES" ] && [ -s /tmp/changed_files.txt ]; then
+            DONE_LIST=""
+            OPEN_LIST=""
+            {
+              echo "## Synthesis did not finish"
+              echo
+              echo "The synthesis step was cancelled or reached its time limit before it listed its results. The MP3 and VTT files of this run were not uploaded."
+              echo
+              echo "| Episode | State |"
+              echo "| --- | --- |"
+            } >> "$GITHUB_STEP_SUMMARY"
+            while IFS= read -r FILE; do
+              BASE="$(basename "${FILE%.xml}")"
+              NUMBER="${BASE:8:2}"
+              REPORT="synthesis-reports/$BASE.report.json"
+              STATUS=""
+              if [ -f "$REPORT" ]; then STATUS="$(jq -r '.status // empty' "$REPORT" 2>/dev/null)"; fi
+              # Only the outcomes that the batch script never repeats count as finished. A report with another status can be the
+              # report of a failed attempt that was being retried (the batch script retries exit codes 1 and 4) when the step ended.
+              case "$STATUS" in
+                pass|gate-failed|encode-failed)
+                  DONE_LIST+="$NUMBER,"
+                  echo "| $BASE | finished (report status $STATUS) |" >> "$GITHUB_STEP_SUMMARY"
+                  ;;
+                "")
+                  OPEN_LIST+="$NUMBER,"
+                  echo "| $BASE | not finished |" >> "$GITHUB_STEP_SUMMARY"
+                  ;;
+                *)
+                  OPEN_LIST+="$NUMBER,"
+                  echo "| $BASE | not finished (an attempt ended with report status $STATUS, so it may have been retried) |" >> "$GITHUB_STEP_SUMMARY"
+                  ;;
+              esac
+            done < /tmp/changed_files.txt
+            DONE_LIST="${DONE_LIST%,}"
+            OPEN_LIST="${OPEN_LIST%,}"
+
+            if [ "$PARTIAL" = "true" ]; then
+              RERUN="the same episodes input (\`episodes=$(sed -E 's#.*/Episode ([0-9]{2}) - .*#\1#' /tmp/changed_files.txt | paste -sd, -)\`)"
+            else
+              RERUN="the same inputs as this run"
+            fi
+            {
+              echo
+              echo "Finished episodes: ${DONE_LIST:--}"
+              echo
+              echo "Episodes not finished: ${OPEN_LIST:--}"
+              echo
+              echo "Run the workflow again for tag $TAG with $RERUN. Cues that were already synthesized are in the cue cache, which the assemble step uploads, so they are not charged again when the cache restores completely."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The synthesis step did not finish. Finished episodes: ${DONE_LIST:--}. Not finished: ${OPEN_LIST:--}. Run the workflow again for tag $TAG with $RERUN."
+          fi
+
+          # The pair uploads of the assemble step list their episodes first and note each finished pair. A step that ended
+          # in between (cancelled, timed out or failed outside the handled upload errors) has no summary of its own.
+          if [ -f "$PROGRESS_DIR/pending.txt" ] && [ ! -f "$PROGRESS_DIR/complete" ] && [ ! -f "$PROGRESS_DIR/summary-written" ]; then
+            REDO=""
+            while IFS= read -r NAME; do
+              if [ -f "$PROGRESS_DIR/done.txt" ] && grep -Fxq -- "$NAME" "$PROGRESS_DIR/done.txt"; then continue; fi
+              if [[ "$NAME" =~ ^Episode\ ([0-9]{2})\  ]]; then REDO+="${BASH_REMATCH[1]},"; else REDO+="$NAME,"; fi
+            done < "$PROGRESS_DIR/pending.txt"
+            REDO="${REDO%,}"
+
+            if [ -n "$REDO" ]; then
+              {
+                echo "## Release assets are not consistent"
+                echo
+                echo "The assemble step ended while it was replacing the MP3 and VTT of the episodes below. The release may hold a mix of new and previous assets for them (for example a new VTT with the previous MP3), or no MP3 for an episode at all, because replacing an asset deletes it first."
+                echo
+                echo "Episodes to redo: $REDO"
+                echo
+                echo "Run the workflow again with \`$REDO_INPUT=$REDO\` for tag $TAG. The cue cache is uploaded before the pairs, so cached cues are not charged again when the cache restores completely."
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::The assemble step ended while it replaced MP3 and VTT pairs. Episodes to redo: $REDO. Run again with $REDO_INPUT=$REDO for tag $TAG."
+            else
+              {
+                echo "## MP3 archive was not uploaded"
+                echo
+                echo "All MP3 and VTT pairs of this run were uploaded, but the assemble step ended before the MP3 archive (ZIP) was uploaded. Run the workflow again for tag $TAG with the same inputs."
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::The assemble step ended before the MP3 archive was uploaded. Run the workflow again for tag $TAG with the same inputs."
+            fi
+          fi
 
       - name: Build podcast feed
         if: steps.convert.outputs.has_failures != 'true' && steps.convert.outputs.has_gate_failures != 'true' && steps.changed.outputs.partial != 'true'

@@ -112,6 +112,8 @@ dotnet run --project tools/PodcastSynthesis -c Release -- estimate --input-list 
 
 逾時設定如下。`release.yml` 的 job 上限為 330 分鐘，合成步驟達 270 分鐘時被取消。取消之後，彙整步驟在 job 的剩餘時間內嘗試上傳快取。合成步驟被取消時不會寫出本輪通過的集數清單，已完成集數的 MP3 與 VTT 不會上傳，只有快取會上傳，重跑時這些集數由快取重新編碼 MP3，不重新合成。剩餘時間等於 330 分鐘減去 270 分鐘，再減去合成之前的步驟（取出程式碼、帶入前一版 MP3、建置、測試與估算）所用的時間，因此不保證有固定長度，job 達到上限時彙整步驟會被中止，快取的上傳也無法保證完成。彙整步驟完成後，已完成集數的快取不會因逾時而遺失。被取消時正在合成的那一集尚未寫入快取，該集已花用的字元可能無法重用，損失上限為一集。校準 workflow 的 job 上限為 120 分鐘，合成步驟為 90 分鐘。
 
+合成步驟被取消或逾時之後，步驟 `Report interrupted run` 讀取各集的 `report.json`，在步驟摘要與錯誤標註列出已完成與未完成的集數，並指示重跑方式。`report.json` 的狀態為 `pass`、`gate-failed` 或 `encode-failed` 的集數視為已完成；合成失敗、沒有報告或報告無法讀取的集數列為未完成，其中可能包含被取消時仍在重試的集數。重跑時以相同輸入執行同一個 tag，分批模式使用相同的 `episodes` 輸入，已合成的 cue 由快取命中，不再計費。job 本身達到 330 分鐘上限而被取消時，這個步驟只有取消後的剩餘時間可用。⚠️ 待確認：job 逾時之後 `always()` 步驟的執行與可用時間，GitHub 官方文件未明述。
+
 ### 強制重做集數
 
 `release.yml` 的 `workflow_dispatch` 另有 `include_episodes` 輸入，格式同 `episodes`。指定的集數會加入本次處理清單，即使其逐字稿相對前一版 tag 沒有變更，與變更清單合併後去除重複。用途是修改門檻或工具之後，讓閘門未通過的集數以新版工具重新評估，流程見「閘門失敗處置」。
@@ -134,6 +136,8 @@ gh workflow run release.yml -f tag=vX.Y.Z -f include_episodes=05
 本輪通過的集數逐集上傳，每集先上傳 VTT，再上傳 MP3。任一上傳失敗時 job 立即失敗，不上傳 ZIP，也不建立 feed 與 Pages。步驟摘要與錯誤標註列出失敗的檔案，以及需要重做的集數（失敗的那一集與尚未上傳的集數）。
 
 上傳失敗時，Release 上該集可能是新版 VTT 搭配前一版 MP3，也可能暫時沒有該集的 MP3，因為覆寫舊檔是先刪除再上傳，上傳失敗時舊檔已被刪除。沒有 MP3 時，`releases/latest/download/<檔名>` 取不到該集音檔，直到重做成功為止。之後的彙整把 Release 現有的檔案視為已發布的現況，不會自動修復這個狀態，所以必須重做該集。以同一個 tag 重做，集數取自步驟摘要的 `Episodes to redo`。一般執行使用 `include_episodes`。
+
+彙整步驟被取消或逾時而在上傳途中結束時，步驟 `Report interrupted run` 依逐集的完成紀錄產生相同內容的摘要，列出尚未完成上傳的集數（被中斷的那一集也在其中）與重跑輸入。所有成對上傳都完成、只有 ZIP 未上傳時，摘要指示以相同輸入重跑。
 
 ```powershell
 gh workflow run release.yml -f tag=vX.Y.Z -f include_episodes=05,06
