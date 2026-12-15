@@ -9,6 +9,13 @@ param(
     [string]$Mp3Dir,
 
     [Parameter(Mandatory)]
+    [ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
+    [string]$VttDir,
+
+    [Parameter(Mandatory)]
+    [string]$CaptionOutputDir,
+
+    [Parameter(Mandatory)]
     [string]$OutputFile,
 
     [Parameter(Mandatory)]
@@ -62,6 +69,49 @@ function Get-ReleaseAssetName {
     [regex]::Replace($normalizedName, '\.+', '.')
 }
 
+function Get-ContentVersion {
+    param(
+        [Parameter(Mandatory)]
+        [string]$TranscriptPath
+    )
+
+    $bytes = [System.IO.File]::ReadAllBytes($TranscriptPath)
+    $start = 0
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+        $start = 3
+    }
+
+    $normalized = [System.Collections.Generic.List[byte]]::new($bytes.Length)
+    for ($i = $start; $i -lt $bytes.Length; $i++) {
+        if ($bytes[$i] -ne 0x0D) {
+            $normalized.Add($bytes[$i])
+        }
+    }
+
+    $hash = [System.Security.Cryptography.SHA256]::HashData($normalized.ToArray())
+    [System.BitConverter]::ToString($hash).Replace('-', '').ToLowerInvariant().Substring(0, 8)
+}
+
+function Assert-WebVttFile {
+    param(
+        [Parameter(Mandatory)]
+        [string]$VttPath,
+
+        [Parameter(Mandatory)]
+        [string]$EpisodeNumber
+    )
+
+    $text = [System.IO.File]::ReadAllText($VttPath, [System.Text.UTF8Encoding]::new($false)).TrimStart([char]0xFEFF)
+    $firstLine = ($text -split "`n")[0].TrimEnd("`r")
+    if ($firstLine -notmatch '^WEBVTT(\s|$)') {
+        throw "Episode $EpisodeNumber 的 VTT 首行不是 WEBVTT：$VttPath。"
+    }
+
+    if (-not $text.Contains('-->')) {
+        throw "Episode $EpisodeNumber 的 VTT 不含任何 cue：$VttPath。"
+    }
+}
+
 function Get-EpisodeDuration {
     param(
         [Parameter(Mandatory)]
@@ -89,39 +139,30 @@ function Get-EpisodeDuration {
     '{0:D2}:{1:D2}:{2:D2}' -f $totalHours, $duration.Minutes, $duration.Seconds
 }
 
+# pubDate 只由集數決定：以固定基準時間加上依集數遞減的分鐘位移，使第 1 集最新、集數越大越舊。
+# 基準時間必須早於任何實際發布時間；集數為 2 位數，位移最大 99 分鐘。
+$script:EpisodeDateBase = [DateTimeOffset]::new(2026, 8, 1, 0, 0, 0, [TimeSpan]::Zero)
+$script:EpisodeDateOffsetCeiling = 100
+
 function Get-PublicationDate {
     param(
         [Parameter(Mandatory)]
-        [string]$RepositoryRoot,
-
-        [Parameter(Mandatory)]
-        [string]$TranscriptPath
+        [string]$EpisodeNumber
     )
 
-    $relativePath = [System.IO.Path]::GetRelativePath($RepositoryRoot, $TranscriptPath).Replace('\', '/')
-    $commitDate = Invoke-NativeCommand `
-        -Command 'git' `
-        -Arguments @('-C', $RepositoryRoot, 'log', '-1', '--format=%cI', '--', $relativePath) `
-        -FailureMessage "無法取得 transcript 的 Git commit 時間：$relativePath。"
-
-    if ([string]::IsNullOrWhiteSpace($commitDate)) {
-        throw "Git 歷史中找不到 transcript：$relativePath。"
+    $number = [int]$EpisodeNumber
+    if ($number -lt 1 -or $number -ge $script:EpisodeDateOffsetCeiling) {
+        throw "Episode 編號超出 pubDate 支援範圍 1 到 $($script:EpisodeDateOffsetCeiling - 1)：$EpisodeNumber。"
     }
 
-    [DateTimeOffset]::Parse(
-        $commitDate,
-        [System.Globalization.CultureInfo]::InvariantCulture,
-        [System.Globalization.DateTimeStyles]::RoundtripKind
-    )
+    $script:EpisodeDateBase.AddMinutes($script:EpisodeDateOffsetCeiling - $number)
 }
 
 try {
     $resolvedTranscriptDir = (Resolve-Path -LiteralPath $TranscriptDir).Path
     $resolvedMp3Dir = (Resolve-Path -LiteralPath $Mp3Dir).Path
-    $repositoryRoot = Invoke-NativeCommand `
-        -Command 'git' `
-        -Arguments @('-C', $resolvedTranscriptDir, 'rev-parse', '--show-toplevel') `
-        -FailureMessage '無法判斷 Git repository 根目錄。'
+    $resolvedVttDir = (Resolve-Path -LiteralPath $VttDir).Path
+    $feedRootUrl = $FeedBaseUrl.TrimEnd('/')
 
     $transcripts = @(Get-ChildItem -LiteralPath $resolvedTranscriptDir -File -Filter '*.xml' | Sort-Object Name)
     if ($transcripts.Count -ne 30) {
@@ -139,18 +180,30 @@ try {
             throw "找不到 Episode $episodeNumber 對應的 MP3：$mp3Path。"
         }
 
-        $publicationDate = Get-PublicationDate -RepositoryRoot $repositoryRoot -TranscriptPath $transcript.FullName
+        $vttPath = Join-Path $resolvedVttDir "$($transcript.BaseName).vtt"
+        if (-not (Test-Path -LiteralPath $vttPath -PathType Leaf)) {
+            throw "找不到 Episode $episodeNumber 對應的 VTT：$vttPath。"
+        }
+        Assert-WebVttFile -VttPath $vttPath -EpisodeNumber $episodeNumber
+
+        $contentVersion = Get-ContentVersion -TranscriptPath $transcript.FullName
+        $publicationDate = Get-PublicationDate -EpisodeNumber $episodeNumber
         $releaseAssetName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).mp3"
         $encodedFileName = [Uri]::EscapeDataString($releaseAssetName)
+        $captionFileName = Get-ReleaseAssetName -FileName "$($transcript.BaseName).vtt"
 
         [pscustomobject]@{
             EpisodeNumber = $episodeNumber
             Title = $transcript.BaseName
-            Guid = "sep-episode-$episodeNumber"
+            ContentVersion = $contentVersion
+            Guid = "sep-episode-$episodeNumber-$contentVersion"
             PublicationDate = $publicationDate
             Duration = Get-EpisodeDuration -Mp3Path $mp3Path
             EnclosureUrl = "https://github.com/$RepoOwner/$RepoName/releases/latest/download/$encodedFileName"
             EnclosureLength = (Get-Item -LiteralPath $mp3Path).Length
+            VttPath = $vttPath
+            CaptionFileName = $captionFileName
+            CaptionUrl = "$feedRootUrl/captions/" + [Uri]::EscapeDataString($captionFileName)
         }
     }
 
@@ -166,11 +219,17 @@ try {
         $null = New-Item -ItemType Directory -Path $outputDirectory -Force
     }
 
-    $feedRootUrl = $FeedBaseUrl.TrimEnd('/')
+    $resolvedCaptionDir = [System.IO.Path]::GetFullPath($CaptionOutputDir)
+    $null = New-Item -ItemType Directory -Path $resolvedCaptionDir -Force
+    foreach ($episode in $episodes) {
+        Copy-Item -LiteralPath $episode.VttPath -Destination (Join-Path $resolvedCaptionDir $episode.CaptionFileName) -Force
+    }
+
     $feedUrl = "$feedRootUrl/rss.xml"
     $coverUrl = "$feedRootUrl/cover.png"
     $itunesNamespace = 'http://www.itunes.com/dtds/podcast-1.0.dtd'
     $atomNamespace = 'http://www.w3.org/2005/Atom'
+    $podcastNamespace = 'https://podcastindex.org/namespace/1.0'
     $settings = [System.Xml.XmlWriterSettings]::new()
     $settings.Encoding = [System.Text.UTF8Encoding]::new($false)
     $settings.Indent = $true
@@ -184,6 +243,7 @@ try {
         $writer.WriteAttributeString('version', '2.0')
         $writer.WriteAttributeString('xmlns', 'itunes', $null, $itunesNamespace)
         $writer.WriteAttributeString('xmlns', 'atom', $null, $atomNamespace)
+        $writer.WriteAttributeString('xmlns', 'podcast', $null, $podcastNamespace)
         $writer.WriteStartElement('channel')
         $writer.WriteElementString('title', 'Software English Podcast')
         $writer.WriteElementString('description', '工程師技術英語 Podcast，透過中英對話、發音示範與職場情境學習軟體開發詞彙。')
@@ -211,7 +271,7 @@ try {
         foreach ($episode in ($episodes | Sort-Object PublicationDate -Descending)) {
             $writer.WriteStartElement('item')
             $writer.WriteElementString('title', $episode.Title)
-            $writer.WriteElementString('description', $episode.Title)
+            $writer.WriteElementString('description', "$($episode.Title)`ncontent-version: $($episode.ContentVersion)")
             $writer.WriteStartElement('guid')
             $writer.WriteAttributeString('isPermaLink', 'false')
             $writer.WriteString($episode.Guid)
@@ -221,6 +281,11 @@ try {
             $writer.WriteAttributeString('url', $episode.EnclosureUrl)
             $writer.WriteAttributeString('length', $episode.EnclosureLength.ToString([System.Globalization.CultureInfo]::InvariantCulture))
             $writer.WriteAttributeString('type', 'audio/mpeg')
+            $writer.WriteEndElement()
+            $writer.WriteStartElement('podcast', 'transcript', $podcastNamespace)
+            $writer.WriteAttributeString('url', $episode.CaptionUrl)
+            $writer.WriteAttributeString('type', 'text/vtt')
+            $writer.WriteAttributeString('language', 'zh-TW')
             $writer.WriteEndElement()
             $writer.WriteElementString('itunes', 'duration', $itunesNamespace, $episode.Duration)
             $writer.WriteElementString('itunes', 'episode', $itunesNamespace, ([int]$episode.EpisodeNumber).ToString([System.Globalization.CultureInfo]::InvariantCulture))

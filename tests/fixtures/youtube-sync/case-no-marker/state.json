@@ -1,0 +1,209 @@
+{
+  "schema": "youtube-sync-state.v1",
+  "updatedAtUtc": "2026-12-01T19:17:00Z",
+  "episodes": {
+    "01": {
+      "contentVersion": "b6f2575e",
+      "videoId": "cur-01",
+      "captionId": "cap-01",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "02": {
+      "contentVersion": "ae37cfa1",
+      "videoId": "cur-02",
+      "captionId": "cap-02",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "03": {
+      "contentVersion": "a4093576",
+      "videoId": "cur-03",
+      "captionId": "cap-03",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "04": {
+      "contentVersion": "b16a3b56",
+      "videoId": "cur-04",
+      "captionId": "cap-04",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "05": {
+      "contentVersion": "a139b73f",
+      "videoId": "cur-05",
+      "captionId": "cap-05",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "06": {
+      "contentVersion": "91bb23b6",
+      "videoId": "cur-06",
+      "captionId": "cap-06",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "07": {
+      "contentVersion": "1b657b35",
+      "videoId": "cur-07",
+      "captionId": "cap-07",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "08": {
+      "contentVersion": "6dc87d7d",
+      "videoId": "cur-08",
+      "captionId": "cap-08",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "09": {
+      "contentVersion": "2df32a68",
+      "videoId": "cur-09",
+      "captionId": "cap-09",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "10": {
+      "contentVersion": "2a8ab44e",
+      "videoId": "cur-10",
+      "captionId": "cap-10",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "11": {
+      "contentVersion": "b9a07916",
+      "videoId": "cur-11",
+      "captionId": "cap-11",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "12": {
+      "contentVersion": "856311ad",
+      "videoId": "cur-12",
+      "captionId": "cap-12",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "13": {
+      "contentVersion": "4407e65b",
+      "videoId": "cur-13",
+      "captionId": "cap-13",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "14": {
+      "contentVersion": "47e46625",
+      "videoId": "cur-14",
+      "captionId": "cap-14",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "15": {
+      "contentVersion": "3e3a8b18",
+      "videoId": "cur-15",
+      "captionId": "cap-15",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "16": {
+      "contentVersion": "cf829381",
+      "videoId": "cur-16",
+      "captionId": "cap-16",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "17": {
+      "contentVersion": "0ca8d3e6",
+      "videoId": "cur-17",
+      "captionId": "cap-17",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "18": {
+      "contentVersion": "fdd0f2e9",
+      "videoId": "cur-18",
+      "captionId": "cap-18",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "19": {
+      "contentVersion": "a8bd1916",
+      "videoId": "cur-19",
+      "captionId": "cap-19",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "20": {
+      "contentVersion": "e2dca9fd",
+      "videoId": "cur-20",
+      "captionId": "cap-20",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "21": {
+      "contentVersion": "d109eae5",
+      "videoId": "cur-21",
+      "captionId": "cap-21",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "22": {
+      "contentVersion": "25fdede4",
+      "videoId": "cur-22",
+      "captionId": "cap-22",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "23": {
+      "contentVersion": "93e3e9c1",
+      "videoId": "cur-23",
+      "captionId": "cap-23",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "24": {
+      "contentVersion": "9f07d5ab",
+      "videoId": "cur-24",
+      "captionId": "cap-24",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "25": {
+      "contentVersion": "7e9672cd",
+      "videoId": "cur-25",
+      "captionId": "cap-25",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "26": {
+      "contentVersion": "8b82637a",
+      "videoId": "cur-26",
+      "captionId": "cap-26",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "27": {
+      "contentVersion": "751ef294",
+      "videoId": "cur-27",
+      "captionId": "cap-27",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "28": {
+      "contentVersion": "3b59e17e",
+      "videoId": "cur-28",
+      "captionId": "cap-28",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    },
+    "29": {
+      "contentVersion": "01ffc0ec",
+      "videoId": "cur-29",
+      "captionId": "cap-29",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-01T19:17:00Z"
+    }
+  }
+}

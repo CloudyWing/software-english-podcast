@@ -1,0 +1,7 @@
+transcripts/Episode 01 - A.xml
+transcripts/Episode 02 - B.xml
+transcripts/Episode 03 - C.xml
+transcripts/Episode 15 - D.xml
+transcripts/Episode 16 - E.xml
+transcripts/Episode 30 - F.xml
+transcripts/readme.xml

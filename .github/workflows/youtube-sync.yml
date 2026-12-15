@@ -1,0 +1,128 @@
+name: Sync YouTube captions
+
+# Uploads the WebVTT caption of each episode to its current YouTube video and deletes the older videos of the same
+# episode (scripts/Sync-YouTubeCaptions.ps1). The sync state lives on the orphan branch youtube-sync-state.
+# A workflow_dispatch workflow must exist on the default branch before it can be started manually.
+
+on:
+  schedule:
+    # 19:17 UTC is 03:17 in Taipei.
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sync: upload captions and delete old videos. verify: read only check. auth-check: only test the credentials.'
+        required: true
+        default: sync
+        type: choice
+        options:
+          - sync
+          - verify
+          - auth-check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode || 'sync' }}
+      STATE_BRANCH: youtube-sync-state
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the YouTube secrets
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          MISSING=false
+          for NAME in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do
+            if [ -z "${!NAME}" ]; then
+              echo "::error::Secret $NAME is not set. See docs/youtube-setup.md."
+              MISSING=true
+            fi
+          done
+
+          if [ "$MISSING" = "true" ]; then
+            exit 1
+          fi
+
+      - name: Look for the state branch
+        id: state_branch
+        run: |
+          set -euo pipefail
+
+          # Exit code 0: the branch exists. 2: no matching ref. Anything else is a failure of the lookup itself.
+          code=0
+          git ls-remote --exit-code --heads origin "$STATE_BRANCH" > /dev/null || code=$?
+
+          if [ "$code" -eq 0 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 2 ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Could not look up the branch '$STATE_BRANCH' (git ls-remote exit code $code)."
+            exit 1
+          fi
+
+      - name: Checkout the state branch
+        if: steps.state_branch.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.STATE_BRANCH }}
+          path: state
+          persist-credentials: false
+
+      - name: Create the state branch
+        if: steps.state_branch.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+
+          mkdir state
+          git -C state init --initial-branch="$STATE_BRANCH"
+          git -C state remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+
+      - name: Synchronize
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: pwsh -NoProfile -File scripts/Sync-YouTubeCaptions.ps1 -Mode "$MODE" -StateFile state/youtube-sync-state.json
+
+      - name: Commit the state file
+        if: always() && env.MODE == 'sync'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ ! -d state/.git ] && [ ! -f state/.git ]; then
+            echo "No state directory, nothing to commit."
+            exit 0
+          fi
+
+          if [ -z "$(git -C state status --porcelain)" ]; then
+            echo "The state file did not change."
+            exit 0
+          fi
+
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 --wrap=0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 --wrap=0)"
+
+          git -C state config user.name "github-actions[bot]"
+          git -C state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C state add youtube-sync-state.json
+          git -C state commit -m "chore: update YouTube sync state"
+          git -C state -c http.extraheader="$AUTH_HEADER" push origin "HEAD:refs/heads/${STATE_BRANCH}"

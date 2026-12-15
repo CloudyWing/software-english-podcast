@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Software English Podcast</title>
+    <item>
+      <title>Episode 01 - Computer Science Basics - Hardware &amp; Network Protocols</title>
+      <description>Episode 01 - Computer Science Basics - Hardware &amp; Network Protocols
+content-version: b6f2575e</description>
+      <guid isPermaLink="false">sep-episode-01-b6f2575e</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.01.-.Computer.Science.Basics.-.Hardware.Network.Protocols.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 02 - Computer Science - Algorithms &amp; Data Structures</title>
+      <description>Episode 02 - Computer Science - Algorithms &amp; Data Structures
+content-version: ae37cfa1</description>
+      <guid isPermaLink="false">sep-episode-02-ae37cfa1</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.02.-.Computer.Science.-.Algorithms.Data.Structures.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 03 - Operation Systems - Linux Terminal &amp; Distributions</title>
+      <description>Episode 03 - Operation Systems - Linux Terminal &amp; Distributions
+content-version: a4093576</description>
+      <guid isPermaLink="false">sep-episode-03-a4093576</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.03.-.Operation.Systems.-.Linux.Terminal.Distributions.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 04 - Version Control - Git Basics &amp; Collaboration</title>
+      <description>Episode 04 - Version Control - Git Basics &amp; Collaboration
+content-version: b16a3b56</description>
+      <guid isPermaLink="false">sep-episode-04-b16a3b56</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.04.-.Version.Control.-.Git.Basics.Collaboration.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 05 - Version Control - Advanced Git &amp; Debugging</title>
+      <description>Episode 05 - Version Control - Advanced Git &amp; Debugging
+content-version: a139b73f</description>
+      <guid isPermaLink="false">sep-episode-05-a139b73f</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.05.-.Version.Control.-.Advanced.Git.Debugging.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 06 - Database - SQL &amp; Structured Data</title>
+      <description>Episode 06 - Database - SQL &amp; Structured Data
+content-version: 91bb23b6</description>
+      <guid isPermaLink="false">sep-episode-06-91bb23b6</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.06.-.Database.-.SQL.Structured.Data.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 07 - Database - NoSQL &amp; Modern Data Stack</title>
+      <description>Episode 07 - Database - NoSQL &amp; Modern Data Stack
+content-version: 1b657b35</description>
+      <guid isPermaLink="false">sep-episode-07-1b657b35</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.07.-.Database.-.NoSQL.Modern.Data.Stack.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 08 - Data Engineering - Big Data &amp; Streaming</title>
+      <description>Episode 08 - Data Engineering - Big Data &amp; Streaming
+content-version: 6dc87d7d</description>
+      <guid isPermaLink="false">sep-episode-08-6dc87d7d</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.08.-.Data.Engineering.-.Big.Data.Streaming.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 09 - Backend Development - .NET CSharp Basics &amp; OOP</title>
+      <description>Episode 09 - Backend Development - .NET CSharp Basics &amp; OOP
+content-version: 2df32a68</description>
+      <guid isPermaLink="false">sep-episode-09-2df32a68</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.09.-.Backend.Development.-.NET.CSharp.Basics.OOP.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 10 - Backend Development - .NET CSharp Advanced &amp; Architecture</title>
+      <description>Episode 10 - Backend Development - .NET CSharp Advanced &amp; Architecture
+content-version: 2a8ab44e</description>
+      <guid isPermaLink="false">sep-episode-10-2a8ab44e</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.10.-.Backend.Development.-.NET.CSharp.Advanced.Architecture.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 11 - Web Development - HTTP Protocols &amp; API Design</title>
+      <description>Episode 11 - Web Development - HTTP Protocols &amp; API Design
+content-version: b9a07916</description>
+      <guid isPermaLink="false">sep-episode-11-b9a07916</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.11.-.Web.Development.-.HTTP.Protocols.API.Design.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 12 - Web Development - Frontend Ecosystem &amp; Browsers</title>
+      <description>Episode 12 - Web Development - Frontend Ecosystem &amp; Browsers
+content-version: 856311ad</description>
+      <guid isPermaLink="false">sep-episode-12-856311ad</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.12.-.Web.Development.-.Frontend.Ecosystem.Browsers.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 13 - UI UX Design - Wireframing &amp; Prototyping</title>
+      <description>Episode 13 - UI UX Design - Wireframing &amp; Prototyping
+content-version: 4407e65b</description>
+      <guid isPermaLink="false">sep-episode-13-4407e65b</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.13.-.UI.UX.Design.-.Wireframing.Prototyping.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 14 - Mobile Development - iOS &amp; Android Ecosystem</title>
+      <description>Episode 14 - Mobile Development - iOS &amp; Android Ecosystem
+content-version: 47e46625</description>
+      <guid isPermaLink="false">sep-episode-14-47e46625</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.14.-.Mobile.Development.-.iOS.Android.Ecosystem.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 15 - Data Science - Python &amp; Modern AI Technologies</title>
+      <description>Episode 15 - Data Science - Python &amp; Modern AI Technologies
+content-version: 3e3a8b18</description>
+      <guid isPermaLink="false">sep-episode-15-3e3a8b18</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.15.-.Data.Science.-.Python.Modern.AI.Technologies.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 16 - DevOps - CI-CD &amp; Containerization</title>
+      <description>Episode 16 - DevOps - CI-CD &amp; Containerization
+content-version: cf829381</description>
+      <guid isPermaLink="false">sep-episode-16-cf829381</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.16.-.DevOps.-.CI-CD.Containerization.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 17 - Quality Assurance - Testing &amp; TDD</title>
+      <description>Episode 17 - Quality Assurance - Testing &amp; TDD
+content-version: 0ca8d3e6</description>
+      <guid isPermaLink="false">sep-episode-17-0ca8d3e6</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.17.-.Quality.Assurance.-.Testing.TDD.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 18 - Cloud Computing - AWS, Azure &amp; Infrastructure</title>
+      <description>Episode 18 - Cloud Computing - AWS, Azure &amp; Infrastructure
+content-version: fdd0f2e9</description>
+      <guid isPermaLink="false">sep-episode-18-fdd0f2e9</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.18.-.Cloud.Computing.-.AWS.Azure.Infrastructure.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 19 - Architecture - Design Patterns &amp; Principles</title>
+      <description>Episode 19 - Architecture - Design Patterns &amp; Principles
+content-version: a8bd1916</description>
+      <guid isPermaLink="false">sep-episode-19-a8bd1916</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.19.-.Architecture.-.Design.Patterns.Principles.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 20 - Architecture - Distributed Systems &amp; Scalability</title>
+      <description>Episode 20 - Architecture - Distributed Systems &amp; Scalability
+content-version: e2dca9fd</description>
+      <guid isPermaLink="false">sep-episode-20-e2dca9fd</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.20.-.Architecture.-.Distributed.Systems.Scalability.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 21 - Microservices - API Gateway &amp; Service Mesh</title>
+      <description>Episode 21 - Microservices - API Gateway &amp; Service Mesh
+content-version: d109eae5</description>
+      <guid isPermaLink="false">sep-episode-21-d109eae5</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.21.-.Microservices.-.API.Gateway.Service.Mesh.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 22 - Web3 - Blockchain &amp; Smart Contracts</title>
+      <description>Episode 22 - Web3 - Blockchain &amp; Smart Contracts
+content-version: 25fdede4</description>
+      <guid isPermaLink="false">sep-episode-22-25fdede4</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.22.-.Web3.-.Blockchain.Smart.Contracts.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 23 - Security - Threats &amp; Attack Vectors</title>
+      <description>Episode 23 - Security - Threats &amp; Attack Vectors
+content-version: 93e3e9c1</description>
+      <guid isPermaLink="false">sep-episode-23-93e3e9c1</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.23.-.Security.-.Threats.Attack.Vectors.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 24 - Security - Defense Mechanisms &amp; Compliance</title>
+      <description>Episode 24 - Security - Defense Mechanisms &amp; Compliance
+content-version: 9f07d5ab</description>
+      <guid isPermaLink="false">sep-episode-24-9f07d5ab</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.24.-.Security.-.Defense.Mechanisms.Compliance.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 25 - Developer Tools - IDEs &amp; Communication</title>
+      <description>Episode 25 - Developer Tools - IDEs &amp; Communication
+content-version: 7e9672cd</description>
+      <guid isPermaLink="false">sep-episode-25-7e9672cd</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.25.-.Developer.Tools.-.IDEs.Communication.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 26 - Soft Skills - Communication &amp; Problem Solving</title>
+      <description>Episode 26 - Soft Skills - Communication &amp; Problem Solving
+content-version: 8b82637a</description>
+      <guid isPermaLink="false">sep-episode-26-8b82637a</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.26.-.Soft.Skills.-.Communication.Problem.Solving.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 27 - Soft Skills - Meeting Management &amp; Status Updates</title>
+      <description>Episode 27 - Soft Skills - Meeting Management &amp; Status Updates
+content-version: 751ef294</description>
+      <guid isPermaLink="false">sep-episode-27-751ef294</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.27.-.Soft.Skills.-.Meeting.Management.Status.Updates.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 28 - Project Management - Planning &amp; Design</title>
+      <description>Episode 28 - Project Management - Planning &amp; Design
+content-version: 3b59e17e</description>
+      <guid isPermaLink="false">sep-episode-28-3b59e17e</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.28.-.Project.Management.-.Planning.Design.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 29 - Project Management - Execution &amp; Delivery</title>
+      <description>Episode 29 - Project Management - Execution &amp; Delivery
+content-version: 01ffc0ec</description>
+      <guid isPermaLink="false">sep-episode-29-01ffc0ec</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.29.-.Project.Management.-.Execution.Delivery.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+    <item>
+      <title>Episode 30 - Career Growth - Interview &amp; Promotion</title>
+      <description>Episode 30 - Career Growth - Interview &amp; Promotion
+content-version: 35a17653</description>
+      <guid isPermaLink="false">sep-episode-30-35a17653</guid>
+      <podcast:transcript url="https://cloudywing.github.io/software-english-podcast/captions/Episode.30.-.Career.Growth.-.Interview.Promotion.vtt" type="text/vtt" language="zh-TW" />
+    </item>
+  </channel>
+</rss>

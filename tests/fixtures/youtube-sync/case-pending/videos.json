@@ -1,0 +1,79 @@
+[
+  {
+    "id": "old-29",
+    "snippet": {
+      "title": "Episode 29 - Project Management - Execution & Delivery",
+      "description": "Episode 29 - Project Management - Execution & Delivery",
+      "publishedAt": "2026-11-01T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-29",
+    "snippet": {
+      "title": "Episode 29 - Project Management - Execution & Delivery",
+      "description": "Episode 29 - Project Management - Execution & Delivery\ncontent-version: 01ffc0ec",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "old-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion",
+      "publishedAt": "2026-11-01T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "poc-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: poc",
+      "publishedAt": "2026-11-10T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: 35a17653",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "trailer",
+    "snippet": {
+      "title": "Software English Podcast - Trailer",
+      "description": "Software English Podcast - Trailer",
+      "publishedAt": "2026-11-01T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "bts-29",
+    "snippet": {
+      "title": "Behind the scenes - Episode 29 - recap",
+      "description": "Behind the scenes - Episode 29 - recap",
+      "publishedAt": "2026-11-02T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  }
+]

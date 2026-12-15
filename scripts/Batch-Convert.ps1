@@ -1,12 +1,13 @@
-<#
+﻿<#
 .SYNOPSIS
-    Batch converts all XML transcripts to MP3 in the assets folder.
+    Batch converts all XML transcripts to MP3 and WebVTT in the assets folder.
 #>
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ProjectRoot = Split-Path -Parent $ScriptDir
 $TranscriptsDir = Join-Path $ProjectRoot "transcripts"
 $AssetsDir = Join-Path $ProjectRoot "assets"
+$CacheDir = Join-Path (Split-Path -Parent $AssetsDir) "cue-cache"
 
 # Ensure Assets Directory Exists
 if (-not (Test-Path $AssetsDir)) {
@@ -30,8 +31,9 @@ foreach ($File in $XmlFiles) {
 
     $BaseName = $File.BaseName
     $OutputMp3 = Join-Path $AssetsDir "$BaseName.mp3"
+    $OutputVtt = Join-Path $AssetsDir "$BaseName.vtt"
 
-    if (Test-Path $OutputMp3) {
+    if ((Test-Path $OutputMp3) -and (Test-Path $OutputVtt)) {
         Write-Host "Skipping $BaseName (Already exists)" -ForegroundColor Gray
         continue
     }
@@ -42,6 +44,8 @@ foreach ($File in $XmlFiles) {
         & "$ScriptDir\Convert-Podcast.ps1" `
             -InputFile $File.FullName `
             -OutputFile $OutputMp3 `
+            -VttFile $OutputVtt `
+            -CacheDir $CacheDir `
             -ApiKey $env:TTS_KEY `
             -Region $env:TTS_REGION
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>隱私權政策｜Software English Podcast</title>
+    <style>
+        body { margin: 0; padding: 32px 16px; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; line-height: 1.7; color: #1f2937; background: #f8fafc; }
+        main { max-width: 720px; margin: 0 auto; }
+        a { color: #0369a1; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>隱私權政策</h1>
+        <p>本政策說明 Software English Podcast 的 YouTube 字幕同步程式（以下稱「本程式」）如何使用 Google 帳戶授權。</p>
+
+        <h2>適用對象</h2>
+        <p>本程式只供本 Podcast 的頻道擁有者使用，在 GitHub Actions 上自動執行，不提供給其他使用者登入，也不對外提供服務。</p>
+
+        <h2>存取的資料</h2>
+        <p>本程式以頻道擁有者授權的 OAuth 範圍 <code>https://www.googleapis.com/auth/youtube.force-ssl</code> 存取 YouTube Data API，只用於下列動作，對象限於頻道擁有者自己的頻道：</p>
+        <ul>
+            <li>讀取頻道名稱與已上傳影片的清單，以及影片的標題、說明、發布時間與公開狀態，用來找出每一集對應的影片。</li>
+            <li>讀取影片的字幕軌清單，並上傳本 Podcast 的字幕檔。</li>
+            <li>刪除同一集標題的較早影片：說明欄的內容版本與目前版本不同、或沒有內容版本標記，且發布時間早於目前版本影片者。</li>
+        </ul>
+        <p>本程式不讀取其他使用者的資料，不存取觀看紀錄、留言、訂閱者或收益資料。</p>
+
+        <h2>資料的保存與公開範圍</h2>
+        <ul>
+            <li>OAuth 用戶端憑證與 refresh token 以 GitHub Actions 的加密 Secrets 保存，只在執行同步時使用，不寫入記錄或儲存庫。</li>
+            <li>同步進度保存在本儲存庫的 <code>youtube-sync-state</code> 分支，內容為每一集的影片 ID、字幕 ID、內容版本、待刪除的影片 ID 與同步時間。</li>
+            <li>本儲存庫為公開儲存庫，上述分支內容，以及 GitHub Actions 執行記錄中的頻道名稱、影片 ID 與公開狀態，任何人都可以讀取。這些資料不含觀看者或其他使用者的個人資料。</li>
+            <li>從 YouTube 取得的資料不會提供或出售給任何第三方。</li>
+        </ul>
+
+        <h2>撤銷授權</h2>
+        <p>頻道擁有者可隨時在 <a href="https://myaccount.google.com/permissions">Google 帳戶的第三方存取權限</a>移除本程式的存取權，移除後本程式無法再存取 YouTube。</p>
+
+        <h2>Google API 服務使用者資料政策</h2>
+        <p>本程式使用 Google API 取得的資料，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括其中的 Limited Use 規定。</p>
+
+        <h2>聯絡方式</h2>
+        <p>對本政策有疑問時，請在 <a href="https://github.com/CloudyWing/software-english-podcast/issues">GitHub repository 的 Issues</a> 提出。</p>
+
+        <p><a href="index.html">回到首頁</a></p>
+    </main>
+</body>
+</html>

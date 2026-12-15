@@ -1,0 +1,24 @@
+[
+  {
+    "id": "cur-29",
+    "snippet": {
+      "title": "Episode 29 - Project Management - Execution & Delivery",
+      "description": "Episode 29 - Project Management - Execution & Delivery\ncontent-version: 01ffc0ec",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  },
+  {
+    "id": "cur-30",
+    "snippet": {
+      "title": "Episode 30 - Career Growth - Interview & Promotion",
+      "description": "Episode 30 - Career Growth - Interview & Promotion\ncontent-version: 35a17653",
+      "publishedAt": "2026-11-20T10:00:00Z"
+    },
+    "status": {
+      "privacyStatus": "public"
+    }
+  }
+]

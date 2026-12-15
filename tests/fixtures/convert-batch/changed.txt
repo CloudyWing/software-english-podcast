@@ -1,0 +1,4 @@
+tests/fixtures/convert-batch/Episode 01 - Alpha.xml
+tests/fixtures/convert-batch/Episode 02 - Beta.xml
+tests/fixtures/convert-batch/Episode 03 - Gamma.xml
+tests/fixtures/convert-batch/Episode 04 - Delta.xml
