@@ -94,10 +94,13 @@ jobs:
             exit 0
           fi
 
+          # The new release is not marked as latest. RSS enclosures point at releases/latest/download, so the previous
+          # release keeps serving the audio until this release holds a complete set of MP3 files.
+          # The step Mark release as latest of the generate-audio job switches it.
           if [ "${{ steps.extract.outputs.use_generate_notes }}" = "true" ]; then
-            gh release create "$TAG" --title "$TAG" --generate-notes
+            gh release create "$TAG" --title "$TAG" --generate-notes --latest=false
           else
-            gh release create "$TAG" --title "$TAG" --notes-file /tmp/release_notes.md
+            gh release create "$TAG" --title "$TAG" --notes-file /tmp/release_notes.md --latest=false
           fi
 
   generate-audio:
@@ -780,11 +783,8 @@ jobs:
         with:
           path: pages
 
-      - name: Mark pages ready
-        id: pages_ready
-        if: steps.pages.outcome == 'success'
-        run: echo "ready=true" >> "$GITHUB_OUTPUT"
-
+      # The two report uploads sit before the switch of latest. Their failure ends the job before the switch, so a failing
+      # upload cannot leave the new release as latest while the old RSS is still online.
       - name: Upload synthesis reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -805,6 +805,42 @@ jobs:
           path: gate-failed-outputs
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Mark release as latest
+        id: latest
+        # Same condition as the feed and Pages. The release holds a complete set of MP3 files at this point, and the new RSS goes
+        # live only after this step. Between the switch and the deployment of Pages (the publish-pages job), the RSS online is still
+        # the previous one while releases/latest/download resolves to this release. An episode whose file name did not change
+        # resolves in both. An episode whose transcript title changed has a new file name in this release, so its link in the
+        # previous RSS answers 404 until Pages is deployed. If publish-pages fails, that stays so until the workflow is run again.
+        if: steps.pages.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare-release.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          # Running an older tag again updates the assets of that release only. It must neither move latest back nor deploy
+          # the RSS and captions of the older tag, so the output below tells the step "Mark pages ready" to stay out.
+          HIGHEST="$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          if [ -n "$HIGHEST" ] && [ "$HIGHEST" != "$TAG" ]; then
+            echo "switched=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## GitHub Pages was not updated"
+              echo
+              echo "Release $TAG is not the highest version tag ($HIGHEST). The workflow updated the assets of release $TAG only. It did not mark the release as latest and did not deploy the RSS and captions of $TAG, so the RSS and the captions online stay as they are."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::Release $TAG is not the highest version tag ($HIGHEST). Only its assets were updated. Latest and GitHub Pages stay unchanged."
+            exit 0
+          fi
+
+          gh release edit "$TAG" --latest
+          echo "switched=true" >> "$GITHUB_OUTPUT"
+
+      - name: Mark pages ready
+        id: pages_ready
+        if: steps.pages.outcome == 'success' && steps.latest.outcome == 'success' && steps.latest.outputs.switched == 'true'
+        run: echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Fail when episodes did not pass
         if: always() && (steps.convert.outputs.has_failures == 'true' || steps.convert.outputs.has_gate_failures == 'true')

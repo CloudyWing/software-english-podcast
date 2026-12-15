@@ -149,7 +149,13 @@ gh workflow run release.yml -f tag=vX.Y.Z -f episodes=05,06
 
 ### 合成前帶入前一版 MP3
 
-RSS 的音檔連結指向 `releases/latest/download/<檔名>`，而新版 Release 在建立之後、音檔彙整完成之前沒有任何 MP3。`release.yml` 因此在合成之前，先執行步驟 `Carry over previous release MP3s`，把前一版 Release 的 MP3 上傳到新版 Release，使帶入完成之後的下載取得前一版音檔。Release 建立到帶入完成之間（包含取出程式碼與偵測變更的時間）仍沒有 MP3，規則如下。
+RSS 的音檔連結指向 `releases/latest/download/<檔名>`。新版 Release 以非最新版本建立，從建立到切換之前，這個連結仍指向前一版 Release 與它的 MP3，不會缺檔。新版 Release 只在彙整資產完成、Pages 的 artifact 與兩份報告 artifact 上傳成功之後，由步驟 `Mark release as latest` 設為最新版本，新的 RSS 在這之後才由 `publish-pages` job 部署。切換失敗時 job 失敗，Pages 不部署，重跑同一個 tag 即可。
+
+切換到部署完成之間有一段空窗，線上仍是前一版 RSS，而 `releases/latest/download` 已指向新版 Release。檔名沒有改變的集數在兩個版本都找得到。逐字稿標題改過的集數在新版 Release 是新檔名，前一版 RSS 指向的舊檔名在這段期間回傳 404，Pages 部署完成後恢復。切換之後 `publish-pages` 失敗時，404 持續到重跑同一個 tag 並部署成功為止。
+
+執行的 tag 不是最高的版本 tag 時（例如重跑舊版本），只更新該 tag 的 Release 資產，不切換最新版本，也不部署 Pages，線上的 RSS 與字幕維持不變，步驟摘要與標註說明原因。要讓舊版本的 RSS 與字幕重新上線，需要以最高版本 tag 重跑。
+
+`release.yml` 也在合成之前先執行步驟 `Carry over previous release MP3s`，把前一版 Release 的 MP3 上傳到新版 Release，使新版 Release 在切換為最新版本之前已含各集的 MP3。規則如下。
 
 - 位置在偵測變更之後、驗證輸入與預算閘門之前，所以預算閘門或預估時間閘門失敗時，帶入也已完成。
 - 沒有前一版 tag（首次發布）時略過。本輪沒有變更集數時照常帶入，使新版 Release 在彙整資產之前已有前一版的 MP3。
@@ -159,7 +165,7 @@ RSS 的音檔連結指向 `releases/latest/download/<檔名>`，而新版 Releas
 - 步驟失敗不會中止 job。單一檔案上傳失敗只輸出警告，其餘檔案繼續。合成與最終的資產彙整不受影響。彙整資產時，MP3、VTT 與 ZIP 的內容以新版 Release 上已存在的資產為基準，新版 Release 沒有的集數才取自前一版 tag，只有本輪通過的集數以新合成的 MP3 與 VTT 覆寫同名舊檔，其餘已存在的 MP3 與 VTT 不會被刪除、重新上傳或換回前一版。Pages 與 RSS 讀取的檔案因此和 Release 上的 MP3、VTT 為同一版本。
 - 步驟摘要列出已上傳、已存在而略過、前一版沒有 MP3 的集數與上傳失敗的數量。
 
-帶入使兩次執行之間出現暫時狀態。部分集數是新的 MP3，其餘仍是前一版的 MP3，而 Pages 上的 RSS 仍是前一版，其 enclosure 長度與新 MP3 暫時不符，至第二次執行完成後才一致。這是預期中的狀態，不需要處理。
+分批期間，新版 Release 含部分新的 MP3，但它不是最新版本，Pages 上的 RSS 與音檔連結都仍是前一版，使用者與 YouTube 取得的是前一版音檔，不會看到新舊混合的狀態。最後一次執行完成時，新版 Release 才設為最新版本，新的 RSS 隨後部署。
 
 ## RSS 集數排序
 
@@ -247,7 +253,7 @@ A1 與 A2 由整數樣本數推導，結構上恆成立，不需要校準。A5 �
 
    推送新 tag 自動啟動的執行不帶 `episodes` 與 `include_episodes`，行為依前一版 Release 的 VTT 而定。
 
-   - 前一版有至少一個 VTT 時，只處理逐字稿相對前一版有變更的集數。沒有變更時不呼叫 Azure。帶入步驟照常執行，新 tag 的 Release 因此有前一版的 MP3。彙整資產時則因未通過的集數缺少 VTT 而失敗，不上傳 VTT 與 ZIP，也不建立 feed 與 Pages，這是預期的結果，Release 要到步驟 5 完成才有這些集數的 VTT。
+   - 前一版有至少一個 VTT 時，只處理逐字稿相對前一版有變更的集數。沒有變更時不呼叫 Azure。帶入步驟照常執行，新 tag 的 Release 因此有前一版的 MP3。彙整資產時則因未通過的集數缺少 VTT 而失敗，不上傳 VTT 與 ZIP，也不建立 feed 與 Pages，這是預期的結果，Release 要到步驟 5 完成才有這些集數的 VTT。新 tag 的 Release 此時不是最新版本，RSS 的音檔連結仍指向前一版 Release，不會缺檔。
    - 前一版沒有任何 VTT 時（例如前一版 tag 的全部集數都未通過閘門），工作流程把全部逐字稿列入處理，沒有快取的 cue 會呼叫 Azure 並花用額度。額度由預算閘門與預估時間閘門把關，兩者任一未通過時，該次執行在合成之前失敗。
 
    要避免這個自動執行花用額度，推送前先將 `TTS_MONTHLY_CHAR_BUDGET` 暫設為 `1`。待呼叫字元數 `callChars` 大於 1 時，預算閘門在合成前以結束碼 6 失敗。`callChars` 為 0（全部 cue 命中快取）時閘門會通過，但合成全部取自快取，不呼叫 Azure。執行步驟 5 之前改回實際預算。
@@ -297,8 +303,8 @@ dotnet run --project tools/PodcastSynthesis -c Release -- verify-cache --cache-d
 3. 確認門檻已依第 1 集的校準結果定案（見 `SynthesisThresholds.cs`）。A3 超過 1500 ms 為警告、超過 2500 ms 為失敗；A4 只在 PCM 比回報時長短超過 20 ms 時失敗；A6 為 960 樣本。日後可再執行 `calibrate-synthesis.yml` 重新檢視門檻，並從 `throttle.rateLimitedResponses` 確認 18 的設定足夠保守。校準的快取會上傳到前一版 tag 的 Release。
 4. 以 `scripts/Test-CoverImage.ps1` 確認 `feed/cover.png` 符合規格。
 5. 確認 `Build-Feed.ps1` 產出的 guid 已帶入內容版本。第一批發布會以此 guid 部署 RSS，YouTube 會為各集建立新影片，舊影片由字幕同步刪除。YouTube 依新 guid 建立新影片為本專案實測結果，官方文件未明述。
-6. 合成 workflow 共用同一個 concurrency group，不會並行執行，見「每分鐘請求上限」。同時知悉步驟 8 與步驟 9 之間會出現暫時狀態。部分集數是新的音檔，其餘仍是前一版的音檔，RSS 記錄的 enclosure 長度與新音檔暫時不符，至步驟 9 完成後才一致。
-7. 推送版本 tag。tag 推送自動啟動的 `release.yml` 預期在預算閘門或預估時間閘門失敗（全量的 `estimatedMinutes` 大於 240），不會發出任何合成請求，Azure 資源的合成字元指標不會增加。在這之前，`Carry over previous release MP3s` 會把前一版的全部 MP3 帶入新版 Release。Release 建立之後到帶入完成之前（包含取出程式碼與偵測變更的時間）仍有缺檔期，這段期間 `releases/latest/download` 取得不到 MP3，帶入完成後才取得前一版的音檔。可用下列命令確認帶入結果，預期結果為 30。
+6. 合成 workflow 共用同一個 concurrency group，不會並行執行，見「每分鐘請求上限」。同時知悉步驟 8 與步驟 9 之間，新版 Release 不是最新版本，RSS 與音檔連結仍是前一版，步驟 9 完成後才切換為新版。
+7. 推送版本 tag。tag 推送自動啟動的 `release.yml` 預期在預算閘門或預估時間閘門失敗（全量的 `estimatedMinutes` 大於 240），不會發出任何合成請求，Azure 資源的合成字元指標不會增加。在這之前，`Carry over previous release MP3s` 會把前一版的全部 MP3 帶入新版 Release。新版 Release 不是最新版本，`releases/latest/download` 在這段期間仍取得前一版的音檔。可用下列命令確認帶入結果，預期結果為 30。
 
    ```powershell
    gh release view vX.Y.Z --json assets --jq '[.assets[].name | select(endswith(".mp3"))] | length'
