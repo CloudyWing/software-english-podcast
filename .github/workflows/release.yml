@@ -369,55 +369,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.prepare-release.outputs.tag }}
-          PREVIOUS_TAG: ${{ steps.changed.outputs.previous_tag }}
         run: |
           set -euo pipefail
 
-          TOOL="artifacts/podcast-synthesis/PodcastSynthesis.dll"
-          PREVIOUS_DIR="cue-cache-previous"
-          CURRENT_DIR="cue-cache-current"
+          # A cue cache is a FLAC and a JSON index that only work as a pair, and an interrupted upload can leave a release
+          # with a mismatched pair. The shared script restores every episode from one verified pair: this tag first, then
+          # the earlier version tags one after another, so a damaged pair never makes an already paid episode start over.
+          EPISODES="$(find transcripts -maxdepth 1 -type f -name 'Episode [0-9][0-9] - *.xml' -printf '%f\n' | cut -c9-10 | sort -u | tr '\n' ' ')"
 
-          RESTORED_HASHES="/tmp/cue-cache-from-this-tag.sha256"
-
-          rm -rf cue-cache "$PREVIOUS_DIR" "$CURRENT_DIR" "$RESTORED_HASHES"
-          mkdir -p cue-cache "$PREVIOUS_DIR" "$CURRENT_DIR"
-          : > "$RESTORED_HASHES"
-
-          if [ -n "$PREVIOUS_TAG" ]; then
-            gh release download "$PREVIOUS_TAG" --pattern 'cue-cache-*' --dir "$PREVIOUS_DIR" || true
-          fi
-
-          gh release download "$TAG" --pattern 'cue-cache-*' --dir "$CURRENT_DIR" || true
-
-          # A cue cache is a FLAC and a JSON index that only work as a pair. An interrupted upload can leave this tag's
-          # release with a new FLAC next to an old or missing index, and mixing that with the previous tag's files would
-          # invalidate the whole episode and pay for its cues again. The two sources stay in separate directories, each
-          # episode is verified with the tool's own cache loader, and only a complete pair from one source is copied.
-          dotnet "$TOOL" verify-cache --cache-dir "$CURRENT_DIR" > /tmp/cache-current.txt
-          dotnet "$TOOL" verify-cache --cache-dir "$PREVIOUS_DIR" > /tmp/cache-previous.txt
-
-          EPISODES="$(cat /tmp/cache-current.txt /tmp/cache-previous.txt | awk '{print $1}' | sort -u)"
-          for NUMBER in $EPISODES; do
-            if grep -qx "$NUMBER loaded" /tmp/cache-current.txt; then
-              SOURCE_DIR="$CURRENT_DIR"
-              SOURCE_NAME="$TAG"
-            elif grep -qx "$NUMBER loaded" /tmp/cache-previous.txt; then
-              SOURCE_DIR="$PREVIOUS_DIR"
-              SOURCE_NAME="$PREVIOUS_TAG"
-            else
-              echo "Episode $NUMBER: no complete cue cache pair in $TAG or in the previous release. Its cues will be synthesized again."
-              continue
-            fi
-            cp "$SOURCE_DIR/cue-cache-${NUMBER}.flac" "$SOURCE_DIR/cue-cache-${NUMBER}.json" cue-cache/
-            if [ "$SOURCE_DIR" = "$CURRENT_DIR" ]; then
-              # The pair already sits in this tag's release. Its hashes let the upload step skip it when synthesis leaves it unchanged.
-              (cd cue-cache && sha256sum "cue-cache-${NUMBER}.flac" "cue-cache-${NUMBER}.json") >> "$RESTORED_HASHES"
-            fi
-            echo "Episode $NUMBER: restored the cue cache pair from $SOURCE_NAME."
-          done
-
-          echo "Restored cache files:"
-          ls -l cue-cache
+          bash scripts/restore-cue-cache.sh \
+            --tag "$TAG" \
+            --tool artifacts/podcast-synthesis/PodcastSynthesis.dll \
+            --episodes "$EPISODES" \
+            --cache-dir cue-cache \
+            --hash-manifest /tmp/cue-cache-from-this-tag.sha256
 
       - name: Estimate and budget gate
         if: steps.changed.outputs.has_changes == 'true'

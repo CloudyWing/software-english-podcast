@@ -14,7 +14,7 @@ on:
         default: true
         type: boolean
       cache_release_tag:
-        description: '快取來源與上傳目標的版本 tag（空白代表最新的 vX.Y.Z 版本 tag）'
+        description: '快取上傳目標的版本 tag，也是還原時最先使用的來源；該集在此沒有完整快取時依序回溯版本更低的版本 tag（最多 5 個）。空白代表最新的 vX.Y.Z 版本 tag'
         required: false
         default: ''
         type: string
@@ -133,8 +133,14 @@ jobs:
 
           mkdir -p cue-cache
 
+          # The cache target tag is tried first, then the earlier version tags, so an upload that was interrupted at the
+          # target does not leave the episode without a usable cache. release.yml uses the same script.
           if [ -n "$CACHE_TAG" ]; then
-            gh release download "$CACHE_TAG" --pattern "cue-cache-${EPISODE}.*" --dir cue-cache || true
+            bash scripts/restore-cue-cache.sh \
+              --tag "$CACHE_TAG" \
+              --tool artifacts/podcast-synthesis/PodcastSynthesis.dll \
+              --episodes "$EPISODE" \
+              --cache-dir cue-cache
           fi
 
           ls -l cue-cache
