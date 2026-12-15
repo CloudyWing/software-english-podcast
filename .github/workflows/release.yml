@@ -455,6 +455,13 @@ jobs:
             -ResultFile /tmp/batch-result.json || BATCH_EXIT=$?
           echo "Batch script exit code: $BATCH_EXIT"
 
+          # A non-zero exit code with a result file in which every episode passed (or that cannot be read) is a state nobody
+          # can explain. It is treated as a failure, so the feed and Pages are not built from it.
+          INCONSISTENT=false
+          if [ "$BATCH_EXIT" -ne 0 ] && [ -s /tmp/batch-result.json ] && ! jq -e 'any(.[]; .status != "pass")' /tmp/batch-result.json > /dev/null 2>&1; then
+            INCONSISTENT=true
+          fi
+
           if [ -s /tmp/batch-result.json ]; then
             if jq -e 'any(.[]; .status == "pass")' /tmp/batch-result.json > /dev/null; then
               echo "has_success=true" >> "$GITHUB_OUTPUT"
@@ -462,7 +469,7 @@ jobs:
               echo "has_success=false" >> "$GITHUB_OUTPUT"
             fi
 
-            if jq -e 'any(.[]; .status == "failed")' /tmp/batch-result.json > /dev/null; then
+            if [ "$INCONSISTENT" = true ] || jq -e 'any(.[]; .status == "failed")' /tmp/batch-result.json > /dev/null; then
               echo "has_failures=true" >> "$GITHUB_OUTPUT"
             else
               echo "has_failures=false" >> "$GITHUB_OUTPUT"
@@ -478,6 +485,11 @@ jobs:
             echo "has_success=false" >> "$GITHUB_OUTPUT"
             echo "has_failures=true" >> "$GITHUB_OUTPUT"
             echo "has_gate_failures=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$INCONSISTENT" = true ]; then
+            echo "::error::The batch script exited with code $BATCH_EXIT, but its result file lists no episode that did not pass. The run is treated as failed, and no feed or Pages is built from it. Check the output of the batch script above."
+            exit 1
           fi
 
       - name: Assemble complete release assets
@@ -1098,6 +1110,11 @@ jobs:
               echo "| $(basename "$FILE") | $CODE | $ATTEMPTS | $STATUS | ${DETAIL:--} |" >> "$GITHUB_STEP_SUMMARY"
               echo "::error::$(basename "$FILE") ended with status $STATUS (exit code $CODE, $ATTEMPTS attempts)"
             done
+
+            if [ "$(jq '[.[] | select(.status != "pass")] | length' /tmp/batch-result.json)" = "0" ]; then
+              echo "| (no episode failed) | - | - | batch script exited with a non-zero code | - |" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::No episode failed, but the batch script exited with a non-zero code. Check the output of the Convert step."
+            fi
           else
             echo "| (no result file) | - | - | failed | - |" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::The batch script did not produce a result file."
