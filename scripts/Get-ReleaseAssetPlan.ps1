@@ -4,11 +4,14 @@
 
 .DESCRIPTION
     GitHub rewrites an uploaded asset name (a space becomes '.'), so 'Episode 02 - B.mp3' is stored as 'Episode.02.-.B.mp3'
-    and an exact name comparison reports it as missing. The rewrite rule for other characters is not documented, so the
-    comparison does not depend on it. An asset or local file named 'Episode NN<separator>...<.extension>' (the separator
-    is a space or '.') is identified by its episode number and extension. Any other name is identified by the same
-    normalization Build-Feed.ps1 applies to release asset names (runs of characters outside A-Z, a-z, 0-9, '.', '_' and
-    '-' become one '.', and consecutive dots collapse).
+    and an exact name comparison reports it as missing. Both sides are therefore compared by the same normalization that
+    Build-Feed.ps1 applies to release asset names (runs of characters outside A-Z, a-z, 0-9, '.', '_' and '-' become one
+    '.', consecutive dots collapse, and the extension is compared in lower case). The RSS enclosure address is built with
+    that rule too, so a name this script treats as present is the name the feed points at.
+
+    The comparison uses the complete name, including the episode title. An asset 'Episode.05.-.Old.Title.mp3' does not
+    stand in for a local 'Episode 05 - New Title.mp3': the local file is reported as missing, so that the file the RSS
+    refers to gets uploaded.
 
     For every local file of -LocalDir with the extension -Extension, in file name order, the script writes one line
     'present<TAB>file name' when the release holds an asset with the same identity and 'missing<TAB>file name' otherwise.
@@ -62,12 +65,14 @@ function Get-AssetIdentity {
         [string]$Name
     )
 
-    if ($Name -match '^Episode[. ]([0-9]{2})[. ].*\.([A-Za-z0-9]+)$') {
-        return ('episode-{0}.{1}' -f $Matches[1], $Matches[2].ToLowerInvariant())
+    $normalizedName = [regex]::Replace($Name, '[^A-Za-z0-9._-]+', '.')
+    $normalizedName = [regex]::Replace($normalizedName, '\.+', '.')
+
+    if ($normalizedName -match '^(.*)\.([A-Za-z0-9]+)$') {
+        return ('{0}.{1}' -f $Matches[1], $Matches[2].ToLowerInvariant())
     }
 
-    $normalizedName = [regex]::Replace($Name, '[^A-Za-z0-9._-]+', '.')
-    return [regex]::Replace($normalizedName, '\.+', '.')
+    return $normalizedName
 }
 
 if (-not (Test-Path -LiteralPath $ExistingAssetsFile -PathType Leaf)) {

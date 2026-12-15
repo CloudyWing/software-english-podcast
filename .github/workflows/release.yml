@@ -224,21 +224,34 @@ jobs:
           PY
           fi
 
+          normalize_name() {
+            printf '%s' "$1" | sed -E 's/[^A-Za-z0-9._-]+/./g; s/\.+/./g'
+          }
+
+          # An episode can have more than one MP3 in a source (for example the asset of an earlier title next to the one named like
+          # the current transcript). The files that are not named like the transcript are copied first, so the one with the
+          # transcript's name wins, whatever order the file system lists them in. The assemble step uses the same order.
           align_copy() {
             local source_dir="$1"
+            local pass
 
             [ -d "$source_dir" ] || return 0
 
-            find "$source_dir" -type f -name "*.mp3" -print0 | while IFS= read -r -d '' FILE; do
-              BASENAME="$(basename "$FILE")"
-              if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
-                EPISODE_NUMBER="${BASH_REMATCH[1]}"
-                TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
+            for pass in other exact; do
+              find "$source_dir" -type f -name "*.mp3" -print0 | sort -z | while IFS= read -r -d '' FILE; do
+                BASENAME="$(basename "$FILE")"
+                if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
+                  EPISODE_NUMBER="${BASH_REMATCH[1]}"
+                  TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
 
-                if [ -n "$TRANSCRIPT" ]; then
-                  cp "$FILE" "$ALIGNED_DIR/$(basename "${TRANSCRIPT%.xml}").mp3"
+                  if [ -n "$TRANSCRIPT" ]; then
+                    TARGET_NAME="$(basename "${TRANSCRIPT%.xml}").mp3"
+                    KIND=exact
+                    if [ "$(normalize_name "$BASENAME")" != "$(normalize_name "$TARGET_NAME")" ]; then KIND=other; fi
+                    if [ "$KIND" = "$pass" ]; then cp "$FILE" "$ALIGNED_DIR/$TARGET_NAME"; fi
+                  fi
                 fi
-              fi
+              done
             done
           }
 
@@ -604,29 +617,49 @@ jobs:
             fi
           done
 
+          normalize_name() {
+            printf '%s' "$1" | sed -E 's/[^A-Za-z0-9._-]+/./g; s/\.+/./g'
+          }
+
+          # Copies the files of one source directory under the names of the current transcripts. An episode can have more
+          # than one file in a source (for example the asset of an earlier title next to the one named like the current
+          # transcript). The files that are not named like the transcript are copied first, so the one with the
+          # transcript's name wins, whatever order the file system lists them in.
           align_copy() {
             local source_dir="$1"
             local extension="$2"
             local destination_dir="$3"
+            local pass
 
             [ -d "$source_dir" ] || return 0
 
-            find "$source_dir" -type f -name "*.${extension}" -print0 | while IFS= read -r -d '' FILE; do
-              BASENAME="$(basename "$FILE")"
-              if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
-                EPISODE_NUMBER="${BASH_REMATCH[1]}"
-                TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
+            for pass in other exact; do
+              find "$source_dir" -type f -name "*.${extension}" -print0 | sort -z | while IFS= read -r -d '' FILE; do
+                BASENAME="$(basename "$FILE")"
+                KIND=exact
+                if [[ "$BASENAME" =~ ^Episode[.\ ]([0-9]{2})[.\ ] ]]; then
+                  EPISODE_NUMBER="${BASH_REMATCH[1]}"
+                  TRANSCRIPT="$(find transcripts -maxdepth 1 -type f -name "Episode ${EPISODE_NUMBER} - *.xml" | head -n 1)"
 
-                if [ -n "$TRANSCRIPT" ]; then
-                  TARGET_NAME="$(basename "${TRANSCRIPT%.xml}.${extension}")"
+                  if [ -n "$TRANSCRIPT" ]; then
+                    TARGET_NAME="$(basename "${TRANSCRIPT%.xml}.${extension}")"
+                    if [ "$(normalize_name "$BASENAME")" != "$(normalize_name "$TARGET_NAME")" ]; then
+                      KIND=other
+                    fi
+                  else
+                    TARGET_NAME="$BASENAME"
+                  fi
                 else
                   TARGET_NAME="$BASENAME"
                 fi
-              else
-                TARGET_NAME="$BASENAME"
-              fi
 
-              cp "$FILE" "$destination_dir/$TARGET_NAME"
+                [ "$KIND" = "$pass" ] || continue
+                if [ "$KIND" = other ]; then
+                  echo "::warning::$BASENAME is not named like the transcript of its episode ($TARGET_NAME). It is used only when no asset with the transcript's name exists."
+                fi
+
+                cp "$FILE" "$destination_dir/$TARGET_NAME"
+              done
             done
           }
 
