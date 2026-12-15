@@ -709,6 +709,103 @@ jobs:
             done
           done < <(find transcripts -maxdepth 1 -type f -name "Episode *.xml" | sort)
 
+          # The release records the content of the MP3 and the VTT of every episode that was uploaded as a pair
+          # (asset-versions.json). An upload that stops between the two files leaves a new VTT next to the previous MP3,
+          # and nothing else would tell. The files about to be published are compared with that record. This tag's record
+          # wins over the previous release's record, and episodes without an entry are not checked. A batch run checks
+          # only the episodes it selected, the run without the batch input checks all of them. The episodes this run
+          # replaces are skipped, because they are written again below.
+          VERSIONS_FILE="asset-versions.json"
+          VERSIONS_DIR="$PLAN_DIR/versions"
+          mkdir -p "$VERSIONS_DIR/current" "$VERSIONS_DIR/previous" "$VERSIONS_DIR/out"
+
+          if grep -Fxq -- "$VERSIONS_FILE" "$PLAN_DIR/existing-assets.txt"; then
+            if ! gh release download "$TAG" --pattern "$VERSIONS_FILE" --dir "$VERSIONS_DIR/current"; then
+              echo "::error::Could not download $VERSIONS_FILE of release $TAG, so the MP3 and VTT pairs cannot be checked. No MP3, VTT or ZIP was uploaded (the cue cache was already uploaded in the first step). Run the workflow again."
+              exit 1
+            fi
+          fi
+          if [ -n "$PREVIOUS_TAG" ]; then
+            # A previous release without the record, or a download that fails, means no record. A partly written file is removed.
+            if ! gh release download "$PREVIOUS_TAG" --pattern "$VERSIONS_FILE" --dir "$VERSIONS_DIR/previous"; then
+              rm -f "$VERSIONS_DIR/previous/$VERSIONS_FILE"
+            fi
+          fi
+
+          # A record that is not valid JSON would end the merge below with a jq error and nothing else. It is reported with the
+          # way out instead, before any MP3, VTT or ZIP is uploaded.
+          check_versions_file() {
+            local file="$1" release="$2" recovery="$3"
+            # An empty file holds no entries, like a missing record. It is not an error.
+            if [ ! -s "$file" ]; then return 0; fi
+            if jq -e 'type == "object" and ((.episodes // {}) | type == "object" and all(.[]; type == "object"))' "$file" > /dev/null 2>&1; then
+              return 0
+            fi
+            {
+              echo "## The pair record cannot be read"
+              echo
+              echo "The file $VERSIONS_FILE of release $release is not valid JSON or does not have the expected structure, so the MP3 and VTT pairs cannot be checked. No MP3, VTT or ZIP was uploaded in this run (the cue cache was already uploaded in the first step)."
+              echo
+              echo "$recovery"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::$VERSIONS_FILE of release $release cannot be read. $recovery"
+            return 1
+          }
+
+          VERSION_SOURCES=()
+          if [ -f "$VERSIONS_DIR/previous/$VERSIONS_FILE" ]; then
+            check_versions_file "$VERSIONS_DIR/previous/$VERSIONS_FILE" "$PREVIOUS_TAG" "Run the workflow again. If it fails the same way, delete the file with 'gh release delete-asset $PREVIOUS_TAG $VERSIONS_FILE --yes' and run it again: the episodes that only that record covers are then not checked until they are uploaded again." || exit 1
+            VERSION_SOURCES+=("$VERSIONS_DIR/previous/$VERSIONS_FILE")
+          fi
+          if [ -f "$VERSIONS_DIR/current/$VERSIONS_FILE" ]; then
+            check_versions_file "$VERSIONS_DIR/current/$VERSIONS_FILE" "$TAG" "Delete the file with 'gh release delete-asset $TAG $VERSIONS_FILE --yes' and run the workflow again for tag $TAG: the episodes that only that record covers are then not checked until they are uploaded again." || exit 1
+            VERSION_SOURCES+=("$VERSIONS_DIR/current/$VERSIONS_FILE")
+          fi
+          if [ "${#VERSION_SOURCES[@]}" -gt 0 ]; then
+            jq -S -s '{schema: "asset-versions.v1", episodes: (map(.episodes // {}) | add)}' "${VERSION_SOURCES[@]}" > "$VERSIONS_DIR/merged.json"
+          else
+            echo '{"schema":"asset-versions.v1","episodes":{}}' > "$VERSIONS_DIR/merged.json"
+          fi
+
+          MISMATCHED=""
+          while IFS= read -r TRANSCRIPT; do
+            NAME="$(basename "${TRANSCRIPT%.xml}")"
+            if ! [[ "$NAME" =~ ^Episode\ ([0-9]{2})\  ]]; then continue; fi
+            NUMBER="${BASH_REMATCH[1]}"
+
+            if [ "$PARTIAL" = "true" ] && ! grep -Fxq -- "$TRANSCRIPT" /tmp/changed_files.txt; then continue; fi
+            if grep -Fxq -- "$NAME" <<< "$PASS_NAMES"; then continue; fi
+
+            RECORDED_MP3="$(jq -r --arg n "$NUMBER" '.episodes[$n].mp3 // empty' "$VERSIONS_DIR/merged.json")"
+            RECORDED_VTT="$(jq -r --arg n "$NUMBER" '.episodes[$n].vtt // empty' "$VERSIONS_DIR/merged.json")"
+            if [ -z "$RECORDED_MP3" ] || [ -z "$RECORDED_VTT" ]; then continue; fi
+            if [ ! -f "$ARCHIVE_DIR/$NAME.mp3" ] || [ ! -f "$VTT_DIR/$NAME.vtt" ]; then continue; fi
+
+            ACTUAL_MP3="$(sha256sum "$ARCHIVE_DIR/$NAME.mp3" | cut -d ' ' -f 1)"
+            ACTUAL_VTT="$(sha256sum "$VTT_DIR/$NAME.vtt" | cut -d ' ' -f 1)"
+            if [ "$ACTUAL_MP3" != "$RECORDED_MP3" ] || [ "$ACTUAL_VTT" != "$RECORDED_VTT" ]; then
+              MISMATCHED+="$NUMBER,"
+              echo "::error::Episode $NUMBER: the MP3 and the VTT of the release are not the pair recorded for this episode (recorded ${RECORDED_MP3:0:12} and ${RECORDED_VTT:0:12}, found ${ACTUAL_MP3:0:12} and ${ACTUAL_VTT:0:12})."
+            fi
+          done < <(find transcripts -maxdepth 1 -type f -name "Episode *.xml" | sort)
+
+          if [ -n "$MISMATCHED" ]; then
+            MISMATCHED="${MISMATCHED%,}"
+            if [ "$PARTIAL" = "true" ]; then REDO_INPUT="episodes"; else REDO_INPUT="include_episodes"; fi
+
+            {
+              echo "## MP3 and VTT do not match the recorded pair"
+              echo
+              echo "For the episodes below, the MP3 and VTT in the release are not the pair that an earlier run recorded before it uploaded them. That run most likely stopped between the two uploads of an episode, or before it reached a later episode. No MP3, VTT or ZIP was uploaded in this run (the cue cache was already uploaded in the first step)."
+              echo
+              echo "Episodes to redo: $MISMATCHED"
+              echo
+              echo "Run the workflow again with \`$REDO_INPUT=$MISMATCHED\` for tag $TAG. The cue cache is already uploaded, so cached cues are not charged again when the cache restores completely."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The MP3 and VTT of episodes $MISMATCHED do not match the recorded pair. Run again with $REDO_INPUT=$MISMATCHED for tag $TAG."
+            exit 1
+          fi
+
           python3 - "$ARCHIVE_FILE" <<'PY'
           import sys
           from pathlib import Path
@@ -747,6 +844,30 @@ jobs:
           # Episodes that passed in this run replace their VTT and MP3 as a pair, VTT first. When one upload fails the job
           # stops at once, so the release never goes on to publish a ZIP, feed or Pages built from a half replaced pair.
           mapfile -t PASS_LIST < <(printf '%s' "$PASS_NAMES" | sed '/^$/d')
+
+          # The record is written before the pairs are uploaded and holds the content each pair will have. When the
+          # uploads stop half way, the files of the release no longer match the record, and the next run reports it.
+          # The record is replaced the same way as any asset (delete, then upload). A run that stops in that moment
+          # leaves the release without a record, and the pairs are then not checked until they are uploaded again.
+          jq -S . "$VERSIONS_DIR/merged.json" > "$VERSIONS_DIR/next.json"
+          for NAME in ${PASS_LIST[@]+"${PASS_LIST[@]}"}; do
+            if [[ "$NAME" =~ ^Episode\ ([0-9]{2})\  ]]; then
+              jq -S --arg n "${BASH_REMATCH[1]}" \
+                --arg m "$(sha256sum "$ARCHIVE_DIR/$NAME.mp3" | cut -d ' ' -f 1)" \
+                --arg v "$(sha256sum "$VTT_DIR/$NAME.vtt" | cut -d ' ' -f 1)" \
+                '.episodes[$n] = {mp3: $m, vtt: $v}' "$VERSIONS_DIR/next.json" > "$VERSIONS_DIR/next.tmp"
+              mv "$VERSIONS_DIR/next.tmp" "$VERSIONS_DIR/next.json"
+            fi
+          done
+
+          CURRENT_RECORD="$VERSIONS_DIR/current/$VERSIONS_FILE"
+          if [ "$(jq '.episodes | length' "$VERSIONS_DIR/next.json")" -gt 0 ] && { [ ! -f "$CURRENT_RECORD" ] || ! cmp -s <(jq -S . "$CURRENT_RECORD") "$VERSIONS_DIR/next.json"; }; then
+            cp "$VERSIONS_DIR/next.json" "$VERSIONS_DIR/out/$VERSIONS_FILE"
+            if ! gh release upload "$TAG" "$VERSIONS_DIR/out/$VERSIONS_FILE" --clobber < /dev/null; then
+              echo "::error::Could not upload $VERSIONS_FILE to release $TAG. No MP3, VTT or ZIP was replaced in this run. Run the workflow again."
+              exit 1
+            fi
+          fi
           for INDEX in "${!PASS_LIST[@]}"; do
             NAME="${PASS_LIST[$INDEX]}"
 
@@ -841,7 +962,7 @@ jobs:
 
       - name: Mark release as latest
         id: latest
-        # Same condition as the feed and Pages. The release holds a complete set of MP3 files at this point, and the new RSS goes
+        # Same condition as the feed and Pages. The release holds a complete, checked set of MP3 files at this point, and the new RSS goes
         # live only after this step. Between the switch and the deployment of Pages (the publish-pages job), the RSS online is still
         # the previous one while releases/latest/download resolves to this release. An episode whose file name did not change
         # resolves in both. An episode whose transcript title changed has a new file name in this release, so its link in the
