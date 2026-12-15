@@ -21,7 +21,8 @@
       6. writes the state file.
 
     The script never uploads videos (no video creation call exists in it). The only HTTP exit for YouTube is Invoke-YouTubeApi, which counts every call
-    and its quota cost.
+    and its quota cost. A request that is sent again after a transient failure (no response, 429, 5xx) is charged its
+    quota cost again.
 
     Modes:
       sync        Default. Synchronizes the episodes described above.
@@ -298,7 +299,9 @@ function Send-YouTubeHttp {
         [Parameter(Mandatory)][string]$Uri,
         [hashtable]$Headers = @{},
         [object]$Body,
-        [string]$ContentType
+        [string]$ContentType,
+        # Quota units charged again for every retried request. The first request of a call is counted by Invoke-YouTubeApi.
+        [int]$RetryQuotaCost = 0
     )
 
     $attempt = 0
@@ -331,6 +334,7 @@ function Send-YouTubeHttp {
         if ($transient -and $attempt -lt 3) {
             Start-Sleep -Seconds (2 -shl $attempt)
             $attempt++
+            if ($RetryQuotaCost -gt 0) { $script:QuotaUsed += $RetryQuotaCost }
             continue
         }
 
@@ -412,7 +416,7 @@ function Invoke-YouTubeApi {
 
     switch ($Endpoint) {
         'videos.delete' {
-            $null = Send-YouTubeHttp -Method 'DELETE' -Uri "$($script:ApiBase)/videos?$queryText" -Headers $headers
+            $null = Send-YouTubeHttp -Method 'DELETE' -Uri "$($script:ApiBase)/videos?$queryText" -Headers $headers -RetryQuotaCost $script:QuotaCost[$Endpoint]
             return $null
         }
         'captions.insert' {
@@ -429,18 +433,19 @@ function Invoke-YouTubeApi {
             $startHeaders['X-Upload-Content-Type'] = 'application/octet-stream'
             $startHeaders['X-Upload-Content-Length'] = [string]$UploadBytes.Length
             $start = Send-YouTubeHttp -Method 'POST' -Uri "$($script:UploadBase)/captions?uploadType=resumable&part=snippet" `
-                -Headers $startHeaders -Body ([System.Text.Encoding]::UTF8.GetBytes($metadata)) -ContentType 'application/json; charset=UTF-8'
+                -Headers $startHeaders -Body ([System.Text.Encoding]::UTF8.GetBytes($metadata)) -ContentType 'application/json; charset=UTF-8' `
+                -RetryQuotaCost $script:QuotaCost[$Endpoint]
             $sessionUri = @($start.Headers['Location'])[0]
             if ([string]::IsNullOrWhiteSpace($sessionUri)) {
                 throw [YouTubeApiException]::new('Http', 0, 'The upload session response did not contain a Location header.')
             }
 
-            $upload = Send-YouTubeHttp -Method 'PUT' -Uri $sessionUri -Headers $headers -Body $UploadBytes -ContentType 'application/octet-stream'
+            $upload = Send-YouTubeHttp -Method 'PUT' -Uri $sessionUri -Headers $headers -Body $UploadBytes -ContentType 'application/octet-stream' -RetryQuotaCost $script:QuotaCost[$Endpoint]
             return ConvertFrom-Json -InputObject ([string]$upload.Content) -AsHashtable
         }
         default {
             $path = $Endpoint.Split('.')[0]
-            $response = Send-YouTubeHttp -Method 'GET' -Uri "$($script:ApiBase)/${path}?$queryText" -Headers $headers
+            $response = Send-YouTubeHttp -Method 'GET' -Uri "$($script:ApiBase)/${path}?$queryText" -Headers $headers -RetryQuotaCost $script:QuotaCost[$Endpoint]
             return ConvertFrom-Json -InputObject ([string]$response.Content) -AsHashtable
         }
     }
