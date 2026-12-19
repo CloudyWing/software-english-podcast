@@ -1,0 +1,97 @@
+{
+  "schema": "youtube-sync-state.v1",
+  "updatedAtUtc": "2026-12-19T08:55:56Z",
+  "episodes": {
+    "01": {
+      "contentVersion": "b6f2575e",
+      "videoId": "qOclEceSOD4",
+      "captionId": "AUieDabssYtjlf3DIOwjWPred11JuKAnmXj1FlwHP18QOYyKTfV-hsKpe9Yd78VOWt_wZJHaS3OwG8tpNkg",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:31Z"
+    },
+    "02": {
+      "contentVersion": "ae37cfa1",
+      "videoId": "y6de0gBxaMw",
+      "captionId": "AUieDaYrmO1PV36Otea615qTA50u3Mniz_ZscebQOsB-Uffg6_C3j121TFZDfi-BiWPCBvF7J52EAhhtt-8",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:33Z"
+    },
+    "03": {
+      "contentVersion": "a4093576",
+      "videoId": "wyyxCA9PZG8",
+      "captionId": "AUieDaZUBmuIsgcNpMFDeRM5Pl7BoTCvsw0vom79Zqz6Tk_4y7tPfXhI8ps0WC62du6IThyFAPaCG1rzncU",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:35Z"
+    },
+    "04": {
+      "contentVersion": "b16a3b56",
+      "videoId": "JiPpXw8h82A",
+      "captionId": "AUieDaY7O8jrdtgHSgQtaTjPpDaZ4t8WZHOBjNC79m21bBEbODjeAHZ2wtYkrDfp5dk2Ca76iLzr-vXUxlw",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:37Z"
+    },
+    "05": {
+      "contentVersion": "a139b73f",
+      "videoId": "nMGRCPLtu3I",
+      "captionId": "AUieDaYPTpuR-p2yROhBTbyuyQUBHTW8P-wGlNsp5YeJv-gzVzjq0AXYrPXfvi-V35--ZKa3FM4VootnZT0",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:39Z"
+    },
+    "06": {
+      "contentVersion": "91bb23b6",
+      "videoId": "MdG1Wh6rIgc",
+      "captionId": "AUieDaZlhhibU6irM-fqac2Ie5Lw3o6rNbsiEZE8kaHYif_5zJzr7eZDx9sDLXpWtOr0gE5FWvrnFC5bNro",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:41Z"
+    },
+    "07": {
+      "contentVersion": "1b657b35",
+      "videoId": "3Roxgy_Oeks",
+      "captionId": "AUieDaaXPUIGgRl2hdmzHzKgvKuO97o2CuwkRUckLuw60dva9S0vMX9gQkczHPThNyPwCdeszm9dKqe134I",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:43Z"
+    },
+    "08": {
+      "contentVersion": "6dc87d7d",
+      "videoId": "wFeJ--J8Zm8",
+      "captionId": "AUieDaY9eTptrv-IHFw-D9PCMAt5HhCsmR-UyBXCbVRuA28U_5JJ4IB5OUiT2t5uVd8yGNJvLRzYdCohAKM",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:45Z"
+    },
+    "09": {
+      "contentVersion": "2df32a68",
+      "videoId": "GVJNGL2ko-4",
+      "captionId": "AUieDabkXNzErJH5mcdCHyLBGVsLa1SOOI3YKp_twlhwTRfPYuezVIRZdUU-8DUIwQZa1EBMWT_GqpjJvFI",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:48Z"
+    },
+    "10": {
+      "contentVersion": "2a8ab44e",
+      "videoId": "DKKwAqSfw9g",
+      "captionId": "AUieDaatY7wR2DPjhGc1m37kHHWHdrDhTPxQH25y-7bWrDB8BhnZ-yjWqYwjbh2Nd94gL2DbDgKC4AffoQ4",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:51Z"
+    },
+    "11": {
+      "contentVersion": "b9a07916",
+      "videoId": "2__qrsq-b3o",
+      "captionId": "AUieDabra4bMR-wnH-MR6b6K88CXiP9h12G4Z0fhuQK1gqUxNby9bjuKNJ1bVJv25uUc_YQDKxegzme3f1s",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:52Z"
+    },
+    "12": {
+      "contentVersion": "856311ad",
+      "videoId": "tMNiBPuSUbg",
+      "captionId": "AUieDabnDcMPM2Fv60XnspsdYXCV1bEJltOqqX-aHN5wF7JHxJY_8NBTzOc0dYdCAoGX4_exnzNVhh3JoTY",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:54Z"
+    },
+    "13": {
+      "contentVersion": "4407e65b",
+      "videoId": "dv_PB7CFm-k",
+      "captionId": "AUieDabM1Szohes2HdtDqMAhLjgGToWixnlkiD98lQmNJTI64kZzPUl9KNRBK_X8sMepzccYL-DWQwO7eow",
+      "pendingDeletes": [],
+      "syncedAtUtc": "2026-12-19T08:55:56Z"
+    }
+  }
+}
