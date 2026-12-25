@@ -37,10 +37,15 @@
     <sub alias="C P U">CPU</sub>...
     <sub alias="C P U">CPU</sub> stands for Central Processing Unit.
     Even with <sub alias="A I">AI</sub> accelerators, the <sub alias="C P U">CPU</sub> still orchestrates the entire control flow and business logic.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <sub alias="C P U">CPU</sub> 是 Central Processing Unit 的縮寫。
+    即使有了 <sub alias="A I">AI</sub> 加速器，<sub alias="C P U">CPU</sub> 仍然負責協調整個控制流程與商業邏輯。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     A high core-count <sub alias="C P U">CPU</sub> is essential for compiling large codebases and running containerized workloads simultaneously.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    <sub alias="C P U">CPU</sub> 是 Central Processing Unit 的縮寫。即使有了 <sub alias="A I">AI</sub> 加速器，<sub alias="C P U">CPU</sub> 仍然負責協調整個控制流程與商業邏輯。
     高核心數的 <sub alias="C P U">CPU</sub> 對於同時編譯大型程式碼庫和執行容器化工作負載至關重要。
   </voice>
 
@@ -106,7 +111,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="T P U">TPU</sub>...
     <sub alias="T P U">TPU</sub> stands for Tensor Processing Unit.
-    Google designed <sub alias="T P U">TPU</sub> s to accelerate deep learning workloads in data centers.
+    Google designed <sub alias="T P Us">TPUs</sub> to accelerate deep learning workloads in data centers.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="T P U">TPU</sub> 是 Tensor Processing Unit 的縮寫。Google 設計了 <sub alias="T P U">TPU</sub> 來加速資料中心的深度學習工作負載。
@@ -126,10 +131,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Kernel...
     The kernel functions as a bridge between applications and the actual data processing done at the hardware level.
-    The Linux kernel is the foundation for both Android and most cloud server operating systems.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     核心充當應用程式與硬體層級實際資料處理之間的橋樑。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The Linux kernel is the foundation for both Android and most cloud server operating systems.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Linux 核心是 Android 與大多數雲端伺服器作業系統的基礎。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
@@ -145,12 +154,17 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="R A M">RAM</sub>...
-    <sub alias="R A M">RAM</sub> stands for Random Access Memory. Loading a 70 billion parameter model into <sub alias="R A M">RAM</sub> makes you really appreciate every gigabyte of memory.
-    Container memory limits prevent one noisy neighbor from consuming all available <sub alias="R A M">RAM</sub>.
+    <sub alias="R A M">RAM</sub> stands for Random Access Memory.
+    Loading a 70 billion parameter model into <sub alias="R A M">RAM</sub> makes you really appreciate every gigabyte of memory.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="R A M">RAM</sub> 是 Random Access Memory 的縮寫。
     將一個 700 億參數的模型載入 <sub alias="R A M">RAM</sub> 會讓你真心感謝每一 GB 的記憶體空間。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Container memory limits prevent one noisy neighbor from consuming all available <sub alias="R A M">RAM</sub>.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     容器記憶體限制可防止一個「吵鬧的鄰居」耗盡所有可用的 <sub alias="R A M">RAM</sub>。
   </voice>
 
@@ -169,10 +183,15 @@
     <sub alias="S S D">SSD</sub>...
     <sub alias="S S D">SSD</sub> stands for Solid State Drive.
     DirectStorage can use high-throughput <sub alias="N V M E">NVMe</sub> storage and <sub alias="G P U">GPU</sub> decompression to reduce <sub alias="C P U">CPU</sub> overhead during massive asset loading.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <sub alias="S S D">SSD</sub> 是 Solid State Drive 的縮寫。
+    DirectStorage 可運用 <sub alias="N V M E">NVMe</sub> 的高吞吐量，並透過 <sub alias="G P U">GPU</sub> 解壓縮降低大量載入資產時的 <sub alias="C P U">CPU</sub> 負擔。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Databases benefit from <sub alias="N V M E">NVMe</sub> SSDs because random I/O latency drops to microseconds instead of milliseconds.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    <sub alias="S S D">SSD</sub> 是 Solid State Drive 的縮寫。DirectStorage 可運用 <sub alias="N V M E">NVMe</sub> 的高吞吐量，並透過 <sub alias="G P U">GPU</sub> 解壓縮降低大量載入資產時的 <sub alias="C P U">CPU</sub> 負擔。
     資料庫受益於 <sub alias="N V M E">NVMe</sub> <sub alias="S S D">SSD</sub>，因為隨機 I/O 延遲從毫秒降至微秒。
   </voice>
 
@@ -212,6 +231,11 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     「在本機上可以跑」是分散式系統開發中最危險的一句話。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    When debugging webhooks from third-party services, use a tunneling tool like ngrok to expose your localhost to the internet.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在偵錯來自第三方服務的 Webhook 時，可使用 ngrok 等通道工具將本機暴露至網際網路。
   </voice>
 
@@ -228,12 +252,17 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     IP Address...
-    IP Address stands for Internet Protocol Address. Managing IP allow-lists in a dynamic cluster is a nightmare without a service mesh.
-    IPv6 was designed to solve the address exhaustion problem of IPv4.
+    IP Address stands for Internet Protocol Address.
+    Managing IP allow-lists in a dynamic cluster is a nightmare without a service mesh.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     IP Address 是 Internet Protocol Address 的縮寫。
     在動態叢集中管理 IP 允許清單，如果沒有服務網格協助，簡直是場惡夢。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    IPv6 was designed to solve the address exhaustion problem of IPv4.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     IPv6 的設計目的是解決 IPv4 位址耗盡的問題。
   </voice>
 
@@ -250,12 +279,23 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="D N S">DNS</sub>...
-    <sub alias="D N S">DNS</sub> stands for Domain Name System. It's always <sub alias="D N S">DNS</sub>. If your microservices can't discover each other, check the internal <sub alias="D N S">DNS</sub> first.
-    <sub alias="D N S">DNS</sub> TTL values control how long clients cache resolved IP addresses.
+    <sub alias="D N S">DNS</sub> stands for Domain Name System.
+    It's always <sub alias="D N S">DNS</sub>.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="D N S">DNS</sub> 是 Domain Name System 的縮寫。
-    總是 <sub alias="D N S">DNS</sub> 的問題。如果你的微服務找不到彼此，先檢查內部 <sub alias="D N S">DNS</sub>。
+    總是 <sub alias="D N S">DNS</sub> 的問題。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    If your microservices can't discover each other, check the internal <sub alias="D N S">DNS</sub> first.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    如果你的微服務找不到彼此，先檢查內部 <sub alias="D N S">DNS</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="D N S">DNS</sub> TTL values control how long clients cache resolved IP addresses.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="D N S">DNS</sub> TTL 值控制客戶端快取解析出的 IP 位址的時間。
   </voice>
 
@@ -274,10 +314,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Port...
     Container orchestration typically maps ephemeral ports, so hardcoding port 80 is a relic of the past.
-    Port 443 is the standard for <sub alias="H T T P S">HTTPS</sub> traffic, while port 22 is reserved for <sub alias="S S H">SSH</sub>.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     容器調度通常會映射臨時連接埠，所以寫死 Port 80 已經是過去式了。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Port 443 is the standard for <sub alias="H T T P S">HTTPS</sub> traffic, while port 22 is reserved for <sub alias="S S H">SSH</sub>.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Port 443 是 <sub alias="H T T P S">HTTPS</sub> 流量的標準埠，而 Port 22 保留給 <sub alias="S S H">SSH</sub> 使用。
   </voice>
 
@@ -290,22 +334,26 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    插座
+    通訊端
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Socket...
     <sub alias="Web Sockets">WebSockets</sub> provide the persistent bi-directional link needed for real-time <sub alias="A I">AI</sub> agents.
-    <sub alias="G R P C">gRPC</sub> streaming relies on persistent socket connections to push updates from server to client.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Web Socket">WebSocket</sub> 提供了即時 <sub alias="A I">AI</sub> 代理所需的持久雙向連結。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="G R P C">gRPC</sub> streaming relies on persistent socket connections to push updates from server to client.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="G R P C">gRPC</sub> 串流依賴持久的 Socket 連線，將伺服器更新推送給客戶端。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        為了讓這條連線上傳輸的資料更有效率，我們需要定義溝通的規則。這也是現代後端效能優化的戰場。
+        為了讓這條連線上傳輸的資料更有效率，我們需要定義溝通的規則。這也是現代後端效能最佳化的戰場。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -316,10 +364,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Protocol...
     Choosing between <sub alias="G R P C">gRPC</sub> and <sub alias="rest">REST</sub> is a protocol decision that drastically impacts your <sub alias="A P I">API</sub> performance.
-    The <sub alias="H T T P">HTTP</sub>/3 protocol uses <sub alias="quick">QUIC</sub> instead of <sub alias="T C P">TCP</sub> to reduce connection setup latency.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     在 <sub alias="G R P C">gRPC</sub> 和 <sub alias="rest">REST</sub> 之間做選擇，是個會劇烈影響 <sub alias="A P I">API</sub> 效能的協定決策。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The <sub alias="H T T P">HTTP</sub>/3 protocol uses <sub alias="quick">QUIC</sub> instead of <sub alias="T C P">TCP</sub> to reduce connection setup latency.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="H T T P three">HTTP/3</sub> 協定使用 <sub alias="quick">QUIC</sub> 而非 <sub alias="T C P">TCP</sub>，以降低連線建立的延遲。
   </voice>
 
@@ -329,10 +381,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Bandwidth...
     Bandwidth is the maximum data transfer rate of a network connection.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    頻寬是網路連線的最大資料傳輸速率。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Low bandwidth between services can cause bottlenecks even when individual servers are fast.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    頻寬是網路連線的最大資料傳輸速率。即使各伺服器本身很快，服務之間的頻寬不足仍可能造成瓶頸。
+    即使各伺服器本身很快，服務之間的頻寬不足仍可能造成瓶頸。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -341,10 +398,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Throughput...
     Throughput measures how much data is actually transferred in a given time period.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    吞吐量衡量在特定時間內實際傳輸了多少資料。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Benchmarking <sub alias="A P I">API</sub> throughput under peak load helps you plan capacity before launch.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    吞吐量衡量在特定時間內實際傳輸了多少資料。在峰值負載下對 <sub alias="A P I">API</sub> 吞吐量進行基準測試，有助於在上線前規劃容量。
+    在峰值負載下對 <sub alias="A P I">API</sub> 吞吐量進行基準測試，有助於在上線前規劃容量。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -361,10 +423,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Latency...
     For edge <sub alias="A I">AI</sub> applications, network latency is the ultimate enemy of user experience.
-    P99 latency matters more than average latency because it reflects the worst user experience.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     對於邊緣 <sub alias="A I">AI</sub> 應用程式來說，網路延遲是使用者體驗的終極敵人。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    P99 latency matters more than average latency because it reflects the worst user experience.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     P99 延遲比平均延遲更重要，因為它反映了最糟糕的使用者體驗。
   </voice>
 
@@ -379,6 +445,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It depends, but usually, it's a mix. If you have a high throughput requirement, you definitely need a powerful <sub alias="C P U">CPU</sub> and sufficient <sub alias="R A M">RAM</sub> to handle concurrent connections. But, if your Latency is high, no matter how fast your <sub alias="N P U">NPU</sub> or <sub alias="S S D">SSD</sub> is, the user will still feel the lag.
+        <?caption-zh 看情況，不過通常兩者都有影響。?>
+        <?caption-zh 如果你的吞吐量需求很高，就一定需要強大的 CPU 和足夠的 RAM 來處理併發連線。?>
+        <?caption-zh 但如果延遲很高，不管 NPU 或 SSD 有多快，使用者還是會覺得卡。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -393,6 +462,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. That's why understanding the underlying Protocol and optimizing your <sub alias="D N S">DNS</sub> resolution is just as critical as upgrading your hardware specs.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 所以了解底層協定、最佳化 DNS 解析，和升級硬體規格一樣重要。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -400,8 +471,8 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        硬體與網路是基礎。下集，我們也會繼續探討讓電腦運作的核心原理。
-        我是曉臻，下集見！
+        硬體與網路是基礎。讓電腦運作的核心原理，還有很多值得探索。
+        我是曉臻，我們下次見！
       </prosody>
     </mstts:express-as>
   </voice>
@@ -409,6 +480,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Catch you later!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

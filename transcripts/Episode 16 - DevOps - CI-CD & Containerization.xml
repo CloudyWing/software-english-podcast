@@ -175,10 +175,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Platform as a Product...
     Platform as a product treats internal platform capabilities as a product for developers.
-    Interview developers before changing the deployment template so the platform solves real team pain.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     平台即產品把內部平台能力視為提供給開發者的產品。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Interview developers before changing the deployment template so the platform solves real team pain.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     修改部署範本前先訪談開發者，讓平台解決團隊真實痛點。
   </voice>
 
@@ -188,10 +192,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Golden Path...
     A golden path is the recommended workflow for shipping software safely and consistently.
-    The team documented a golden path for new microservices, including logging, alerts, and deployment defaults.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     黃金路徑是安全且一致交付軟體的建議流程。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The team documented a golden path for new microservices, including logging, alerts, and deployment defaults.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     團隊為新微服務記錄黃金路徑，包含日誌、警示與部署預設值。
   </voice>
 
@@ -220,10 +228,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Progressive Delivery...
     Progressive delivery releases changes gradually using canary deployments or feature flags.
-    Roll out the new checkout service to five percent of users before enabling it for everyone.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     漸進式交付透過金絲雀部署或功能旗標逐步釋出變更。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Roll out the new checkout service to five percent of users before enabling it for everyone.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     先將新的結帳服務開放給百分之五的使用者，再啟用給所有人。
   </voice>
 
@@ -233,10 +245,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Ephemeral Environment...
     An ephemeral environment is created for a short-lived task and destroyed when the task is done.
-    Create an ephemeral environment for each pull request so reviewers can test the feature in isolation.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     臨時環境是為短期任務建立，任務完成後即銷毀的環境。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Create an ephemeral environment for each pull request so reviewers can test the feature in isolation.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     為每個 Pull Request 建立臨時環境，讓審查者能隔離測試功能。
   </voice>
 
@@ -290,10 +306,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Continuous Verification...
     Continuous verification checks production signals automatically during and after a release.
-    Pause the rollout when continuous verification detects higher error rates in the canary deployment.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     持續驗證會在發布期間與發布後自動檢查正式環境訊號。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Pause the rollout when continuous verification detects higher error rates in the canary deployment.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當持續驗證偵測到金絲雀部署的錯誤率升高時，應暫停推出。
   </voice>
 
@@ -303,10 +323,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     eBPF...
     eBPF lets programs run safely inside the Linux kernel to observe or control system behavior.
-    Use eBPF-based observability when the team needs network and runtime signals without changing application code.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     eBPF 讓程式能安全地在 Linux 核心內執行，以觀察或控制系統行為。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use eBPF-based observability when the team needs network and runtime signals without changing application code.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當團隊需要網路與執行期訊號，又不想修改應用程式碼時，可使用 eBPF 型可觀測性。
   </voice>
 
@@ -316,10 +340,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     GenAI Observability...
     GenAI observability tracks prompts, model responses, latency, token usage, and tool calls.
-    Monitor token usage and tool failures so the agent does not silently become expensive or unreliable.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     生成式 <sub alias="A I">AI</sub> 可觀測性追蹤提示詞、模型回應、延遲、Token 使用量與工具呼叫。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Monitor token usage and tool failures so the agent does not silently become expensive or unreliable.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     監控 Token 使用量與工具失敗，避免代理人默默變貴或變得不可靠。
   </voice>
 
@@ -493,6 +521,12 @@
   <voice name="zh-TW-HsiaoChenNeural">
     設定 Ingress 規則以將外部流量路由至內部服務。
   </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    For new clusters, consider the Gateway <sub alias="A P I">API</sub>, the recommended successor to Ingress.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    新的叢集可以考慮 Gateway <sub alias="A P I">API</sub>，它是官方建議用來接替 Ingress 的方案。
+  </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     機密資訊
@@ -511,10 +545,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     KServe...
     KServe is a Kubernetes-native platform for serving machine learning and generative <sub alias="A I">AI</sub> models.
-    Use KServe when the team needs autoscaling, canary rollout, and standardized model inference on Kubernetes.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     KServe 是 Kubernetes 原生的平台，用於服務機器學習與生成式 <sub alias="A I">AI</sub> 模型。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use KServe when the team needs autoscaling, canary rollout, and standardized model inference on Kubernetes.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當團隊需要在 Kubernetes 上自動擴展、金絲雀釋出與標準化模型推論時，可以使用 KServe。
   </voice>
 
@@ -524,17 +562,21 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Chaos Engineering...
     Chaos engineering deliberately injects failures into production systems to uncover weaknesses before they cause incidents.
-    Netflix pioneered chaos engineering with Chaos Monkey, a tool that randomly terminates instances to ensure services are fault-tolerant.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     混沌工程故意向正式系統注入故障，以在事故發生前找出弱點。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Netflix pioneered chaos engineering with Chaos Monkey, a tool that randomly terminates instances to ensure services are fault-tolerant.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Netflix 以 Chaos Monkey 開創了混沌工程，這個工具隨機終止執行個體，確保服務具有容錯能力。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        以前部署都要手動 copy 檔案，現在有了 <sub alias="C I C D">CI/CD</sub> Pipeline 真的方便很多。
+        以前部署都要手動 copy 檔案，現在有了 <sub alias="C I C D">CI/CD</sub> 管線真的方便很多。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -542,6 +584,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Automation is freedom. A good <sub alias="C I C D">CI/CD</sub> Pipeline ensures that your Artifact runs the same way in Staging as it does in Production. And with Containers, "it works on my machine" is no longer an excuse.
+        <?caption-zh 自動化就是自由。?>
+        <?caption-zh 好的 CI/CD 管線能確保成品在預備環境與正式環境的執行方式相同。?>
+        <?caption-zh 有了容器，「在我的電腦上可以跑」就不再是藉口了。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -556,6 +601,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It has a steep learning curve. But managing a Cluster of Pods without it? That's even harder.
+        <?caption-zh 它的學習曲線很陡。?>
+        <?caption-zh 但不用它來管理一整個叢集的 Pod 呢？?>
+        <?caption-zh 那更困難。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -571,6 +619,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

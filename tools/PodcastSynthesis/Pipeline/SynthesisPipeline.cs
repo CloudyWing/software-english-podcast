@@ -41,6 +41,7 @@ public sealed class SynthesisPipeline(
         string episodeName = Path.GetFileNameWithoutExtension(input);
         EpisodeDocument episode = new EpisodeParser().Parse(input);
         IReadOnlyList<CueRequest> requests = new CueRequestBuilder().Build(episode);
+        IReadOnlyDictionary<int, string> translations = new CaptionTranslationBuilder().Build(episode);
         using StagedOutputs staged = new();
         string mp3Temporary = staged.Stage(mp3);
         string vttTemporary = staged.Stage(vtt);
@@ -112,7 +113,7 @@ public sealed class SynthesisPipeline(
         ReportStatus status = failedGates.Count == 0 ? ReportStatus.Pass : ReportStatus.GateFailed;
         warnings.AddRange(BuildWarnings(evaluation.Gates));
 
-        await (vttWriter ?? new VttWriter()).WriteAsync(vttTemporary, timeline, cancellationToken).ConfigureAwait(false);
+        await (vttWriter ?? new VttWriter()).WriteAsync(vttTemporary, timeline, translations, cancellationToken).ConfigureAwait(false);
         SynthesisReport result = new(
             SynthesisReport.SchemaName,
             episodeName,

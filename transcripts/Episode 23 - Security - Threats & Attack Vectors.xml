@@ -97,8 +97,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    供應鏈攻擊針對軟體供應鏈中較不安全的環節。
-    除了找漏洞，另一個更簡單的方法，就是直接騙過使用者。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        除了找漏洞，另一個更簡單的方法，就是直接騙過使用者。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -170,10 +173,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Prompt Injection...
     Prompt injection manipulates the <sub alias="A I">AI</sub> model to ignore its safety rules.
-    Review every prompt injection report as a security issue, not just a bad answer.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     提示詞注入操弄 <sub alias="A I">AI</sub> 模型以忽略其安全規則。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Review every prompt injection report as a security issue, not just a bad answer.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     審查每一份提示詞注入報告時，應把它視為安全問題，而不只是回答品質不佳。
   </voice>
 
@@ -183,10 +190,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Indirect Prompt Injection...
     Indirect prompt injection hides malicious instructions inside content the <sub alias="A I">AI</sub> system reads.
-    The agent summarized a web page that secretly told it to send private ticket data to an attacker.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     間接提示詞注入把惡意指令藏在 <sub alias="A I">AI</sub> 系統讀取的內容中。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The agent summarized a web page that secretly told it to send private ticket data to an attacker.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     代理人摘要一個網頁時，頁面暗中要求它把私人工單資料傳給攻擊者。
   </voice>
 
@@ -196,10 +207,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Jailbreak...
     A jailbreak tries to bypass an <sub alias="A I">AI</sub> system's safety instructions or policy limits.
-    The red team wrote jailbreak prompts to test whether the support bot would reveal restricted procedures.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     越獄嘗試繞過 <sub alias="A I">AI</sub> 系統的安全指令或政策限制。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The red team wrote jailbreak prompts to test whether the support bot would reveal restricted procedures.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     紅隊撰寫越獄提示詞，測試客服機器人是否會透露受限流程。
   </voice>
 
@@ -217,10 +232,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Data Poisoning...
     Data poisoning corrupts training or reference data so the system learns the wrong behavior.
-    Do not import public support examples into the training set until the team checks them for poisoned content.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     資料投毒破壞訓練或參考資料，讓系統學到錯誤行為。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Do not import public support examples into the training set until the team checks them for poisoned content.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     團隊檢查公開支援案例是否含有投毒內容前，不應匯入訓練資料集。
   </voice>
 
@@ -230,10 +249,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Model Poisoning...
     Model poisoning compromises a model so it behaves incorrectly or exposes hidden behavior.
-    Verify model artifacts and their source before deploying a downloaded model into production.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     模型投毒破壞模型，使其行為錯誤或暴露隱藏行為。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Verify model artifacts and their source before deploying a downloaded model into production.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將下載的模型部署到正式環境前，應驗證模型成品與來源。
   </voice>
 
@@ -243,10 +266,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Vector Store Poisoning...
     Vector store poisoning inserts malicious or misleading documents into a retrieval system.
-    Filter and review indexed documents so the <sub alias="A I">AI</sub> assistant does not retrieve attacker-controlled instructions.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     向量儲存投毒把惡意或誤導性文件插入檢索系統。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Filter and review indexed documents so the <sub alias="A I">AI</sub> assistant does not retrieve attacker-controlled instructions.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     過濾並審查索引文件，避免 <sub alias="A I">AI</sub> 助理檢索到攻擊者控制的指令。
   </voice>
 
@@ -256,10 +283,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Tool Misuse...
     Tool misuse happens when an <sub alias="A I">AI</sub> system calls an approved tool for an unsafe or unintended purpose.
-    Limit the refund tool so the agent can draft a request but cannot issue payment without approval.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     工具濫用指 <sub alias="A I">AI</sub> 系統把已核准工具用在不安全或非預期目的上。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Limit the refund tool so the agent can draft a request but cannot issue payment without approval.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     限制退款工具，讓代理人只能草擬申請，不能未經核准直接付款。
   </voice>
 
@@ -269,15 +300,23 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Excessive Agency...
     Excessive agency gives an <sub alias="A I">AI</sub> system more autonomy or permissions than the task requires.
-    Remove production write access from the agent if it only needs to summarize incident data.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     過度授權代理給 <sub alias="A I">AI</sub> 系統超出任務需要的自主性或權限。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Remove production write access from the agent if it only needs to summarize incident data.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     若代理人只需要摘要事件資料，就移除它的正式環境寫入權限。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    這些都是 <sub alias="A I">AI</sub> 時代的新攻擊面。但別忘了，傳統的注入手法依然是排行榜上的常客。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        這些都是 <sub alias="A I">AI</sub> 時代的新攻擊面。但別忘了，傳統的注入手法依然是排行榜上的常客。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -356,9 +395,16 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    在網路層級，攻擊者試圖癱瘓服務或竊聽通訊，常見手法如下。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        在網路層級，攻擊者試圖癱瘓服務或竊聽通訊，常見手法如下。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    分散式阻斷服務攻擊
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     DDoS...
     DDoS stands for Distributed Denial of Service.
@@ -408,10 +454,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Deepfake...
     A deepfake uses <sub alias="A I">AI</sub> to generate convincing fake audio or video of a real person, making them appear to say or do things they never did.
-    Attackers used a deepfake audio of a CEO's voice to authorize a fraudulent wire transfer of over two hundred thousand dollars.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     深度偽造使用 <sub alias="A I">AI</sub> 生成一個真實人物令人信服的偽造音訊或影片，讓他們看起來說了或做了從未發生的事。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Attackers used a deepfake audio of a CEO's voice to authorize a fraudulent wire transfer of over two hundred thousand dollars.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     攻擊者使用執行長聲音的深度偽造音訊，授權了一筆超過二十萬美元的詐欺電匯。
   </voice>
 
@@ -422,19 +472,10 @@
       </prosody>
     </mstts:express-as>
   </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          I'll be watching my logs tonight. Stay safe out there!
-        </lang>
-      </prosody>
-    </mstts:express-as>
-  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        每次看到新聞有資料外洩，通常都是什麼原因造成的？
+        Phoebe，每次看到新聞有資料外洩，通常都是什麼原因造成的？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -442,6 +483,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Often it's simple things like unpatched Vulnerabilities or Phishing. But in code, <sub alias="sequel">SQL</sub> Injection and <sub alias="X S S">XSS</sub> are still surprisingly common.
+        <?caption-zh 通常是很簡單的原因，像是沒有修補的弱點或網路釣魚。?>
+        <?caption-zh 但在程式碼方面，SQL Injection 和 XSS 仍然出乎意料地常見。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -456,6 +499,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Never trust user input. And beware of Supply Chain Attacks—your dependencies might be the trojan horse.
+        <?caption-zh 永遠不要信任使用者的輸入。?>
+        <?caption-zh 還要當心供應鏈攻擊，你的相依套件可能就是特洛伊木馬。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -472,6 +517,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Stay safe!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 注意安全！?>
       </prosody>
     </mstts:express-as>
   </voice>

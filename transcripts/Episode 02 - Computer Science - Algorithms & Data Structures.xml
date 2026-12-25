@@ -31,10 +31,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Time Complexity...
     Time complexity estimates how the runtime increases with the input size.
-    Reducing time complexity from O-N-squared to O-N-log-N can save hours of processing time.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     時間複雜度估算執行時間如何隨輸入大小增加而變化。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Reducing time complexity from O-N-squared to O-N-log-N can save hours of processing time.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將時間複雜度從 O(n^2) 降低到 O(n log n) 可以節省數小時的處理時間。
   </voice>
 
@@ -44,11 +48,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Space Complexity...
     Space complexity measures the memory required by the algorithm.
-    In mobile development, optimizing space complexity is often more critical than speed.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     空間複雜度衡量演算法所需的記憶體。
-    在行動開發中，優化空間複雜度往往比速度更關鍵。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    In mobile development, optimizing space complexity is often more critical than speed.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    在行動開發中，最佳化空間複雜度往往比速度更關鍵。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -57,10 +65,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Big O Notation...
     Big O notation describes the worst-case performance of an algorithm.
-    O(1) space complexity means the algorithm uses the same amount of memory regardless of input size.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     大 O 符號描述演算法在最差情況下的效能表現。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    O(1) space complexity means the algorithm uses the same amount of memory regardless of input size.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     O(1) 空間複雜度表示演算法使用的記憶體量不隨輸入大小改變。
   </voice>
 
@@ -70,10 +82,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Constant Time...
     Accessing an array index takes constant time, or O(1).
-    Hash table lookups are O(1) on average, making them ideal for caching key-value data.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     存取陣列索引花費常數時間，即 O(1)。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Hash table lookups are O(1) on average, making them ideal for caching key-value data.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     雜湊表查找平均為 O(1)，使其成為快取鍵值資料的理想選擇。
   </voice>
 
@@ -83,10 +99,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Logarithmic Time...
     Binary search runs in logarithmic time, or O(log n).
-    B-tree indexes in relational databases provide O(log N) lookups, which is why they scale so well.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     二元搜尋以對數時間執行，即 O(log n)。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    B-tree indexes in relational databases provide O(log N) lookups, which is why they scale so well.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     關聯式資料庫中的 B-tree 索引提供 O(log N) 的查找效能，這就是它們能夠良好擴展的原因。
   </voice>
 
@@ -120,11 +140,15 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Stack...
-    A stack follows the First-In-Last-Out (<sub alias="last in first out">LIFO</sub>) principle.
+    A stack follows the Last-In-First-Out (<sub alias="last in first out">LIFO</sub>) principle.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    堆疊遵循後進先出 (<sub alias="last in first out">LIFO</sub>) 原則。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Undo features in text editors are typically implemented using a stack.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    堆疊遵循先進後出 (<sub alias="last in first out">LIFO</sub>) 原則。
     文字編輯器中的復原功能通常是使用堆疊實作的。
   </voice>
 
@@ -134,10 +158,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Queue...
     A queue follows the First-In-First-Out (<sub alias="first in first out">FIFO</sub>) principle.
-    Message brokers like <sub alias="Rabbit M Q">RabbitMQ</sub> rely heavily on efficient queue structures.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     佇列遵循先進先出 (<sub alias="first in first out">FIFO</sub>) 的原則。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Message brokers like <sub alias="Rabbit M Q">RabbitMQ</sub> rely heavily on efficient queue structures.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 <sub alias="Rabbit M Q">RabbitMQ</sub> 這樣的訊息代理高度依賴高效的佇列結構。
   </voice>
 
@@ -147,10 +175,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Hash Map...
     Use a hash map for fast lookups based on keys.
-    Distributed caches like Redis are essentially giant, networked hash maps.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     使用雜湊表來根據鍵值進行快速查找。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Distributed caches like Redis are essentially giant, networked hash maps.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 Redis 這樣的分散式快取本質上就是巨大的網路化雜湊表。
   </voice>
 
@@ -160,10 +192,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Graph...
     Graphs are used to model social networks and map routes.
-    Apache Airflow models task dependencies as a directed acyclic graph to determine their execution order.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     圖被用來模擬社群網路與地圖路徑。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Apache Airflow models task dependencies as a directed acyclic graph to determine their execution order.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Apache Airflow 使用有向無環圖表示 Task 的上下游相依，並據此決定執行順序。
   </voice>
 
@@ -173,10 +209,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Linked List...
     A linked list stores elements in nodes, where each node holds a value and a pointer to the next.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    鏈結串列以節點儲存元素，每個節點包含值和指向下一個節點的指標。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Linked lists allow O(1) insertions at the head but O(N) lookups, unlike arrays.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    鏈結串列以節點儲存元素，每個節點包含值和指向下一個節點的指標。鏈結串列允許在頭部進行 O(1) 插入，但查找需要 O(N)，與陣列不同。
+    鏈結串列允許在頭部進行 O(1) 插入，但查找需要 O(N)，與陣列不同。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -185,10 +226,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Tree...
     A tree is a hierarchical data structure with a root and child nodes.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    樹是一種具有根節點和子節點的階層式資料結構。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Binary search trees enable O(log N) lookups when the tree is balanced.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    樹是一種具有根節點和子節點的階層式資料結構。平衡的二元搜尋樹可實現 O(log N) 的查找。
+    平衡的二元搜尋樹可實現 O(log N) 的查找。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -197,10 +243,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Heap...
     A heap is a tree-based data structure that always keeps the minimum or maximum element at the root.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    堆積是一種基於樹的資料結構，始終將最小或最大元素保留在根節點。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Priority queues in task schedulers are typically implemented using a min-heap.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    堆積是一種基於樹的資料結構，始終將最小或最大元素保留在根節點。任務排程器中的優先佇列通常使用最小堆積來實作。
+    任務排程器中的優先佇列通常使用最小堆積來實作。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -217,12 +268,24 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Vector Database...
     Vector databases are optimized for storing and querying high-dimensional vector embeddings.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    向量資料庫針對儲存與查詢高維度向量嵌入進行了最佳化。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     This is the backbone of <sub alias="rag">RAG</sub> systems for retrieving strict context for LLMs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    向量資料庫針對儲存與查詢高維度向量嵌入進行了最佳化。這是 <sub alias="rag">RAG</sub> 系統為大型語言模型檢索精確上下文的骨幹。
-    有了結構，最後我們需要演算法來驅動資料。
-    資料結構是食材，演算法就是食譜。只有兩者搭配，才能端出好菜。
+    這是 <sub alias="rag">RAG</sub> 系統為大型語言模型檢索精確上下文的骨幹。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        有了結構，最後我們需要演算法來驅動資料。
+        資料結構是食材，演算法就是食譜。只有兩者搭配，才能端出好菜。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -231,10 +294,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Recursion...
     Recursion breaks a complex problem into smaller self-similar sub-problems.
-    Tree traversal algorithms are naturally expressed with recursion since each subtree is itself a tree.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     遞迴將一個複雜的問題分解成更小的自我相似子問題。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Tree traversal algorithms are naturally expressed with recursion since each subtree is itself a tree.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     樹的走訪演算法天然適合用遞迴表達，因為每個子樹本身就是一棵樹。
   </voice>
 
@@ -244,10 +311,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Sorting...
     Efficient sorting algorithms like Quick Sort are fundamental for optimizing search operations.
-    Merge sort is often preferred for stable sorts because it preserves the relative order of equal elements.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     像快速排序這樣的高效排序演算法，是最佳化搜尋操作的基礎。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Merge sort is often preferred for stable sorts because it preserves the relative order of equal elements.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     合併排序常用於穩定排序，因為它會保留相等元素的相對順序。
   </voice>
 
@@ -257,10 +328,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Dynamic Programming...
     Dynamic Programming optimizes recursive problems by caching intermediate results.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    動態規劃透過快取中間結果來最佳化遞迴問題。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     The longest common subsequence algorithm, used in diff tools, is a classic dynamic programming problem.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    動態規劃透過快取中間結果來優化遞迴問題。
     用於 diff 工具的最長公共子序列演算法，是動態規劃的經典問題。
   </voice>
 
@@ -271,10 +346,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Greedy Algorithm...
     A greedy algorithm always picks the locally optimal choice at each step.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    貪婪演算法在每一步都選取當下最優的選擇。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Dijkstra's shortest path algorithm is a classic example of a greedy approach.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    貪婪演算法在每一步都選取當下最優的選擇。Dijkstra 最短路徑演算法是貪婪策略的經典範例。
+    Dijkstra 最短路徑演算法是貪婪策略的經典範例。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
@@ -287,6 +367,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Well, you might not write Quick Sort from scratch, but understanding Time Complexity is key to scalability. When you are retrieving context for a <sub alias="rag">RAG</sub> system, choosing between a Hash Map and a Vector Database can make or break your query speed.
+        <?caption-zh 你可能不需要從頭手寫 Quick Sort，但了解時間複雜度是可擴展性的關鍵。?>
+        <?caption-zh 為 RAG 系統檢索上下文時，選擇雜湊表還是向量資料庫，會決定查詢速度的好壞。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -301,6 +383,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Algorithms aren't just for interviews; they are the logic behind every efficient system.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 演算法不只是為了面試，它們是每個高效系統背後的邏輯。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -317,6 +401,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

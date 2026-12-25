@@ -10,10 +10,9 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          曉臻，
-          Stop! Show me your ID badge.
-        </lang>
+        Stop! Show me your ID badge.
+        <?caption-zh 站住！?>
+        <?caption-zh 出示你的識別證。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -27,9 +26,9 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          I'm practicing Zero Trust. Trust no one, verify everything!
-        </lang>
+        I'm practicing Zero Trust. Trust no one, verify everything!
+        <?caption-zh 我正在實踐零信任。?>
+        <?caption-zh 不信任任何人，驗證一切！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -87,9 +86,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Salt makes food taste better, and passwords harder to crack.
-        </lang>
+        Salt makes food taste better, and passwords harder to crack.
+        <?caption-zh 鹽能讓食物更美味，也讓密碼更難破解。?>
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        哈，這個比喻很好記！保護完密碼，我們再來看軟體本身的成分表。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -112,10 +117,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="S L S A">SLSA</sub>...
     <sub alias="S L S A">SLSA</sub> is a framework for improving software supply chain integrity.
-    Use <sub alias="S L S A">SLSA</sub> levels to explain how the build system protects source code, dependencies, and artifacts.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="salsa">SLSA</sub> 是改善軟體供應鏈完整性的框架。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use <sub alias="S L S A">SLSA</sub> levels to explain how the build system protects source code, dependencies, and artifacts.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 <sub alias="salsa">SLSA</sub> 等級說明建置系統如何保護原始碼、相依性套件與成品。
   </voice>
 
@@ -125,10 +134,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Attestation...
     An attestation is a signed statement that records verifiable claims about an artifact, such as how and where it was built.
-    Verify the build attestation before promoting a container image to production.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Attestation 是記錄成品可驗證宣告的簽署聲明，例如成品如何產生及在哪裡建置。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Verify the build attestation before promoting a container image to production.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將 Container Image 提升至 Production 前，應先驗證 Build Attestation。
   </voice>
 
@@ -138,10 +151,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Build Provenance...
     Build provenance records where an artifact came from and how it was produced.
-    Require build provenance before allowing a container image into the production registry.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     建置來源證明記錄成品來自哪裡，以及它如何被產生。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Require build provenance before allowing a container image into the production registry.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     容器映像檔進入正式 Registry 前，應要求提供建置來源證明。
   </voice>
 
@@ -151,10 +168,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Sigstore...
     Sigstore helps teams sign, verify, and audit software artifacts.
-    Sign release artifacts with Sigstore so deployment can reject unsigned packages.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Sigstore 協助團隊簽署、驗證並稽核軟體成品。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Sign release artifacts with Sigstore so deployment can reject unsigned packages.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 Sigstore 簽署發布成品，讓部署流程拒絕未簽署的套件。
   </voice>
 
@@ -164,10 +185,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Policy as Code...
     Policy as code expresses security and compliance rules in machine-evaluable files that can be reviewed and versioned.
-    Reject a deployment automatically when its policy evaluation finds a privileged container or an unsigned artifact.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Policy as Code 將安全與法遵規則寫成可由機器評估、審查及版本控制的檔案。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Reject a deployment automatically when its policy evaluation finds a privileged container or an unsigned artifact.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當 Policy Evaluation 發現 Privileged Container 或未簽署成品時，自動拒絕部署。
   </voice>
 
@@ -182,7 +207,17 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="T L S">TLS</sub> 是 Transport Layer Security 的縮寫。
     <sub alias="T L S">TLS</sub> 加密網際網路上的流量，取代了 <sub alias="S S L">SSL</sub>。
-    嚴格的存取控制能有效防止未經授權的行為。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        嚴格的存取控制能有效防止未經授權的行為。
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    身分驗證
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Authentication...
@@ -237,14 +272,17 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-     管控了內部的權限還不夠，外部的敵人可是隨時準備攻進來的。網路安全設施就是我們的城牆。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        管控了內部的權限還不夠，外部的敵人可是隨時準備攻進來的。網路安全設施就是我們的城牆。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Check the firewall rule, nothing is getting through!
-        </lang>
+        Check the firewall rule, nothing is getting through!
+        <?caption-zh 檢查一下防火牆規則，什麼都連不過去！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -334,6 +372,9 @@
     </mstts:express-as>
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    <sub alias="C I A">CIA</sub> 三要素
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="C I A">CIA</sub> Triad...
     <sub alias="C I A">CIA</sub> stands for Confidentiality, Integrity, and Availability.
@@ -416,10 +457,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="A I">AI</sub> Red Teaming...
     <sub alias="A I">AI</sub> red teaming tests how an <sub alias="A I">AI</sub> system behaves under adversarial prompts and unsafe scenarios.
-    Run <sub alias="A I">AI</sub> red teaming before launching an internal assistant that can access customer records.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A I">AI</sub> 紅隊演練測試 <sub alias="A I">AI</sub> 系統在對抗性提示詞與不安全情境下的行為。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Run <sub alias="A I">AI</sub> red teaming before launching an internal assistant that can access customer records.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     具備客戶紀錄存取能力的內部助理上線前，應先執行 <sub alias="A I">AI</sub> 紅隊演練。
   </voice>
 
@@ -440,10 +485,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Output Validation...
     Output validation checks generated content before another system acts on it.
-    Validate the <sub alias="A I">AI</sub> response against a schema before sending it to the deployment workflow.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     輸出驗證會在另一個系統採取行動前檢查生成內容。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Validate the <sub alias="A I">AI</sub> response against a schema before sending it to the deployment workflow.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將 <sub alias="A I">AI</sub> 回應送進部署流程前，先用 Schema 驗證格式。
   </voice>
 
@@ -453,10 +502,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Secret Management...
     Secret management centralizes the storage, rotation, and access control of credentials, <sub alias="A P I">API</sub> keys, and certificates.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    秘密管理集中處理帳號密碼、<sub alias="A P I">API</sub> 金鑰和憑證的儲存、輪換和存取控制。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Tools like HashiCorp Vault and Azure Key Vault reduce the risk of hardcoded secrets and can automate rotation for supported secret types after rotation is configured.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    秘密管理集中處理憑證、<sub alias="A P I">API</sub> 金鑰和憑證的儲存、輪換和存取控制。
     HashiCorp Vault 和 Azure Key Vault 等工具可降低機密資料被硬編碼的風險，並能在支援的 Secret 類型完成設定後自動輪替。
   </voice>
 
@@ -474,10 +527,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Tool Permission...
     Tool permission defines which tools an <sub alias="A I">AI</sub> agent can call and what actions it can perform.
-    Give the support agent read-only ticket access until a human approves any customer-impacting change.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     工具權限定義 <sub alias="A I">AI</sub> 代理人可以呼叫哪些工具，以及能執行哪些動作。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Give the support agent read-only ticket access until a human approves any customer-impacting change.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在人工核准任何影響客戶的變更前，只給客服代理人唯讀工單存取權。
   </voice>
 
@@ -487,22 +544,21 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Agent Sandbox...
     An agent sandbox isolates an <sub alias="A I">AI</sub> agent's code execution, files, and network access.
-    Run generated scripts inside an agent sandbox so a mistake cannot modify production systems.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     代理沙箱隔離 <sub alias="A I">AI</sub> 代理人的程式碼執行、檔案與網路存取。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Run generated scripts inside an agent sandbox so a mistake cannot modify production systems.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在代理沙箱內執行生成的腳本，避免錯誤修改正式系統。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    資訊安全是不容忽視的領域，這裡提到的每個術語都可能關係到公司的生死存亡。
-  </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Don't be the one who clicks the phishing link!
-        </lang>
+        資訊安全是不容忽視的領域，這裡提到的每個術語都可能關係到公司的生死存亡。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -517,6 +573,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Encryption is reversible; Hashing is one-way. You should always Hash passwords with Salt. And for access control, adopt a Zero Trust architecture.
+        <?caption-zh 加密是可逆的，雜湊則是單向的。?>
+        <?caption-zh 密碼一定要加鹽後再雜湊。?>
+        <?caption-zh 至於存取控制，請採用零信任架構。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -531,6 +590,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Use short expiration times and refresh tokens. Authentication is hard; don't roll your own crypto.
+        <?caption-zh 使用較短的有效期限與更新權杖。?>
+        <?caption-zh 身分驗證很難，不要自己發明加密機制。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -547,6 +608,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Stay safe!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 注意安全！?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -10,9 +10,8 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          曉臻，We need to circle back and deep dive into the low hanging fruits to maximize synergy.
-        </lang>
+        We need to circle back and deep dive into the low hanging fruits to maximize synergy.
+        <?caption-zh 我們需要之後再回頭討論，深入研究那些容易達成的目標，讓綜效最大化。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -162,10 +161,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Touch Base...
     Can we touch base tomorrow morning regarding the progress?
-    Let's touch base after the deployment to confirm everything went smoothly.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     我們明天早上可以聯繫一下進度嗎？
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Let's touch base after the deployment to confirm everything went smoothly.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     讓我們在部署後保持聯繫，確認一切進展順利。
   </voice>
 
@@ -222,7 +225,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        在討論複雜問題時，精確表達觀點至關重要。
+        除了深入研究，開會時也常需要表達自己的立場。Phoebe，你通常會怎麼開頭？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -230,8 +233,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          // 這句根本和上下文無關
-          從我的觀點來看，這個 Podcast 是最棒的！
+          我會先說 From my perspective，也就是「從我的觀點來看」，語氣會比較客氣。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -239,7 +241,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        謝謝你的觀點，Phoebe。我們接著來看更多表達觀點的詞彙。
+        很實用！我們接著來看更多表達觀點的詞彙。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -339,7 +341,7 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    意見
+    顧慮
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Concern...
@@ -379,10 +381,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Workaround...
     Is there a temporary workaround while we fix the bug?
-    We shipped a workaround to unblock the release, but a proper fix is tracked in the backlog.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     在我們修復 Bug 的同時，有暫時的變通解決方法嗎？
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    We shipped a workaround to unblock the release, but a proper fix is tracked in the backlog.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     我們發布了一個解決方法來解除發布的阻礙，但適當的修正已在待辦清單中追蹤。
   </voice>
 
@@ -403,10 +409,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Summarize...
     Can you use <sub alias="A I">AI</sub> to summarize the key points of this thread?
-    Please summarize the meeting decisions in the shared doc so everyone is aligned.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     你能用 <sub alias="A I">AI</sub> 摘要這個討論串的重點嗎？
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Please summarize the meeting decisions in the shared doc so everyone is aligned.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     請在共享文件中摘要會議決策，讓所有人保持一致。
   </voice>
 
@@ -449,10 +459,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Psychological Safety...
     Psychological safety is the belief that you can speak up, ask questions, or admit mistakes without fear of punishment.
-    Teams with high psychological safety ship faster because engineers raise concerns early instead of hiding problems until they become crises.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     心理安全感是一種信念，讓你相信自己可以發言、提問或承認錯誤而不必擔心受到懲罰。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Teams with high psychological safety ship faster because engineers raise concerns early instead of hiding problems until they become crises.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     心理安全感高的團隊交付速度更快，因為工程師會提早提出問題，而不是將問題隱藏直到演變成危機。
   </voice>
 
@@ -462,13 +476,6 @@
         <lang xml:lang="zh-TW">
           清晰的溝通能節省無數的開發時間。使用這些精準的單字，不僅能讓會議更有效率，也能展現你的專業素養。
         </lang>
-      </prosody>
-    </mstts:express-as>
-  </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        Alright, let's wrap up and take this offline.
       </prosody>
     </mstts:express-as>
   </voice>
@@ -483,6 +490,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. That's why Async Communication is respectful. Don't demand a Sync meeting unless it's a blocker.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 所以非同步溝通是一種尊重。?>
+        <?caption-zh 除非是阻礙進度的問題，否則不要要求開同步會議。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -497,6 +507,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Always. "Underpromise and overdeliver." It manages expectations and builds trust.
+        <?caption-zh 一直都是。?>
+        <?caption-zh 「少承諾，多交付。」?>
+        <?caption-zh 這能管理期望並建立信任。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -505,7 +518,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         軟實力跟硬技術一樣重要。
-        我是主持人曉臻，祝工作順心，下集見！
+        我是主持人曉臻，祝工作順心，下次見！
       </prosody>
     </mstts:express-as>
   </voice>
@@ -513,6 +526,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

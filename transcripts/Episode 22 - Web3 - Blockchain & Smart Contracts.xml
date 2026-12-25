@@ -5,6 +5,15 @@
       <prosody rate="+10%">
         歡迎來到 Web3 與區塊鏈篇。無論你是否投身這個領域，了解去中心化網路的基本術語，能讓你跟上最新的技術趨勢。這集我們介紹鏈上開發的核心詞彙。
   </prosody></mstts:express-as></voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        <lang xml:lang="zh-TW">
+          曉臻，我聽說在區塊鏈上，程式碼就是法律，是真的嗎？
+        </lang>
+      </prosody>
+    </mstts:express-as>
+  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
@@ -125,10 +134,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Ethereum...
-    Ethereum is the most popular platform for smart contracts.
+    Ethereum is a blockchain platform that runs smart contracts.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    以太坊是最受歡迎的智慧合約平台。
+    以太坊是可執行智慧合約的區塊鏈平台。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -147,10 +156,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Gas Fee...
-    Gas fees compensate miners for the computational energy required to process transactions.
+    Gas fees pay validators to process and secure transactions on the network.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Gas 費是為了補償礦工處理交易所消耗的運算能量。
+    Gas 費支付給驗證者，作為處理交易與維護網路安全的報酬。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -200,10 +209,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Stablecoin...
     A stablecoin is a crypto token pegged to a stable asset like the US dollar.
-    Teams settle cross-border payments in stablecoins to avoid the volatility of other tokens.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     穩定幣是一種與美元等穩定資產掛鉤的加密代幣。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Teams settle cross-border payments in stablecoins to avoid the volatility of other tokens.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     團隊用穩定幣結算跨境付款，以避開其他代幣的波動。
   </voice>
 
@@ -326,10 +339,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Restaking...
     Restaking allows validators to reuse their staked assets to simultaneously secure multiple protocols, earning additional yield.
-    EigenLayer popularized restaking on Ethereum, letting node operators extend their economic security to new services without locking up additional capital.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     重新質押允許驗證者重複使用其質押資產，同時為多個協議提供安全保障並獲得額外收益。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    EigenLayer popularized restaking on Ethereum, letting node operators extend their economic security to new services without locking up additional capital.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     EigenLayer 在以太坊上推廣了重新質押，讓節點運營商無需鎖定額外資本就能為新服務擴展其經濟安全性。
   </voice>
 
@@ -339,11 +356,11 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="R W A">RWA</sub>...
     <sub alias="R W A">RWA</sub> stands for Real World Assets.
-    Tokenizing <sub alias="R W A">RWA</sub> like real estate or government bonds is one of the fastest-growing on-chain use cases in 2026.
+    Tokenizing <sub alias="R W A">RWA</sub> like real estate or government bonds is a growing on-chain use case.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="R W A">RWA</sub> 是 Real World Assets 的縮寫。
-    把房地產或政府債券這類現實世界資產代幣化，是 2026 年鏈上成長最快的應用之一。
+    把房地產或政府債券這類現實世界資產代幣化，是正在成長的鏈上應用。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -357,6 +374,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Mostly, yes. That's why Security Audits for Smart Contracts are critical. Once it's on the Blockchain, it's immutable.
+        <?caption-zh 大致上是的。?>
+        <?caption-zh 所以智慧合約的安全稽核非常重要。?>
+        <?caption-zh 一旦上了區塊鏈，就無法更改。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -371,6 +391,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         You might look into Layer 2 solutions to scale. But managing your Private Key is still the user's biggest responsibility.
+        <?caption-zh 你可以考慮用 Layer 2 方案來擴展。?>
+        <?caption-zh 但管理私鑰仍然是使用者最大的責任。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -387,6 +409,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -33,10 +33,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Terminal...
     The terminal provides a direct interface to the kernel, bypassing the graphical <sub alias="U I">UI</sub>.
-    Most cloud servers have no <sub alias="gooey">GUI</sub>, so proficiency with the terminal is a non-negotiable skill for DevOps.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     終端機提供了通往核心的直接介面，繞過了圖形化介面。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Most cloud servers have no <sub alias="gooey">GUI</sub>, so proficiency with the terminal is a non-negotiable skill for DevOps.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     大多數雲端伺服器沒有圖形介面，因此熟練使用終端機是 DevOps 的必要技能。
   </voice>
 
@@ -46,10 +50,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Shell...
     Bash, Zsh, and Fish are popular shells for Linux and macOS users.
-    Most developers customize their shell prompt to show git branches and kubernetes contexts.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Bash、Zsh 和 Fish 是 Linux 與 macOS 使用者常用的殼層。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Most developers customize their shell prompt to show git branches and kubernetes contexts.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     大多數開發者會自訂他們的殼層提示字元來顯示 git 分支與 kubernetes 上下文。
   </voice>
 
@@ -60,10 +68,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Pipe...
     A pipe passes the output of one command as input to the next.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    管道將一個指令的輸出作為下一個指令的輸入。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     You can chain commands like pipe grep into awk to parse log files without writing temporary files.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    管道將一個指令的輸出作為下一個指令的輸入。你可以鏈接指令，例如將 grep 的輸出透過管道傳給 awk，無需寫入暫存檔即可解析日誌。
+    你可以鏈接指令，例如將 grep 的輸出透過管道傳給 awk，無需寫入暫存檔即可解析日誌。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     安全殼層
@@ -72,12 +85,16 @@
     <sub alias="S S H">SSH</sub>...
     <sub alias="S S H">SSH</sub> stands for Secure Shell.
     Always use <sub alias="S S H">SSH</sub> keys instead of passwords for authentication to prevent brute-force attacks.
-    <sub alias="S S H">SSH</sub> key-based authentication is required by <sub alias="Git Hub">GitHub</sub> and most cloud providers to push code securely.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="S S H">SSH</sub> 是 Secure Shell 的縮寫。
     務必使用 <sub alias="S S H">SSH</sub> 金鑰而非密碼進行驗證，以防止暴力破解攻擊。
-    <sub alias="Git Hub">GitHub</sub> 和大多數雲端供應商要求使用 <sub alias="S S H">SSH</sub> 金鑰驗證來安全地推送程式碼。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="S S H">SSH</sub> key-based authentication lets you push code to <sub alias="Git Hub">GitHub</sub> without entering a token every time.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <sub alias="S S H">SSH</sub> 金鑰驗證讓你推送程式碼到 <sub alias="Git Hub">GitHub</sub> 時，不必每次輸入權杖。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -111,12 +128,20 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Root...
     Root is the superuser account with full administrative privileges.
-    Running containers as root is a major security risk in modern DevOps.
-    Penetration testers always try to escalate privileges to root to assess the blast radius of a breach.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Root 是擁有完整管理權限的超級使用者帳戶。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Running containers as root is a major security risk in modern DevOps.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     以 Root 身份執行容器是現代 DevOps 中的重大安全風險。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Penetration testers always try to escalate privileges to root to assess the blast radius of a breach.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     滲透測試人員總是嘗試提升權限到 Root，以評估安全漏洞的影響範圍。
   </voice>
 
@@ -126,10 +151,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Permission...
     Correct file permissions prevent unauthorized users from modifying critical system config.
-    The permission bit 644 means the owner can read and write, while group and others can only read.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     正確的檔案權限可防止未經授權的使用者修改關鍵系統設定。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The permission bit 644 means the owner can read and write, while group and others can only read.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     權限位元 644 表示擁有者可以讀寫，而群組和其他人只能讀取。
   </voice>
 
@@ -139,10 +168,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Process...
     Every running application is a process with a unique PID.
-    Use kill -15 to send a graceful shutdown signal to a process before resorting to kill -9.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     每個執行中的應用程式都是一個擁有唯一 PID 的行程。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use kill -15 to send a graceful shutdown signal to a process before resorting to kill -9.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在使用 kill -9 之前，先用 kill -15 向行程發送優雅關閉訊號。
   </voice>
 
@@ -152,10 +185,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Daemon...
     A daemon is a background process that waits for requests, like a web server listening for assignments.
-    Systemd has replaced the old init system as the standard daemon manager on most Linux distributions.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     守護行程是一個在背景等待請求的行程，就像一個網頁伺服器在監聽任務一樣。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Systemd has replaced the old init system as the standard daemon manager on most Linux distributions.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Systemd 已取代舊版的 init 系統，成為大多數 Linux 發行版的標準守護行程管理員。
   </voice>
 
@@ -165,10 +202,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Environment Variable...
     Environment variables store configuration values outside your source code.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    環境變數將設定值儲存在原始碼之外。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Never hardcode <sub alias="A P I">API</sub> keys in scripts; use environment variables and inject them through a secrets manager.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    環境變數將設定值儲存在原始碼之外。切勿將 <sub alias="A P I">API</sub> 金鑰硬編碼在腳本中；應使用環境變數，並透過密鑰管理員注入。
+    切勿將 <sub alias="A P I">API</sub> 金鑰硬編碼在腳本中；應使用環境變數，並透過密鑰管理員注入。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -176,10 +218,15 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     A cron job schedules commands to run automatically at defined intervals.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    Cron Job 會按照設定的時間間隔自動執行指令。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     We use a cron job to trigger database backups every night at 2 A.M.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Cron Job 會按照設定的時間間隔自動執行指令。我們使用 Cron Job 每天凌晨 2 點觸發資料庫備份。
+    我們使用 Cron Job 每天凌晨 2 點觸發資料庫備份。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -197,11 +244,15 @@
     Distro...
     Distro stands for Distribution.
     Alpine Linux is a popular lightweight distro for Docker images.
-    Debian-based distros use apt, while Red Hat-based ones use dnf, so scripts often need to handle both.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Distro 是 Distribution 的縮寫。
     Alpine Linux 是個受歡迎的輕量級發行版，常用於 Docker 映像檔。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Debian-based distros use apt, while Red Hat-based ones use dnf, so scripts often need to handle both.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     基於 Debian 的發行版使用 apt，而基於 Red Hat 的使用 dnf，因此腳本通常需要同時處理兩者。
   </voice>
 
@@ -211,10 +262,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Package Manager...
     Use a package manager like apt or brew to install dependencies.
-    Lock files generated by package managers ensure reproducible dependency versions across all environments.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     使用像 apt 或 brew 這樣的套件管理員來安裝相依套件。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Lock files generated by package managers ensure reproducible dependency versions across all environments.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     套件管理員生成的鎖定檔確保在所有環境中都能取得可重現的相依套件版本。
   </voice>
 
@@ -225,11 +280,15 @@
     Sudo...
     Sudo stands for SuperUser DO.
     It allows a permitted user to execute a command as the superuser.
-    Always check sudo -l to see what commands a user can run with elevated privileges.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Sudo 是 SuperUser DO 的縮寫。
     它允許獲授權的使用者以超級使用者身份執行指令。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Always check sudo -l to see what commands a user can run with elevated privileges.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     務必執行 sudo -l 來查看使用者可以用提升權限執行哪些指令。
   </voice>
 
@@ -244,6 +303,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Because <sub alias="gooey">GUI</sub> tools can fail, but the Shell never lies. When you need to restart a stuck Daemon or fix a Permission issue on a remote server via <sub alias="S S H">SSH</sub>, the Terminal is your only friend.
+        <?caption-zh 因為 GUI 工具可能會失靈，但 Shell 從不說謊。?>
+        <?caption-zh 當你需要透過 SSH 在遠端伺服器上重啟卡住的 Daemon 或修正權限問題時，終端機就是你唯一的朋友。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -258,6 +319,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Then you learn the most important lesson: with great power comes great responsibility—and hopefully, a good backup.
+        <?caption-zh 那你就會學到最重要的一課：能力越大，責任越大，還有希望你有做好備份。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -274,6 +336,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And this is Phoebe. Power to the shell!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh Shell 萬歲！?>
       </prosody>
     </mstts:express-as>
   </voice>

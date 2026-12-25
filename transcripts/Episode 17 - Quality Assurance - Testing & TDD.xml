@@ -132,6 +132,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
+          可以啊，<sub alias="A I">AI</sub> 能幫忙產生測試案例，但要測什麼還是得由我們決定。
           說到 <sub alias="T D D">TDD</sub>，理論上大家都知道很棒，但趕時程的時候真的有人能嚴格遵守「紅燈、綠燈、重構」嗎？
         </lang>
       </prosody>
@@ -381,10 +382,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Contract Testing...
     Contract testing verifies that the <sub alias="A P I">API</sub> messages exchanged between services match a shared contract.
-    Tools like Pact run contract tests independently on each service so you can catch integration issues without a full staging environment.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     合約測試驗證服務之間交換的 <sub alias="A P I">API</sub> 訊息是否符合共享合約。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Tools like Pact run contract tests independently on each service so you can catch integration issues without a full staging environment.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 Pact 這樣的工具會在每個服務上獨立執行合約測試，讓你無需完整的預備環境即可找出整合問題。
   </voice>
 
@@ -399,6 +404,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Ah, the dreaded Flaky Test. It destroys trust in your deployment. You must investigate the root cause—usually it's a race condition or improper Mocking.
+        <?caption-zh 啊，令人害怕的不穩定測試。?>
+        <?caption-zh 它會破壞大家對部署的信任。?>
+        <?caption-zh 你必須追查根本原因，通常是競爭條件或 Mock 使用不當。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -413,6 +421,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Coverage is just a metric. Writing meaningful Integration Tests and checking specific Edge Cases is far more valuable.
+        <?caption-zh 覆蓋率只是一項指標。?>
+        <?caption-zh 撰寫有意義的整合測試並檢查特定的邊際情況，價值高得多。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -429,6 +439,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

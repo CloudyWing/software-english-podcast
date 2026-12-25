@@ -12,7 +12,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          曉臻，工程師也要懂 <sub alias="U X">UX</sub> 嗎？當然！不然做出來的功能如果沒人會用，那程式碼寫得再漂亮也沒意義啊。
+          曉臻，工程師也要懂 <sub alias="U X">UX</sub> 嗎？我以為照著設計稿做就好了。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -20,7 +20,23 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        完全正確，以使用者為中心才是產品成功的關鍵。我們要怎麼了解使用者呢？
+        當然要！不然做出來的功能如果沒人會用，程式碼寫得再漂亮也沒意義。
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        <lang xml:lang="zh-TW">
+          有道理，那我們要從哪裡開始呢？
+        </lang>
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        先從了解使用者開始，以使用者為中心才是產品成功的關鍵。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -101,10 +117,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Figma is a collaborative design tool used by our team.
-    Figma's component libraries and auto-layout features let designers build consistent <sub alias="U I">UI</sub> systems that engineers can reference directly.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Figma 是我們團隊使用的協作設計工具。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Figma's component libraries and auto-layout features let designers build consistent <sub alias="U I">UI</sub> systems that engineers can reference directly.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Figma 的元件庫和自動排版功能讓設計師能夠建立一致的 <sub alias="U I">UI</sub> 系統，工程師可以直接參照使用。
   </voice>
 
@@ -155,7 +175,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        為了確保介面的美觀與易用性。Phoebe，如果不統一規範，大家的 <sub alias="C S S">CSS</sub> 可能會打架打得很慘烈吧？
+        為了確保介面的美觀與易用性，團隊需要一套共同的規範。Phoebe，如果沒有統一，會發生什麼事？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -163,7 +183,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          沒錯，設計系統就像是前端的元件庫，如果沒有定義好，大家的 <sub alias="C S S">CSS</sub> 就會開始打架了。
+          大家的 <sub alias="C S S">CSS</sub> 就會開始打架了！設計系統就像是前端的元件庫，先定義好，畫面才會一致。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -418,24 +438,31 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Design System...
     A design system is a collection of reusable components, guidelines, and patterns that ensure visual and functional consistency across a product.
-    Companies like Airbnb and Google open-sourced their design systems to help teams build faster without reinventing the wheel.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     設計系統是一組可重複使用的元件、指南和模式，確保產品在視覺和功能上的一致性。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Companies like Airbnb and Google open-sourced their design systems to help teams build faster without reinventing the wheel.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Airbnb 和 Google 等公司開源了他們的設計系統，幫助團隊在不重複造輪的情況下更快速地建構。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        有時候覺得工程師好像不需要懂 Design，只要按圖施工就好了？
+        還是常聽到有人說，工程師不需要懂 Design，只要按圖施工就好。Phoebe，你怎麼看？
       </prosody>
     </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Not really. If you understand the difference between a Wireframe and a high-fidelity Mockup, you can catch <sub alias="U X">UX</sub> issues early. Plus, implementing Responsive Design requires engineering logic.
+        I disagree. If you understand the difference between a Wireframe and a high-fidelity Mockup, you can catch <sub alias="U X">UX</sub> issues early. Plus, implementing Responsive Design requires engineering logic.
+        <?caption-zh 我不認同。?>
+        <?caption-zh 如果了解線框圖與高擬真 Mockup 的差別，就能及早發現 UX 問題。?>
+        <?caption-zh 而且，實作響應式設計也需要工程邏輯。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -450,6 +477,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Collaboration improves Usability, and ultimately, the user is the winner.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 合作能提升易用性，最終受惠的是使用者。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -466,6 +495,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

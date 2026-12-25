@@ -135,7 +135,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        真的，過度設計比不設計更可怕。Phoebe，你不覺得感情其實也該追求「高內聚低耦合」嗎？？
+        真的，過度設計比不設計更可怕。Phoebe，你不覺得感情其實也該追求「高內聚低耦合」嗎？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -427,7 +427,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        這就是所謂的「過早優化是萬惡之源」，選擇適合當下規模的架構才是最明智的。
+        這就是所謂的「過早最佳化是萬惡之源」，選擇適合當下規模的架構才是最明智的。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -495,10 +495,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Feature Flag...
     A feature flag lets you enable or disable a feature at runtime without deploying new code.
-    Teams use feature flags to do canary releases, gradually rolling out a new checkout flow to one percent of users before enabling it for everyone.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     特性旗標讓你無需部署新程式碼就能在執行時期啟用或停用功能。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Teams use feature flags to do canary releases, gradually rolling out a new checkout flow to one percent of users before enabling it for everyone.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     團隊使用特性旗標進行金絲雀發布，在為所有人啟用之前先將新結帳流程逐步推出給百分之一的使用者。
   </voice>
 
@@ -508,10 +512,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Hexagonal Architecture...
     Hexagonal architecture isolates the core domain logic from external systems like databases and APIs using ports and adapters.
-    Because the business logic has no dependency on the database, you can swap from <sub alias="sequel">SQL</sub> Server to <sub alias="post gres sequel">PostgreSQL</sub> with zero changes to the domain layer.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     六角形架構使用連接埠和轉接器，將核心領域邏輯與資料庫和 <sub alias="A P I">API</sub> 等外部系統隔離。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Because the business logic has no dependency on the database, you can swap from <sub alias="sequel">SQL</sub> Server to <sub alias="post gres sequel">PostgreSQL</sub> with zero changes to the domain layer.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     因為業務邏輯不依賴資料庫，所以你可以從 <sub alias="sequel">SQL</sub> Server 換到 <sub alias="post gres sequel">PostgreSQL</sub>，而不需要對領域層做任何更動。
   </voice>
 
@@ -521,10 +529,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Vertical Slice Architecture...
     Vertical slice architecture organizes code by feature instead of by technical layer.
-    Each vertical slice holds its own request, handler, and data access, so a feature change touches one folder, not five layers.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     垂直切片架構以功能為單位組織程式碼，而不是依技術分層。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Each vertical slice holds its own request, handler, and data access, so a feature change touches one folder, not five layers.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     每個垂直切片包含自己的請求、處理器與資料存取，所以改一個功能只會動到一個資料夾，而不是五個分層。
   </voice>
 
@@ -539,6 +551,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         You shouldn't force them. Patterns like Strategy or Observer solve specific problems. If you apply them everywhere, you might violate <sub alias="kiss">KISS</sub> (Keep It Simple, Stupid).
+        <?caption-zh 不應該硬套。?>
+        <?caption-zh 像策略模式或觀察者模式，都是用來解決特定問題的。?>
+        <?caption-zh 如果到處套用，可能會違反 KISS 原則（保持簡單）。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -553,6 +568,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Patterns are there to reduce Technical Debt, not to create complex boilerplate.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 模式是用來減少技術債的，不是用來製造複雜的樣板程式碼。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -569,6 +586,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

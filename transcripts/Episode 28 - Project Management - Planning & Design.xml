@@ -174,10 +174,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Deliverable...
     What are the key deliverables for this sprint?
-    Clearly defining deliverables at the start prevents scope creep and sets shared expectations with stakeholders.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     這個衝刺的關鍵可交付成果是什麼？
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Clearly defining deliverables at the start prevents scope creep and sets shared expectations with stakeholders.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在開始時清楚定義可交付成果可以防止範圍蔓延，並與利害關係人建立共同預期。
   </voice>
 
@@ -361,14 +365,6 @@
     <sub alias="O K R">OKR</sub> 是 Objectives and Key Results 的縮寫。
     工程團隊的 <sub alias="O K R">OKR</sub> 是提升部署頻率，以每週至少向正式環境發布十次來衡量。
   </voice>
-
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        That's all for this sprint. See you in the next iteration!
-      </prosody>
-    </mstts:express-as>
-  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
@@ -380,6 +376,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's Scope Creep. You have to define the <sub alias="M V P">MVP</sub> strictly. Use a Roadmap to manage Stakeholder expectations.
+        <?caption-zh 那就是範圍蔓延。?>
+        <?caption-zh 你必須嚴格定義 MVP。?>
+        <?caption-zh 使用路線圖來管理利害關係人的期望。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -393,7 +392,9 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Exactly. Clear specs prevents rework.
+        Exactly. Clear specs prevent rework.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 清楚的規格能避免重工。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -409,6 +410,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

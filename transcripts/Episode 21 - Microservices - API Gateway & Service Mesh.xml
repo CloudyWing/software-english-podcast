@@ -211,10 +211,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Outbox Pattern...
     The outbox pattern writes events to a database table in the same transaction as your data, then publishes them reliably.
-    Use the outbox pattern so an order and its OrderCreated event can never get out of sync.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     發件匣模式在與資料相同的交易中，把事件寫入資料庫表格，再可靠地把它們發布出去。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use the outbox pattern so an order and its OrderCreated event can never get out of sync.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     用發件匣模式，訂單和它的 OrderCreated 事件就永遠不會不同步。
   </voice>
 
@@ -362,10 +366,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Idempotency Key...
     An idempotency key lets the server recognize retries of the same logical operation and return the stored result instead of executing it twice.
-    Send a unique idempotency key with a payment request so a network retry does not create a duplicate charge.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Idempotency Key 讓伺服器辨識同一筆邏輯操作的重試，並回傳已保存的結果，而不是再次執行。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Send a unique idempotency key with a payment request so a network retry does not create a duplicate charge.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     付款請求應攜帶唯一的 Idempotency Key，避免網路重試造成重複扣款。
   </voice>
 
@@ -464,10 +472,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     OpenTelemetry is a vendor-neutral, open-source observability framework for generating, collecting, and exporting traces, metrics, and logs.
-    By instrumenting your services with the OpenTelemetry <sub alias="S D K">SDK</sub>, you can send telemetry data to any backend, whether it is Jaeger, Prometheus, or Datadog.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     OpenTelemetry 是 Vendor-neutral 的開源 Observability Framework，用於產生、收集及匯出 Trace、Metric 與 Log。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    By instrumenting your services with the OpenTelemetry <sub alias="S D K">SDK</sub>, you can send telemetry data to any backend, whether it is Jaeger, Prometheus, or Datadog.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     透過使用 OpenTelemetry <sub alias="S D K">SDK</sub> 對你的服務進行監測，你可以將遙測資料傳送到任何後端，無論是 Jaeger、Prometheus 還是 Datadog。
   </voice>
 
@@ -477,10 +489,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Cardinality...
     Cardinality is the number of unique values for a telemetry attribute or combination of attributes.
-    Do not use an unbounded user ID as a metric label because high cardinality increases memory and storage costs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Cardinality 是遙測 Attribute 或 Attribute 組合中不重複值的數量。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Do not use an unbounded user ID as a metric label because high cardinality increases memory and storage costs.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     不要把無上限的 User ID 當成 Metric Label，因為 High Cardinality 會增加記憶體與儲存成本。
   </voice>
 
@@ -490,10 +506,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Baggage...
     OpenTelemetry Baggage propagates application-defined key-value context across service boundaries alongside a distributed request.
-    Keep secrets and sensitive personal data out of Baggage because downstream services can propagate it in request headers.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     OpenTelemetry Baggage 會隨分散式請求跨越服務邊界，傳遞應用程式定義的 Key-Value Context。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Keep secrets and sensitive personal data out of Baggage because downstream services can propagate it in request headers.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     不要把 Secret 或敏感個資放進 Baggage，因為下游服務可能繼續透過 Request Header 傳遞這些資料。
   </voice>
 
@@ -508,6 +528,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's why Distributed Tracing and Observability are mandatory. You need a Service Mesh or at least a good <sub alias="A P I">API</sub> Gateway to track the traffic.
+        <?caption-zh 所以分散式追蹤與可觀測性是必要的。?>
+        <?caption-zh 你需要服務網格，或至少一個好的 API Gateway 來追蹤流量。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -522,6 +544,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes, switching traffic via a Load Balancer makes validation safer.
+        <?caption-zh 對，透過負載平衡器切換流量，讓驗證更安全。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -537,6 +560,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

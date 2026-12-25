@@ -71,6 +71,23 @@ public sealed class SynthesisPipelineTests {
 
     [Test]
     [Category("RequiresFfmpeg")]
+    public async Task RunAsync_CaptionInstructions_WritesBilingualVttAsync() {
+        await File.WriteAllTextAsync(input, ThreeSentences.Replace(
+            "</voice>", "<?caption-zh 第一句。?><?caption-zh 第二句。?><?caption-zh 第三句。?></voice>", StringComparison.Ordinal));
+
+        PipelineResult result = await new SynthesisPipeline(new FakeSpeechSynthesisClient(), new FfmpegMp3Encoder())
+            .RunAsync(input, mp3, vtt, report, null, CancellationToken.None);
+
+        string vttText = await File.ReadAllTextAsync(vtt);
+        using (Assert.EnterMultipleScope()) {
+            Assert.That(result.ExitCode, Is.Zero);
+            Assert.That(vttText, Does.Contain("First sentence.\n第一句。").And.Contain("Third sentence.\n第三句。"));
+            Assert.That(await File.ReadAllTextAsync(report), Does.Not.Contain("第一句"));
+        }
+    }
+
+    [Test]
+    [Category("RequiresFfmpeg")]
     public async Task RunAsync_LongLeadingSilence_KeepsOutputsAndFailsA3Async() {
         FakeSpeechSynthesisClient client = new() { LeadingSilenceMarker = "Second", LeadingSilenceMs = SynthesisThresholds.SilenceFailMs + 100 };
 

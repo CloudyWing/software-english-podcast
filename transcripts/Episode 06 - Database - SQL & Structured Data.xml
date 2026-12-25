@@ -33,10 +33,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Schema...
     Database schema changes in production should always be backwards compatible.
-    Zero-downtime schema migrations require backward-compatible changes, such as adding nullable columns first.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     正式環境的資料庫綱要變更應該永遠保持向下相容。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Zero-downtime schema migrations require backward-compatible changes, such as adding nullable columns first.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     零停機的綱要遷移需要向下相容的變更，例如先新增可為 null 的欄位。
   </voice>
 
@@ -46,10 +50,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Primary Key...
     We use UUIDs as primary keys instead of auto-incrementing integers to avoid enumeration attacks.
-    Composite primary keys should be avoided in favor of surrogate keys like UUIDs for better flexibility.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     我們使用 <sub alias="U U I D">UUID</sub> 作為主鍵，而不是自動遞增的整數，以避免枚舉攻擊。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Composite primary keys should be avoided in favor of surrogate keys like UUIDs for better flexibility.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     應避免使用複合主鍵，改用 <sub alias="U U I D">UUID</sub> 等代理鍵以獲得更好的彈性。
   </voice>
 
@@ -59,10 +67,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Foreign Key...
     Foreign keys ensure referential integrity between tables.
-    Dropping a foreign key constraint without a migration plan can lead to orphaned records and data corruption.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     外來鍵確保資料表之間的參考完整性。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Dropping a foreign key constraint without a migration plan can lead to orphaned records and data corruption.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在沒有遷移計畫的情況下刪除外來鍵約束，可能導致孤立記錄和資料損毀。
   </voice>
 
@@ -73,15 +85,20 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Constraint...
     Database constraints enforce rules on the data in a table, such as NOT NULL or UNIQUE.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    資料庫約束在資料表上強制執行規則，例如 NOT NULL 或 UNIQUE。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Adding a check constraint prevents invalid data from being inserted at the database level rather than the application layer.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    資料庫約束在資料表上強制執行規則，例如 NOT NULL 或 UNIQUE。在資料庫層面加上 CHECK 約束，可防止無效資料插入，而不依賴應用程式層。
+    在資料庫層面加上 CHECK 約束，可防止無效資料插入，而不依賴應用程式層。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        有了結構，接下來是操作。在現代開發中，我們更依賴 <sub alias="O R M">ORM</sub>，但原生的 <sub alias="sequel">SQL</sub> 優化能力還是很重要。
+        有了結構，接下來是操作。在現代開發中，我們更依賴 <sub alias="O R M">ORM</sub>，但原生的 <sub alias="sequel">SQL</sub> 最佳化能力還是很重要。
         Phoebe，對於查詢效能，你有什麼慘痛經驗嗎？
       </prosody>
     </mstts:express-as>
@@ -109,10 +126,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Query...
     A well-optimized <sub alias="sequel">SQL</sub> query fetches only necessary data, preventing database bottlenecks.
-    Use parameterized queries to prevent <sub alias="sequel">SQL</sub> injection attacks.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     一個最佳化良好的 <sub alias="sequel">SQL</sub> 查詢只擷取必要的資料，防止資料庫瓶頸。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use parameterized queries to prevent <sub alias="sequel">SQL</sub> injection attacks.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用參數化查詢可防止 <sub alias="sequel">SQL</sub> Injection 攻擊。
   </voice>
 
@@ -122,10 +143,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Join...
     Joins allow us to reconstruct related data that was normalized across multiple tables.
-    A LEFT JOIN returns all rows from the left table even if there is no matching row in the right table.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     連結讓我們能夠重建分散在多個正規化資料表中的相關資料。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A LEFT JOIN returns all rows from the left table even if there is no matching row in the right table.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     LEFT JOIN 會返回左側資料表的所有列，即使右側資料表中沒有相符的列。
   </voice>
 
@@ -135,10 +160,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Index...
     A <sub alias="B tree">B-tree</sub> index can accelerate prefix searches such as <sub alias="like foo percent">LIKE 'foo%'</sub>, but it generally cannot support a pattern with a leading wildcard such as <sub alias="like percent bar">LIKE '%bar'</sub>.
-    Covering indexes include all the columns needed by a query, eliminating the need to access the main table.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="B tree">B-tree</sub> 索引可加速 <sub alias="like foo percent">LIKE foo percent</sub> 這類固定前綴搜尋，但通常無法支援 <sub alias="like percent bar">LIKE percent bar</sub> 這類以前置萬用字元開頭的條件。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Covering indexes include all the columns needed by a query, eliminating the need to access the main table.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     覆蓋索引包含查詢所需的所有欄位，省去了存取主資料表的需要。
   </voice>
 
@@ -148,10 +177,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Window Function...
     A window function performs a calculation across a set of rows related to the current row, without collapsing them into one.
-    Use ROW_NUMBER over partition by customer to grab each customer's latest order in a single query.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     視窗函式會對與目前列相關的一組列進行計算，而不會把它們合併成一列。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use ROW_NUMBER over partition by customer to grab each customer's latest order in a single query.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     用 ROW_NUMBER 搭配 partition by customer，一個查詢就能取出每位客戶的最新訂單。
   </voice>
 
@@ -174,10 +207,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Execution Plan...
     The execution plan shows how the database engine actually runs your query.
-    Check the execution plan first when a query is slow; a missing index usually shows up as a full table scan.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     執行計畫顯示資料庫引擎實際上如何執行你的查詢。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Check the execution plan first when a query is slow; a missing index usually shows up as a full table scan.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     查詢變慢時先看執行計畫，缺少索引通常會以全資料表掃描的形式出現。
   </voice>
 
@@ -187,12 +224,23 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Transaction...
     Transactions ensure that a series of operations either all succeed or all fail.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    交易確保一系列的操作要麼全部成功，要麼全部失敗。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Use short transactions to reduce lock contention in high-concurrency environments.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    交易確保一系列的操作要麽全部成功，要麽全部失敗。
     在高併發環境中使用短交易，以減少鎖定競爭。
-    除了寫 Query，資料庫的維運也是一門學問。Schema 不是設了就不能改的。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        除了寫 Query，資料庫的維運也是一門學問。Schema 不是設了就不能改的。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
 
@@ -214,10 +262,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Isolation Level...
     The isolation level controls how much one transaction can see the uncommitted changes of another.
-    Raise the isolation level to Serializable for the billing job, but watch out for the extra locking overhead.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     隔離層級控制一個交易能看到另一個交易多少未提交的變更。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Raise the isolation level to Serializable for the billing job, but watch out for the extra locking overhead.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     把帳務作業的隔離層級提高到 Serializable，但要留意額外的鎖定開銷。
   </voice>
 
@@ -227,10 +279,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Deadlock...
     A deadlock occurs when two transactions each hold a lock that the other needs, causing both to wait forever.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    死結發生在兩個交易各自持有對方所需的鎖，導致雙方永久等待。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Setting a transaction timeout is the simplest safeguard against deadlocks in production.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    死結發生在兩個交易各自持有對方所需的鎖，導致雙方永久等待。設定交易超時是在正式環境中防範死結最簡單的保護措施。
+    設定交易超時是在正式環境中防範死結最簡單的保護措施。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -240,10 +297,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Migration...
     Database migrations should be automated in the <sub alias="C I C D">CI/CD</sub> pipeline.
-    Always include a rollback script alongside every migration to minimize recovery time after a failed deployment.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     資料庫遷移應該在 <sub alias="C I C D">CI/CD</sub> 管線中自動化執行。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Always include a rollback script alongside every migration to minimize recovery time after a failed deployment.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     每次遷移都應附上回滾腳本，以在部署失敗後縮短復原時間。
   </voice>
 
@@ -253,10 +314,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Normalization...
     Normalization reduces data redundancy and improves data integrity.
-    Third normal form eliminates transitive dependencies, but sometimes controlled denormalization is needed for read performance.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     正規化減少資料冗餘並提升資料完整性。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Third normal form eliminates transitive dependencies, but sometimes controlled denormalization is needed for read performance.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     第三正規化消除了傳遞相依性，但有時需要有意識地反正規化以提升讀取效能。
   </voice>
 
@@ -267,10 +332,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     View...
     A view is a virtual table built from a saved <sub alias="sequel">SQL</sub> query.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    檢視表是從已儲存的 <sub alias="sequel">SQL</sub> 查詢建立的虛擬資料表。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Use views to simplify complex joins and hide implementation details from the application layer.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    檢視表是從已儲存的 <sub alias="sequel">SQL</sub> 查詢建立的虛擬資料表。使用檢視表可以簡化複雜的連結，並向應用程式層隱藏實作細節。
+    使用檢視表可以簡化複雜的連結，並向應用程式層隱藏實作細節。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
@@ -283,6 +353,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Absolutely. ORMs are convenient, but they can generate inefficient Queries. If you don't understand how an Index works, you might accidentally scan the whole table.
+        <?caption-zh 當然需要。?>
+        <?caption-zh ORM 很方便，但可能產生沒有效率的查詢。?>
+        <?caption-zh 如果不了解索引的運作方式，可能會不小心掃描整張資料表。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -297,6 +370,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. A well-designed Schema with proper Normalization is the foundation of a healthy application.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 設計良好並適當正規化的 Schema，是健全應用程式的基礎。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -304,8 +379,8 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        關聯式資料庫很強大，但還有一種不同的選擇。下集我們繼續聊聊資料庫系統。
-        我是曉臻，下集見！
+        關聯式資料庫很強大，但資料庫的世界還有不同的選擇。
+        我是曉臻，感謝大家的陪伴！
       </prosody>
     </mstts:express-as>
   </voice>
@@ -313,6 +388,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

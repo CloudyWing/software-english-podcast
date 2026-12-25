@@ -13,7 +13,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          曉臻，Span 是高效能的秘密武器。它允許我們在不複製記憶體的情況下操作資料片段。這對於高流量的 <sub alias="A P I">API</sub> 服務器來說至關重要。
+          曉臻，Span 是高效能的秘密武器。它允許我們在不複製記憶體的情況下操作資料片段。這對於高流量的 <sub alias="A P I">API</sub> 伺服器來說至關重要。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -32,10 +32,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Async Await...
     Async and Await allow non-blocking operations, releasing the thread for other requests.
-    Always await async calls in <sub alias="A S P Dot Net">ASP.NET</sub> Core to prevent thread pool starvation under high load.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Async 與 Await 允許非阻塞操作，釋放執行緒給其他請求使用。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Always await async calls in <sub alias="A S P Dot Net">ASP.NET</sub> Core to prevent thread pool starvation under high load.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在 <sub alias="A S P Dot Net">ASP.NET</sub> Core 中務必 await 非同步呼叫，以防止在高負載下發生執行緒集區耗盡。
   </voice>
 
@@ -45,10 +49,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Span...
     Span of T provides a type-safe and memory-safe representation of a contiguous region of arbitrary memory.
-    Parsing <sub alias="H T T P">HTTP</sub> headers with Span instead of Substring eliminates heap allocations in the hot path.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Span of T 提供了任意連續記憶體區域的型別安全與記憶體安全表示。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Parsing <sub alias="H T T P">HTTP</sub> headers with Span instead of Substring eliminates heap allocations in the hot path.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 Span 而非 Substring 來解析 <sub alias="H T T P">HTTP</sub> 標頭，可消除熱路徑中的堆積記憶體配置。
   </voice>
 
@@ -58,10 +66,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Source Generators...
     Source Generators run during compilation to generate code, avoiding expensive runtime reflection.
-    System.Text.Json can use configured source generation to produce serialization metadata or optimized code at compile time, reducing runtime reflection and improving startup performance.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     來源產生器在編譯期間執行以產生程式碼，避免了昂貴的執行時期反射。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    System.Text.Json can use configured source generation to produce serialization metadata or optimized code at compile time, reducing runtime reflection and improving startup performance.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     System.Text.Json 可在明確設定 Source Generation 後，於編譯時產生序列化中繼資料或最佳化程式碼，減少執行期反射並改善啟動效能。
   </voice>
 
@@ -71,10 +83,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Native <sub alias="A O T">AOT</sub>...
     Native <sub alias="A O T">AOT</sub> compiles your app to a single self-contained binary ahead of time, with no <sub alias="jit">JIT</sub> at runtime.
-    We ship the <sub alias="C L I">CLI</sub> tool as Native <sub alias="A O T">AOT</sub> so it starts in milliseconds and needs no installed runtime.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     原生 <sub alias="A O T">AOT</sub> 會預先把應用程式編譯成單一的自包含二進位檔，執行時不再需要 <sub alias="jit">JIT</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    We ship the <sub alias="C L I">CLI</sub> tool as Native <sub alias="A O T">AOT</sub> so it starts in milliseconds and needs no installed runtime.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     我們把這個 <sub alias="C L I">CLI</sub> 工具用原生 <sub alias="A O T">AOT</sub> 發布，啟動只要幾毫秒，也不需要預先安裝執行階段。
   </voice>
 
@@ -84,10 +100,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Frozen Collections...
     A frozen collection is immutable and optimized for extremely fast repeated lookups.
-    Build a FrozenDictionary once at startup for lookup tables that never change at runtime.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     凍結集合是不可變的，並針對極快的重複查找做了最佳化。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Build a FrozenDictionary once at startup for lookup tables that never change at runtime.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     對於執行階段不會改變的查找表，在啟動時建立一次 FrozenDictionary。
   </voice>
 
@@ -114,11 +134,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Dependency Injection...
     <sub alias="Dot Net">.NET</sub> has built-in support for Dependency Injection to achieve loose coupling.
-    Register services with the correct lifetime (transient, scoped, singleton) to avoid subtle memory and concurrency bugs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Dot Net">.NET</sub> 內建支援相依性注入，以實現鬆散耦合。
-    以正確的生命週期（暫時性、範圍、單例）註冊服務，以避免細微的記憶體與並發 Bug。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Register services with the correct lifetime (transient, scoped, singleton) to avoid subtle memory and concurrency bugs.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    以正確的生命週期（暫時性、範圍、單例）註冊服務，以避免細微的記憶體與併發 Bug。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -127,10 +151,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Middleware...
     Middleware components form a pipeline to handle <sub alias="H T T P">HTTP</sub> requests and responses.
-    Add authentication middleware before authorization middleware so the user identity is established before checking permissions.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     中介軟體元件形成一個管線來處理 <sub alias="H T T P">HTTP</sub> 請求與回應。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Add authentication middleware before authorization middleware so the user identity is established before checking permissions.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在授權中介軟體之前加入驗證中介軟體，確保在檢查權限之前已建立使用者身分。
   </voice>
 
@@ -161,10 +189,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Extension Method...
     Extension methods enable you to "add" methods to existing types without creating a new derived type.
-    <sub alias="link">LINQ</sub>'s Where, Select, and OrderBy are all extension methods on IEnumerable, which is why they compose so cleanly.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     擴充方法讓你能在不建立新衍生型別的情況下，為現有型別「新增」方法。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="link">LINQ</sub>'s Where, Select, and OrderBy are all extension methods on IEnumerable, which is why they compose so cleanly.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="link">LINQ</sub> 的 Where、Select 和 OrderBy 都是 IEnumerable 的擴充方法，這就是它們能夠如此優雅地組合的原因。
   </voice>
 
@@ -174,10 +206,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Channel...
     A channel provides a thread-safe, producer-consumer pipeline for in-process message passing.
-    Background jobs that process work items asynchronously often use channels to decouple producers from consumers without external queues.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     通道提供了執行緒安全的生產者-消費者管線，用於行程內的訊息傳遞。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Background jobs that process work items asynchronously often use channels to decouple producers from consumers without external queues.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     非同步處理工作項目的背景作業通常使用通道將生產者與消費者解耦，而無需外部佇列。
   </voice>
 
@@ -187,10 +223,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     IAsyncEnumerable...
     IAsyncEnumerable lets you stream items asynchronously and consume them with await foreach.
-    Return IAsyncEnumerable from the repository so the <sub alias="A P I">API</sub> streams rows instead of buffering the whole result set.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     IAsyncEnumerable 讓你非同步地串流項目，並用 await foreach 逐一取用。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Return IAsyncEnumerable from the repository so the <sub alias="A P I">API</sub> streams rows instead of buffering the whole result set.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     讓儲存庫回傳 IAsyncEnumerable，<sub alias="A P I">API</sub> 就能串流資料列，而不是把整個結果集都緩衝在記憶體。
   </voice>
 
@@ -199,10 +239,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Minimal APIs in <sub alias="A S P Dot Net">ASP.NET</sub> Core allow you to define <sub alias="H T T P">HTTP</sub> endpoints with minimal boilerplate code.
-    Startup latency drops significantly when you replace a full MVC controller with a minimal <sub alias="A P I">API</sub> for lightweight microservices.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A S P Dot Net">ASP.NET</sub> Core 中的 Minimal <sub alias="A P I">API</sub> 讓你可以以最少的樣板程式碼定義 <sub alias="H T T P">HTTP</sub> 端點。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Startup latency drops significantly when you replace a full MVC controller with a minimal <sub alias="A P I">API</sub> for lightweight microservices.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     對於輕量級微服務，將完整的 MVC Controller 替換為 Minimal <sub alias="A P I">API</sub> 能顯著降低啟動延遲。
   </voice>
 
@@ -217,6 +261,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It might seem verbose at first, but Dependency Injection makes your code testable and decoupled. It's essential for modern Middleware pipelines in <sub alias="A S P Dot Net">ASP.NET</sub> Core.
+        <?caption-zh 一開始看起來可能有點囉嗦，但相依性注入讓程式碼可測試且低耦合。?>
+        <?caption-zh 它是 ASP.NET Core 現代中介軟體管線不可或缺的一環。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -231,6 +277,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Async, Await is non-negotiable for web servers. It frees up threads so your <sub alias="A P I">API</sub> can handle high concurrency without blocking.
+        <?caption-zh 對 Web 伺服器來說，Async、Await 是必備的。?>
+        <?caption-zh 它會釋放執行緒，讓 API 能處理高併發而不阻塞。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -247,6 +295,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. Best of luck with your code!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 祝你寫程式順利！?>
       </prosody>
     </mstts:express-as>
   </voice>
