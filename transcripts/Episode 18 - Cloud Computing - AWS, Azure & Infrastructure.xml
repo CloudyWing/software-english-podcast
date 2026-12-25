@@ -585,6 +585,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Serverless is great for sporadic workloads, but watch out for Cold Starts. For steady high traffic, a reserved <sub alias="E C two">EC2</sub> instance might actually be cheaper.
+        <?caption-zh 無伺服器很適合零星的工作負載，但要留意冷啟動。?>
+        <?caption-zh 如果流量穩定且龐大，預留的 EC2 執行個體可能反而比較便宜。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -599,6 +601,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. Designing for failure means leveraging multi-Availability Zone redundancy. Don't put all your eggs in one basket.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 為故障而設計，意味著要善用跨多個可用區域的備援。?>
+        <?caption-zh 不要把所有雞蛋放在同一個籃子裡。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -615,6 +620,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

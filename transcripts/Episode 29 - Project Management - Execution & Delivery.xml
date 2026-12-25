@@ -197,6 +197,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Speaking of status, my favorite status is "Done". My least favorite is "Blocked by Meetings".
+        <?caption-zh 說到狀態，我最喜歡的狀態是「完成」。?>
+        <?caption-zh 我最不喜歡的是「被會議卡住」。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -278,6 +280,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I love <sub alias="Q A">QA</sub>. They find the bugs so I don't have to fix them on the weekend.
+        <?caption-zh 我愛 QA。?>
+        <?caption-zh 他們會找出 Bug，我就不用在週末修了。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -339,6 +343,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Rule number one: Never deploy on a Friday. And rule number two: Pay your Tech Debt!
+        <?caption-zh 第一條規則：絕對不要在星期五部署。?>
+        <?caption-zh 第二條規則：償還你的技術債！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -461,6 +467,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Velocity is an estimation tool, not a <sub alias="K P I">KPI</sub>. Use the Retrospective to find out why. Maybe there were hidden technical debts?
+        <?caption-zh 速率是估算工具，不是 KPI。?>
+        <?caption-zh 利用回顧會議找出原因。?>
+        <?caption-zh 也許有隱藏的技術債？?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -475,6 +484,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         A groomed Backlog is a happy backlog. Prioritize ruthlessly.
+        <?caption-zh 整理過的待辦清單才是快樂的待辦清單。?>
+        <?caption-zh 優先順序要毫不留情地排。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -491,6 +502,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Thanks for listening!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 感謝收聽！?>
       </prosody>
     </mstts:express-as>
   </voice>

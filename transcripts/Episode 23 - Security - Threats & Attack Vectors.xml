@@ -483,6 +483,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Often it's simple things like unpatched Vulnerabilities or Phishing. But in code, <sub alias="sequel">SQL</sub> Injection and <sub alias="X S S">XSS</sub> are still surprisingly common.
+        <?caption-zh 通常是很簡單的原因，像是沒有修補的弱點或網路釣魚。?>
+        <?caption-zh 但在程式碼方面，SQL Injection 和 XSS 仍然出乎意料地常見。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -497,6 +499,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Never trust user input. And beware of Supply Chain Attacks—your dependencies might be the trojan horse.
+        <?caption-zh 永遠不要信任使用者的輸入。?>
+        <?caption-zh 還要當心供應鏈攻擊，你的相依套件可能就是特洛伊木馬。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -513,6 +517,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Stay safe!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 注意安全！?>
       </prosody>
     </mstts:express-as>
   </voice>

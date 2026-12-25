@@ -322,6 +322,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Sometimes, bad things happen. It's not your fault. But we need to know these terms.
+        <?caption-zh 有時候，壞事就是會發生。?>
+        <?caption-zh 這不是你的錯。?>
+        <?caption-zh 但我們需要認識這些詞彙。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -448,6 +451,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Prepare your Resume and Portfolio. Practice Coding Interviews and System Design. Use the STAR method for Behavioral Questions.
+        <?caption-zh 準備好你的履歷與作品集。?>
+        <?caption-zh 練習程式設計面試與系統設計。?>
+        <?caption-zh 回答行為面試問題時，使用 STAR 方法。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -462,6 +468,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Don't rush to sign. Understand the Salary, Equity, and Bonus structure. Negotiation is key to getting what you deserve.
+        <?caption-zh 不要急著簽約。?>
+        <?caption-zh 先了解薪資、股權與獎金結構。?>
+        <?caption-zh 談判是爭取應得待遇的關鍵。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -478,6 +487,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. It's been a journey. See you at the top!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 這是一段精彩的旅程。?>
+        <?caption-zh 我們頂峰見！?>
       </prosody>
     </mstts:express-as>
   </voice>

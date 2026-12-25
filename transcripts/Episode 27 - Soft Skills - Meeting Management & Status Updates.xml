@@ -419,6 +419,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Sometimes you need to. But for urgent issues, a quick Huddle is better than a long email thread.
+        <?caption-zh 有時候確實需要。?>
+        <?caption-zh 但遇到緊急問題時，快速討論比冗長的郵件串更好。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -433,6 +435,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. And don't forget to give Kudos when someone does great work!
+        <?caption-zh 沒錯。?>
+        <?caption-zh 有人表現出色時，也別忘了給予讚賞！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -449,6 +453,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Have a productive week!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 祝你有充實的一週！?>
       </prosody>
     </mstts:express-as>
   </voice>

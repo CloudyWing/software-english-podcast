@@ -303,6 +303,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Because <sub alias="gooey">GUI</sub> tools can fail, but the Shell never lies. When you need to restart a stuck Daemon or fix a Permission issue on a remote server via <sub alias="S S H">SSH</sub>, the Terminal is your only friend.
+        <?caption-zh 因為 GUI 工具可能會失靈，但 Shell 從不說謊。?>
+        <?caption-zh 當你需要透過 SSH 在遠端伺服器上重啟卡住的 Daemon 或修正權限問題時，終端機就是你唯一的朋友。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -317,6 +319,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Then you learn the most important lesson: with great power comes great responsibility—and hopefully, a good backup.
+        <?caption-zh 那你就會學到最重要的一課：能力越大，責任越大，還有希望你有做好備份。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -333,6 +336,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And this is Phoebe. Power to the shell!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh Shell 萬歲！?>
       </prosody>
     </mstts:express-as>
   </voice>

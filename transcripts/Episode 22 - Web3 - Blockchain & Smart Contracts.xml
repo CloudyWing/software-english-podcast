@@ -374,6 +374,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Mostly, yes. That's why Security Audits for Smart Contracts are critical. Once it's on the Blockchain, it's immutable.
+        <?caption-zh 大致上是的。?>
+        <?caption-zh 所以智慧合約的安全稽核非常重要。?>
+        <?caption-zh 一旦上了區塊鏈，就無法更改。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -388,6 +391,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         You might look into Layer 2 solutions to scale. But managing your Private Key is still the user's biggest responsibility.
+        <?caption-zh 你可以考慮用 Layer 2 方案來擴展。?>
+        <?caption-zh 但管理私鑰仍然是使用者最大的責任。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -404,6 +409,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

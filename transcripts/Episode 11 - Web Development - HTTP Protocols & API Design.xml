@@ -596,6 +596,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         If you have a complex frontend that needs specific data fields, <sub alias="graph cue el">GraphQL</sub> helps avoid over-fetching. But for standard microservices, RESTful <sub alias="A P I">API</sub> or <sub alias="G R P C">gRPC</sub> might be simpler and faster.
+        <?caption-zh 如果前端很複雜，而且需要特定的資料欄位，GraphQL 有助於避免過度擷取。?>
+        <?caption-zh 但對一般的微服務來說，RESTful API 或 gRPC 可能更簡單也更快。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -610,6 +612,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Then you need Rate Limiting. And always return the correct Status Code so the client knows if it's a 429 or a 500.
+        <?caption-zh 那你就需要速率限制。?>
+        <?caption-zh 而且一定要回傳正確的狀態碼，讓客戶端知道是 429 還是 500。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -626,6 +630,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Catch you later!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

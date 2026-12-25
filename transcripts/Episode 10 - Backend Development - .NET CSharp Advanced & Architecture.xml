@@ -261,6 +261,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It might seem verbose at first, but Dependency Injection makes your code testable and decoupled. It's essential for modern Middleware pipelines in <sub alias="A S P Dot Net">ASP.NET</sub> Core.
+        <?caption-zh 一開始看起來可能有點囉嗦，但相依性注入讓程式碼可測試且低耦合。?>
+        <?caption-zh 它是 ASP.NET Core 現代中介軟體管線不可或缺的一環。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -275,6 +277,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Async, Await is non-negotiable for web servers. It frees up threads so your <sub alias="A P I">API</sub> can handle high concurrency without blocking.
+        <?caption-zh 對 Web 伺服器來說，Async、Await 是必備的。?>
+        <?caption-zh 它會釋放執行緒，讓 API 能處理高併發而不阻塞。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -291,6 +295,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. Best of luck with your code!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 祝你寫程式順利！?>
       </prosody>
     </mstts:express-as>
   </voice>

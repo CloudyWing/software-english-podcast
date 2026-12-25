@@ -551,6 +551,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         You shouldn't force them. Patterns like Strategy or Observer solve specific problems. If you apply them everywhere, you might violate <sub alias="kiss">KISS</sub> (Keep It Simple, Stupid).
+        <?caption-zh 不應該硬套。?>
+        <?caption-zh 像策略模式或觀察者模式，都是用來解決特定問題的。?>
+        <?caption-zh 如果到處套用，可能會違反 KISS 原則（保持簡單）。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -565,6 +568,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Patterns are there to reduce Technical Debt, not to create complex boilerplate.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 模式是用來減少技術債的，不是用來製造複雜的樣板程式碼。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -581,6 +586,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

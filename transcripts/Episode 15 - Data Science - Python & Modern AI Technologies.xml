@@ -1080,6 +1080,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. Before you perform Inference with an <sub alias="L L M">LLM</sub>, you often need to clean your data using Dataframes. Garbage in, garbage out.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 使用 LLM 進行推論之前，通常需要先用 Dataframe 清理資料。?>
+        <?caption-zh 垃圾進，垃圾出。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -1094,6 +1097,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Always. If your model gets 100% Accuracy on training data, it is definitely Overfitting.
+        <?caption-zh 一直都是。?>
+        <?caption-zh 如果模型在訓練資料上達到 100% 的準確率，那肯定是過度擬合。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -1110,6 +1115,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

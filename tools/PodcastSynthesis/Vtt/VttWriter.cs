@@ -5,12 +5,21 @@ using PodcastSynthesis.Timeline;
 namespace PodcastSynthesis.Vtt;
 
 public sealed class VttWriter(VttCueSplitter? splitter = null) {
-    public async Task WriteAsync(string path, CueTimeline timeline, CancellationToken cancellationToken) {
+    public Task WriteAsync(string path, CueTimeline timeline, CancellationToken cancellationToken) {
+        return WriteAsync(path, timeline, new Dictionary<int, string>(), cancellationToken);
+    }
+
+    public async Task WriteAsync(
+        string path,
+        CueTimeline timeline,
+        IReadOnlyDictionary<int, string> translations,
+        CancellationToken cancellationToken
+    ) {
         StringBuilder output = new("WEBVTT\n\n");
         int index = 0;
         VttCueSplitter cueSplitter = splitter ?? new VttCueSplitter();
         foreach (CueTiming timing in timeline.Cues) {
-            foreach (VttCue cue in cueSplitter.Split(timing)) {
+            foreach (VttCue cue in cueSplitter.Split(timing, translations.GetValueOrDefault(timing.Cue.Index))) {
                 long start = TimelineBuilder.ToMilliseconds(cue.StartSample);
                 long end = TimelineBuilder.ToMilliseconds(cue.EndSample);
                 output.Append(++index).Append('\n').Append(Format(start)).Append(" --> ").Append(Format(end)).Append('\n')

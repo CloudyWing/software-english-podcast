@@ -445,6 +445,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It depends, but usually, it's a mix. If you have a high throughput requirement, you definitely need a powerful <sub alias="C P U">CPU</sub> and sufficient <sub alias="R A M">RAM</sub> to handle concurrent connections. But, if your Latency is high, no matter how fast your <sub alias="N P U">NPU</sub> or <sub alias="S S D">SSD</sub> is, the user will still feel the lag.
+        <?caption-zh 看情況，不過通常兩者都有影響。?>
+        <?caption-zh 如果你的吞吐量需求很高，就一定需要強大的 CPU 和足夠的 RAM 來處理併發連線。?>
+        <?caption-zh 但如果延遲很高，不管 NPU 或 SSD 有多快，使用者還是會覺得卡。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -459,6 +462,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. That's why understanding the underlying Protocol and optimizing your <sub alias="D N S">DNS</sub> resolution is just as critical as upgrading your hardware specs.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 所以了解底層協定、最佳化 DNS 解析，和升級硬體規格一樣重要。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -475,6 +480,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Catch you later!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

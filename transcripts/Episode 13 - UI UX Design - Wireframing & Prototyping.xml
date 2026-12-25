@@ -460,6 +460,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I disagree. If you understand the difference between a Wireframe and a high-fidelity Mockup, you can catch <sub alias="U X">UX</sub> issues early. Plus, implementing Responsive Design requires engineering logic.
+        <?caption-zh 我不認同。?>
+        <?caption-zh 如果了解線框圖與高擬真 Mockup 的差別，就能及早發現 UX 問題。?>
+        <?caption-zh 而且，實作響應式設計也需要工程邏輯。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -474,6 +477,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Collaboration improves Usability, and ultimately, the user is the winner.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 合作能提升易用性，最終受惠的是使用者。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -490,6 +495,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

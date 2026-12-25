@@ -367,6 +367,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Well, you might not write Quick Sort from scratch, but understanding Time Complexity is key to scalability. When you are retrieving context for a <sub alias="rag">RAG</sub> system, choosing between a Hash Map and a Vector Database can make or break your query speed.
+        <?caption-zh 你可能不需要從頭手寫 Quick Sort，但了解時間複雜度是可擴展性的關鍵。?>
+        <?caption-zh 為 RAG 系統檢索上下文時，選擇雜湊表還是向量資料庫，會決定查詢速度的好壞。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -381,6 +383,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Algorithms aren't just for interviews; they are the logic behind every efficient system.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 演算法不只是為了面試，它們是每個高效系統背後的邏輯。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -397,6 +401,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -338,6 +338,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         You can't avoid them entirely, but you can minimize them. If you keep your Branch short-lived and Merge often, your Pull Request will be much cleaner.
+        <?caption-zh 衝突無法完全避免，但可以減到最少。?>
+        <?caption-zh 如果分支保持短期並經常合併，你的 Pull Request 會乾淨很多。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -352,6 +354,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Precisely. A clean Commit history is the best documentation for your future self.
+        <?caption-zh 正是如此。?>
+        <?caption-zh 乾淨的提交歷史，是留給未來自己最好的文件。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -368,6 +372,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

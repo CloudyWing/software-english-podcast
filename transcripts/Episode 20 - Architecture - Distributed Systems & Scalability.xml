@@ -365,6 +365,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Because in a distributed system, you have network partitions. You often have to accept Eventual Consistency. Using patterns like Saga or <sub alias="C Q R S">CQRS</sub> helps manage this complexity.
+        <?caption-zh 因為在分散式系統中會有網路分區。?>
+        <?caption-zh 你通常必須接受最終一致性。?>
+        <?caption-zh 使用 Saga 或 CQRS 這類模式有助於管理這種複雜度。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -379,6 +382,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's where the Circuit Breaker kicks in. It stops the cascading failure so your system can recover gracefully.
+        <?caption-zh 這時候斷路器就派上用場了。?>
+        <?caption-zh 它會阻止連鎖故障，讓系統能優雅地復原。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -394,6 +399,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

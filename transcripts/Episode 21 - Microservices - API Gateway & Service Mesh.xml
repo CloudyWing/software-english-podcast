@@ -528,6 +528,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's why Distributed Tracing and Observability are mandatory. You need a Service Mesh or at least a good <sub alias="A P I">API</sub> Gateway to track the traffic.
+        <?caption-zh 所以分散式追蹤與可觀測性是必要的。?>
+        <?caption-zh 你需要服務網格，或至少一個好的 API Gateway 來追蹤流量。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -542,6 +544,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes, switching traffic via a Load Balancer makes validation safer.
+        <?caption-zh 對，透過負載平衡器切換流量，讓驗證更安全。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -557,6 +560,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -11,6 +11,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Stop! Show me your ID badge.
+        <?caption-zh 站住！?>
+        <?caption-zh 出示你的識別證。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -25,6 +27,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm practicing Zero Trust. Trust no one, verify everything!
+        <?caption-zh 我正在實踐零信任。?>
+        <?caption-zh 不信任任何人，驗證一切！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -83,6 +87,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Salt makes food taste better, and passwords harder to crack.
+        <?caption-zh 鹽能讓食物更美味，也讓密碼更難破解。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -277,6 +282,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Check the firewall rule, nothing is getting through!
+        <?caption-zh 檢查一下防火牆規則，什麼都連不過去！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -567,6 +573,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Encryption is reversible; Hashing is one-way. You should always Hash passwords with Salt. And for access control, adopt a Zero Trust architecture.
+        <?caption-zh 加密是可逆的，雜湊則是單向的。?>
+        <?caption-zh 密碼一定要加鹽後再雜湊。?>
+        <?caption-zh 至於存取控制，請採用零信任架構。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -581,6 +590,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Use short expiration times and refresh tokens. Authentication is hard; don't roll your own crypto.
+        <?caption-zh 使用較短的有效期限與更新權杖。?>
+        <?caption-zh 身分驗證很難，不要自己發明加密機制。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -597,6 +608,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Stay safe!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 注意安全！?>
       </prosody>
     </mstts:express-as>
   </voice>

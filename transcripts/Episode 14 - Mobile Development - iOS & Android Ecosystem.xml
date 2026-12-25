@@ -527,6 +527,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's why a good Simulator is helpful, but nothing beats real On-Device testing. Dealing with Layout fragmentation on Android is just part of the job.
+        <?caption-zh 所以好的模擬器很有幫助，但沒有什麼比得上真正的實機測試。?>
+        <?caption-zh 處理 Android 的版面碎片化，就是這份工作的一部分。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -541,6 +543,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It is, but following the guidelines ensures your app doesn't crash. Always check your Crash Reports!
+        <?caption-zh 的確繁瑣，但遵循指南能確保你的 App 不會閃退。?>
+        <?caption-zh 記得隨時查看當機報告！?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -557,6 +561,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Have a great day!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 祝你有美好的一天！?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -24,7 +24,7 @@
    - **Phoebe**：英文技術專家。由 `en-US-PhoebeMultilingualNeural` 飾演。負責發音示範、技術解說，以及職場溝通的情境演練。
    - **風格標記**：劇本以 `mstts:express-as` 標記 `cheerful` 風格，但兩個語音都不支援此風格，服務端不會套用。語音支援表見 [Microsoft Learn 語音支援表](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)。
 3. **自動化 (Scripts)**：
-   - **合成與字幕**：`PodcastSynthesis`（.NET 工具）以 Azure Speech SDK 逐句合成，整集音訊單次編碼成 MP3，同時產出時間對齊的 WebVTT 字幕。合成結果以句為單位快取，修訂劇本時只重新合成改動的句子。
+   - **合成與字幕**：`PodcastSynthesis`（.NET 工具）以 Azure Speech SDK 逐句合成，整集音訊單次編碼成 MP3，同時產出時間對齊的 WebVTT 字幕，英文句子下方附中文翻譯。合成結果以句為單位快取，修訂劇本時只重新合成改動的句子。
    - **額度控管**：CI 的 `release.yml` 與 `calibrate-synthesis.yml` 受 `TTS_MONTHLY_CHAR_BUDGET` 預算閘門限制，超出預算時不會呼叫 Azure。本機執行不受此閘門限制，合成前可先用 `estimate` 離線估算字元數。
    - **發布**：GitHub Actions 把 MP3、字幕與快取上傳到 Release，並將含字幕連結的 RSS 部署到 GitHub Pages。
    - **YouTube**：`Sync-YouTubeCaptions` 腳本把字幕上傳到 YouTube 影片，並刪除同一集的舊版影片，設定方式見 [YouTube 字幕同步設定](docs/youtube-setup.md)。

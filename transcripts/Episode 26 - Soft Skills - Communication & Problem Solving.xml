@@ -11,6 +11,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         We need to circle back and deep dive into the low hanging fruits to maximize synergy.
+        <?caption-zh 我們需要之後再回頭討論，深入研究那些容易達成的目標，讓綜效最大化。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -489,6 +490,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. That's why Async Communication is respectful. Don't demand a Sync meeting unless it's a blocker.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 所以非同步溝通是一種尊重。?>
+        <?caption-zh 除非是阻礙進度的問題，否則不要要求開同步會議。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -503,6 +507,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Always. "Underpromise and overdeliver." It manages expectations and builds trust.
+        <?caption-zh 一直都是。?>
+        <?caption-zh 「少承諾，多交付。」?>
+        <?caption-zh 這能管理期望並建立信任。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -519,6 +526,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

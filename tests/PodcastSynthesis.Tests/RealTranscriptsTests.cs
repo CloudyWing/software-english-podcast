@@ -28,6 +28,22 @@ public sealed class RealTranscriptsTests {
     }
 
     [Test]
+    public void AllEpisodes_EnglishSentences_HaveChineseCaption() {
+        List<string> missing = [];
+        foreach (string file in Directory.GetFiles(Path.Combine(TestPaths.Root, "transcripts"), "*.xml")) {
+            EpisodeDocument episode = new EpisodeParser().Parse(file);
+            IReadOnlyDictionary<int, string> translations = new CaptionTranslationBuilder().Build(episode);
+            missing.AddRange(new CueRequestBuilder().Build(episode).Select(r => r.Cue)
+                .Where(c => c.VoiceName.StartsWith("en-", StringComparison.Ordinal)
+                    && !Regex.IsMatch(c.DisplayText, @"\p{IsCJKUnifiedIdeographs}|\.\.\.$")
+                    && !translations.ContainsKey(c.Index))
+                .Select(c => $"{Path.GetFileName(file)}:{c.SourceLine} {c.DisplayText}"));
+        }
+
+        Assert.That(missing, Is.Empty);
+    }
+
+    [Test]
     public void AllEpisodes_KeywordTerms_FollowChineseTermBlock() {
         List<string> missing = [];
         foreach (string file in Directory.GetFiles(Path.Combine(TestPaths.Root, "transcripts"), "*.xml")) {

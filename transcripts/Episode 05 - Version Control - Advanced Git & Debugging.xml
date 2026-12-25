@@ -283,6 +283,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         If you haven't pushed yet, just use Amend or Reset. But if it's public, use Revert to stay safe. And if you need to hunt down when a bug was introduced, Git Bisect is a lifesaver.
+        <?caption-zh 如果還沒推送，用 Amend 或 Reset 就好。?>
+        <?caption-zh 但如果已經公開，請用 Revert 比較安全。?>
+        <?caption-zh 如果需要追查 Bug 是什麼時候引入的，Git Bisect 就是救星。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -297,6 +300,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Cherry-pick is great, but use it sparingly. It can make your history messy if you rely on it too much.
+        <?caption-zh Cherry-pick 很好用，但要節制使用。?>
+        <?caption-zh 太依賴它的話，歷史紀錄會變得很亂。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -313,6 +318,7 @@
         <lang xml:lang="zh-TW">
           當然，你可以使用 Pull Rebase。
           It re-applies your local changes on top of the remote branch, keeping the history linear and clean.
+          <?caption-zh 它會把你的本地變更重新套用在遠端分支之上，保持歷史線性且乾淨。?>
         </lang>
       </prosody>
     </mstts:express-as>
@@ -337,6 +343,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

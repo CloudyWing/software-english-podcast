@@ -391,6 +391,10 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It can. Be selective. But tools like <sub alias="Git Hub">GitHub</sub> Copilot or Postman drastically improve productivity. And knowing your Hotkeys saves you seconds every minute.
+        <?caption-zh 有可能。?>
+        <?caption-zh 要有所選擇。?>
+        <?caption-zh 但像 GitHub Copilot 或 Postman 這類工具，能大幅提升生產力。?>
+        <?caption-zh 而且熟悉快捷鍵，每分鐘都能省下幾秒。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -405,6 +409,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Absolutely. Standardization of the dev environment is key. Whether you're debugging with a Log Viewer or checking Stack Overflow for solutions, having consistent Settings across your Workspace makes everything smoother.
+        <?caption-zh 當然需要。?>
+        <?caption-zh 開發環境標準化是關鍵。?>
+        <?caption-zh 無論是用日誌檢視器除錯，還是到 Stack Overflow 找解法，讓整個工作區的設定保持一致，一切都會更順暢。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -421,6 +428,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

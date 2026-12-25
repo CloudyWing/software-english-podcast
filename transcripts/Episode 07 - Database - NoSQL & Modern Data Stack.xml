@@ -289,6 +289,10 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It's about trade-offs. If you need flexible schemas, a Document Database is better. For standard Caching, nothing beats a Key-Value Store. And for <sub alias="A I">AI</sub>, Vector Databases are essential.
+        <?caption-zh 這是取捨的問題。?>
+        <?caption-zh 如果需要彈性的結構，文件資料庫比較適合。?>
+        <?caption-zh 一般的快取用途，沒有什麼比得上鍵值儲存。?>
+        <?caption-zh 而對 AI 來說，向量資料庫不可或缺。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -303,6 +307,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         During a network partition, you have to choose whether the system preserves Consistency or continues serving every request with Availability.
+        <?caption-zh 發生網路分區時，你必須選擇讓系統維持一致性，還是繼續回應每個請求以保持可用性。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -319,6 +324,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         This is Phoebe. Signing off.
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 節目到此結束。?>
       </prosody>
     </mstts:express-as>
   </voice>

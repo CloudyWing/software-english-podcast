@@ -269,6 +269,9 @@
       <prosody rate="+10%">
         It helps catch the billion-dollar mistake early. But remember, it's just compiler warnings.
         If your team ignores them or overuses the null-forgiving operator, you'll get false confidence instead of safety.
+        <?caption-zh 它有助於及早發現那個價值十億美元的錯誤。?>
+        <?caption-zh 但要記得，它只是編譯器警告。?>
+        <?caption-zh 如果團隊忽略這些警告，或濫用 null 容許運算子，得到的是錯誤的信心，而不是安全。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -284,6 +287,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. And Records give you immutability out of the box, which pairs nicely with Pattern Matching.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 而且 Record 內建不可變性，和模式比對很搭。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -298,6 +303,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Modern <sub alias="C Sharp">C#</sub> is all about expressiveness and safety.
+        <?caption-zh 現代 C# 重視的就是表達力與安全性。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -314,6 +320,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. Level up with us next time.
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次再和我們一起升級。?>
       </prosody>
     </mstts:express-as>
   </voice>

@@ -292,6 +292,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It unifies them. You don't need to move data between a Lake and a Warehouse. You can run BI and <sub alias="A I">AI</sub> workloads on the same data, often powered by Apache Spark.
+        <?caption-zh 它把兩者整合在一起。?>
+        <?caption-zh 你不需要在資料湖與資料倉儲之間搬移資料。?>
+        <?caption-zh 你可以在同一份資料上執行 BI 與 AI 工作負載，通常由 Apache Spark 驅動。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -306,6 +309,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Apache Kafka is for real-time Stream Processing. It's the nervous system that moves data before it even lands in your storage.
+        <?caption-zh Apache Kafka 用於即時串流處理。?>
+        <?caption-zh 它就像神經系統，在資料進入儲存空間之前就先把資料傳送出去。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -322,6 +327,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

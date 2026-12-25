@@ -119,6 +119,8 @@ description: >
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         [Phoebe：英文回應，帶入關鍵字]
+        <?caption-zh [英文第 1 句的中文字幕]?>
+        <?caption-zh [英文第 2 句的中文字幕]?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -148,6 +150,7 @@ description: >
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         [依上述規則動態生成]
+        <?caption-zh [每句英文各一個中文字幕]?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -175,6 +178,7 @@ description: >
 | 關鍵字區塊誤加 `cheerful` / `prosody` | 關鍵字三段（曉臻詞彙、Phoebe 例句、曉臻翻譯）一律裸文字，不加任何 tag |
 | 兩句英文例句連續出現 | 每句例句後立即接該句的曉臻翻譯，再進入下一句。縮寫的 `stands for` 句可與第一句例句同區塊 |
 | 翻譯區塊混入過場白 | 翻譯區塊只放對應的翻譯，過場白另起一個 `cheerful` 區塊 |
+| 對白的英文句沒有中文字幕 | 開場、過場、Mock Discussion 與 Outro 的每句英文，在同一區塊依序各附一個 `<?caption-zh ...?>`，數量須與英文句數相同。內容只顯示在字幕，不會被唸出 |
 | Phoebe 自問自答 | Phoebe 提出的問題由曉臻回答。Phoebe 在詞彙區塊之後先開口時，下一個區塊由曉臻直接回應該句 |
 | 英文句包在 `<lang xml:lang="zh-TW">` 內 | 整句英文不加 `lang`，只有中文句子才包 |
 | Mock Discussion 重複插入 | 整份 XML 只允許一個 Mock Discussion 區塊，位於最後一組關鍵字之後、Outro 之前 |

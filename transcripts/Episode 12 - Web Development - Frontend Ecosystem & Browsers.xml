@@ -659,6 +659,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It's swinging back to <sub alias="S S R">SSR</sub> for better <sub alias="S E O">SEO</sub> and performance. But managing Hydration is tricky. That's why Island Architecture is gaining traction.
+        <?caption-zh 為了更好的 SEO 與效能，趨勢正回到 SSR。?>
+        <?caption-zh 但管理水合並不容易。?>
+        <?caption-zh 這就是島嶼架構越來越受歡迎的原因。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -673,6 +676,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's why tools are evolving. But knowing how the <sub alias="V eight">V8</sub> Engine works and using DevTools effectively is still the best skill you can have.
+        <?caption-zh 這就是工具不斷演進的原因。?>
+        <?caption-zh 但了解 V8 引擎的運作方式並善用 DevTools，仍然是你能擁有的最佳技能。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -689,6 +694,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

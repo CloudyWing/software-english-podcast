@@ -376,6 +376,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         That's Scope Creep. You have to define the <sub alias="M V P">MVP</sub> strictly. Use a Roadmap to manage Stakeholder expectations.
+        <?caption-zh 那就是範圍蔓延。?>
+        <?caption-zh 你必須嚴格定義 MVP。?>
+        <?caption-zh 使用路線圖來管理利害關係人的期望。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -390,6 +393,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Exactly. Clear specs prevent rework.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 清楚的規格能避免重工。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -405,6 +410,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

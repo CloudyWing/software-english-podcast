@@ -584,6 +584,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Automation is freedom. A good <sub alias="C I C D">CI/CD</sub> Pipeline ensures that your Artifact runs the same way in Staging as it does in Production. And with Containers, "it works on my machine" is no longer an excuse.
+        <?caption-zh 自動化就是自由。?>
+        <?caption-zh 好的 CI/CD 管線能確保成品在預備環境與正式環境的執行方式相同。?>
+        <?caption-zh 有了容器，「在我的電腦上可以跑」就不再是藉口了。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -598,6 +601,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         It has a steep learning curve. But managing a Cluster of Pods without it? That's even harder.
+        <?caption-zh 它的學習曲線很陡。?>
+        <?caption-zh 但不用它來管理一整個叢集的 Pod 呢？?>
+        <?caption-zh 那更困難。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -613,6 +619,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>

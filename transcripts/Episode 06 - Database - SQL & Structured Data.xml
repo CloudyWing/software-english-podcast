@@ -353,6 +353,9 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Absolutely. ORMs are convenient, but they can generate inefficient Queries. If you don't understand how an Index works, you might accidentally scan the whole table.
+        <?caption-zh 當然需要。?>
+        <?caption-zh ORM 很方便，但可能產生沒有效率的查詢。?>
+        <?caption-zh 如果不了解索引的運作方式，可能會不小心掃描整張資料表。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -367,6 +370,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         Yes. A well-designed Schema with proper Normalization is the foundation of a healthy application.
+        <?caption-zh 沒錯。?>
+        <?caption-zh 設計良好並適當正規化的 Schema，是健全應用程式的基礎。?>
       </prosody>
     </mstts:express-as>
   </voice>
@@ -383,6 +388,8 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         And I'm Phoebe. See you next time!
+        <?caption-zh 我是 Phoebe。?>
+        <?caption-zh 下次見！?>
       </prosody>
     </mstts:express-as>
   </voice>
