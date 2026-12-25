@@ -77,10 +77,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Apache Iceberg is an open table format that brings reliable transactions to data lakes.
-    We moved to Apache Iceberg so analysts can run schema changes and time travel queries without rewriting the whole table.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Apache Iceberg 是一種開放資料表格式，為資料湖帶來可靠的交易能力。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    We moved to Apache Iceberg so analysts can run schema changes and time travel queries without rewriting the whole table.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     我們改用 Apache Iceberg，分析師就能做綱要變更與時間旅行查詢，而不必重寫整張表。
   </voice>
 
@@ -90,10 +94,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Medallion Architecture...
     Medallion architecture organizes data into bronze, silver, and gold layers of increasing quality.
-    Land raw events in the bronze layer, then promote cleaned data to silver before business teams build gold tables.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     獎章架構把資料組織成品質遞增的銅、銀、金三層。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Land raw events in the bronze layer, then promote cleaned data to silver before business teams build gold tables.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     原始事件先落在銅層，清理後提升到銀層，業務團隊再以此建立金層資料表。
   </voice>
 
@@ -106,10 +114,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Apache Kafka is a distributed event streaming platform used for high-performance data pipelines.
-    Kafka's consumer groups allow multiple services to independently process the same stream of events without blocking each other.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Apache Kafka 是一個分散式事件串流平台，常用於建構高效能的資料管線。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Kafka's consumer groups allow multiple services to independently process the same stream of events without blocking each other.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Kafka 的消費者群組允許多個服務獨立處理相同的事件流，而不會互相阻塞。
   </voice>
 
@@ -130,10 +142,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Apache Spark is a unified analytics engine for big data processing, known for its in-memory speed.
-    Spark's in-memory processing makes it up to 100 times faster than Hadoop MapReduce for iterative machine learning workloads.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Apache Spark 是一個用於大數據處理的統一分析引擎，以記憶體內運算速度聞名。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Spark's in-memory processing makes it up to 100 times faster than Hadoop MapReduce for iterative machine learning workloads.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Spark 的記憶體內處理使其在迭代式機器學習工作負載上比 Hadoop MapReduce 快高達 100 倍。
   </voice>
 
@@ -142,10 +158,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     DuckDB is an in-process analytical database that runs fast queries right inside your application.
-    Before spinning up a cluster, try DuckDB; it can crunch a few gigabytes on your laptop in seconds.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     DuckDB 是一種在程序內執行的分析型資料庫，直接在你的應用程式裡跑高速查詢。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Before spinning up a cluster, try DuckDB; it can crunch a few gigabytes on your laptop in seconds.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在動用叢集之前先試試 DuckDB，它能在你的筆電上幾秒內處理數 GB 的資料。
   </voice>
 
@@ -154,10 +174,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Apache Airflow is a popular platform to programmatically author, schedule, and monitor workflows.
-    Airflow's <sub alias="dag">DAG</sub>-based scheduling ensures each step of your data pipeline waits for its upstream dependencies to complete.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Apache Airflow 是一個熱門的平台，讓你透過程式碼來撰寫、排程與監控工作流程。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Airflow's <sub alias="dag">DAG</sub>-based scheduling ensures each step of your data pipeline waits for its upstream dependencies to complete.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Airflow 基於有向無環圖的排程確保資料管線中的每個步驟都等待其上游相依性完成。
   </voice>
 
@@ -167,10 +191,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Change Data Capture...
     <sub alias="C D C">CDC</sub> captures inserts, updates, and deletes from a source database so downstream systems can react to data changes.
-    Stream <sub alias="C D C">CDC</sub> events into a message broker instead of repeatedly scanning the entire orders table.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="C D C">CDC</sub> 是 Change Data Capture 的縮寫，用來擷取來源資料庫中的新增、更新與刪除，讓下游系統能處理資料變更。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Stream <sub alias="C D C">CDC</sub> events into a message broker instead of repeatedly scanning the entire orders table.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將 <sub alias="C D C">CDC</sub> 事件串流到 Message Broker，可避免反覆掃描整張訂單資料表。
   </voice>
 
@@ -180,10 +208,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Data Lineage...
     Data lineage tracks the origin, movement, and transformation of data through every step of a pipeline.
-    When a business metric suddenly changes, data lineage lets you trace exactly which upstream table or job caused the issue.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     資料血緣追蹤資料在管線每個步驟中的來源、移動和轉換過程。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    When a business metric suddenly changes, data lineage lets you trace exactly which upstream table or job caused the issue.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當業務指標突然變化時，資料血緣讓你能夠精確追蹤是哪個上游資料表或作業導致了問題。
   </voice>
 
@@ -193,10 +225,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Data Contract...
     A data contract is a formal agreement that defines the schema, quality, and delivery guarantees of a dataset.
-    Teams that adopt data contracts catch breaking changes before they silently corrupt downstream dashboards.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     資料合約是一種正式協議，定義資料集的綱要、品質和交付保證。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Teams that adopt data contracts catch breaking changes before they silently corrupt downstream dashboards.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     採用資料合約的團隊能夠在破壞性變更默默損毀下游儀表板之前就發現問題。
   </voice>
 
@@ -206,10 +242,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Data Mesh...
     Data mesh decentralizes ownership, letting each domain team publish its own data as a product.
-    Data mesh works only when every team treats its datasets as products with clear contracts and SLAs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     資料網格將所有權去中心化，讓每個領域團隊把自己的資料當成產品發布。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Data mesh works only when every team treats its datasets as products with clear contracts and SLAs.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     資料網格只有在每個團隊都把自己的資料集當成有明確合約與 <sub alias="S L A">SLA</sub> 的產品時才行得通。
   </voice>
 
@@ -219,10 +259,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Reverse <sub alias="E T L">ETL</sub>...
     Reverse <sub alias="E T L">ETL</sub> pushes data from the warehouse back into operational tools like CRM and ad platforms.
-    Use reverse <sub alias="E T L">ETL</sub> to sync the cleaned customer segments from the warehouse into Salesforce.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     反向 <sub alias="E T L">ETL</sub> 把資料從倉儲推回 CRM、廣告平台這類營運工具。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use reverse <sub alias="E T L">ETL</sub> to sync the cleaned customer segments from the warehouse into Salesforce.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     用反向 <sub alias="E T L">ETL</sub> 把倉儲裡整理好的客戶分群同步到 Salesforce。
   </voice>
 

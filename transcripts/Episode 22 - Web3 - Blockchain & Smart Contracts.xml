@@ -200,10 +200,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Stablecoin...
     A stablecoin is a crypto token pegged to a stable asset like the US dollar.
-    Teams settle cross-border payments in stablecoins to avoid the volatility of other tokens.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     穩定幣是一種與美元等穩定資產掛鉤的加密代幣。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Teams settle cross-border payments in stablecoins to avoid the volatility of other tokens.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     團隊用穩定幣結算跨境付款，以避開其他代幣的波動。
   </voice>
 
@@ -326,10 +330,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Restaking...
     Restaking allows validators to reuse their staked assets to simultaneously secure multiple protocols, earning additional yield.
-    EigenLayer popularized restaking on Ethereum, letting node operators extend their economic security to new services without locking up additional capital.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     重新質押允許驗證者重複使用其質押資產，同時為多個協議提供安全保障並獲得額外收益。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    EigenLayer popularized restaking on Ethereum, letting node operators extend their economic security to new services without locking up additional capital.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     EigenLayer 在以太坊上推廣了重新質押，讓節點運營商無需鎖定額外資本就能為新服務擴展其經濟安全性。
   </voice>
 

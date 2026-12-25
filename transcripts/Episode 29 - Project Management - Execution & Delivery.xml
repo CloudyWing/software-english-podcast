@@ -164,10 +164,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Estimation...
     What is your time estimation for completing this feature?
-    My estimation was off because I did not account for the integration testing time; always add a buffer.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     你對完成這個功能的時間估算是多少？
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    My estimation was off because I did not account for the integration testing time; always add a buffer.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     我的估算有誤，因為我沒有把整合測試時間計算進去；永遠要加上緩衝時間。
   </voice>
 

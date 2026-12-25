@@ -261,10 +261,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Backpressure...
     Backpressure lets a slower consumer signal that an upstream producer must reduce its delivery rate.
-    Apply backpressure before the queue grows without bounds and exhausts memory.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     反向壓力讓較慢的 Consumer 告知上游 Producer 降低傳送速率。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Apply backpressure before the queue grows without bounds and exhausts memory.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在 Queue 無限制增長並耗盡記憶體前，應啟動反向壓力機制。
   </voice>
 
@@ -274,10 +278,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Dead Letter Queue...
     A <sub alias="D L Q">DLQ</sub> stores messages that could not be processed successfully after the configured delivery attempts.
-    Send a poison message to the <sub alias="D L Q">DLQ</sub> for investigation instead of retrying it forever.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="D L Q">DLQ</sub> 是 Dead Letter Queue 的縮寫，用來保存超過設定傳遞次數後仍無法成功處理的訊息。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Send a poison message to the <sub alias="D L Q">DLQ</sub> for investigation instead of retrying it forever.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將 Poison Message 送入 <sub alias="D L Q">DLQ</sub> 等待調查，不要無限重試。
   </voice>
 
@@ -335,10 +343,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Burn Rate...
     Burn rate measures how quickly a service consumes its error budget relative to the allowed rate.
-    Alert on both fast and slow burn rates so the team can detect outages without overreacting to brief noise.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Burn Rate 衡量服務消耗 Error Budget 的速度相對於允許速率有多快。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Alert on both fast and slow burn rates so the team can detect outages without overreacting to brief noise.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     同時監控快速與緩慢的 Burn Rate，能偵測服務中斷，也能避免對短暫雜訊反應過度。
   </voice>
 

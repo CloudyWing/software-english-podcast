@@ -54,6 +54,7 @@ description: >
 
   <!-- ── 3. 關鍵字區塊（裸文字，重複 N 次） ── -->
   <!-- 規則：絕對不加 express-as 或 prosody；依詞彙類型選擇下列三種 Pattern 之一 -->
+  <!-- 每個 Phoebe 區塊只放一句例句，後面緊接曉臻的翻譯區塊；第二句例句另起一組 -->
 
   <!-- Pattern A：有中文名稱的詞彙（如「虛擬私有雲」「負載平衡」） -->
   <voice name="zh-TW-HsiaoChenNeural">
@@ -62,10 +63,15 @@ description: >
   <voice name="en-US-PhoebeMultilingualNeural">
     [英文詞彙]...
     [英文例句 1]
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    [例句 1 中文翻譯]
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     [英文例句 2]
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    [中文翻譯（對應例句，逐句）]
+    [例句 2 中文翻譯]
   </voice>
 
   <!-- Pattern B：無固定中文名稱、直接以英文通用的詞彙（如 Azure、Docker、Android） -->
@@ -75,10 +81,15 @@ description: >
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     [英文例句 1]
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    [例句 1 中文翻譯]
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     [英文例句 2]
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    [中文翻譯（對應例句，逐句）]
+    [例句 2 中文翻譯]
   </voice>
 
   <!-- Pattern C：縮寫詞（Abbreviation），Phoebe 先念縮寫、再說全稱；曉臻念中文全稱或縮寫（依是否有中文名稱決定） -->
@@ -162,6 +173,7 @@ description: >
 | 錯誤類型 | 正確做法 |
 | --- | --- |
 | 關鍵字區塊誤加 `cheerful` / `prosody` | 關鍵字三段（曉臻詞彙、Phoebe 例句、曉臻翻譯）一律裸文字，不加任何 tag |
+| 兩句英文例句連續出現 | 每句例句後立即接該句的曉臻翻譯，再進入下一句。縮寫的 `stands for` 句可與第一句例句同區塊 |
 | Mock Discussion 重複插入 | 整份 XML 只允許一個 Mock Discussion 區塊，位於最後一組關鍵字之後、Outro 之前 |
 | Phoebe 在關鍵字區塊說中文 | 只有開場、過場、Mock Discussion、Outro 才允許 Phoebe 說中文（用 `<lang xml:lang="zh-TW">` 包覆） |
 | Phoebe 在 Mock Discussion 說中文未包 lang | Phoebe 的中文內容必須包 `<lang xml:lang="zh-TW">` |
@@ -182,3 +194,4 @@ description: >
 4. 生成 Mock Discussion，帶入本集至少 3 個關鍵字。
 5. 依 §1 Outro 規則動態生成告別詞，不固定用語，不說集數，系列性暗示僅說方向。
 6. 套用 §3 的格式防範規則，自我檢查後輸出。
+7. 執行 `dotnet test tests/PodcastSynthesis.Tests`，確認例句穿插的檢查通過。

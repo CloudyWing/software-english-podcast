@@ -31,10 +31,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Python is widely used for data analysis and <sub alias="A I">AI</sub> development.
-    Python's extensive ecosystem of libraries like <sub alias="Num Pie">NumPy</sub>, Pandas, and <sub alias="Pie Torch">PyTorch</sub> makes it the de facto language for machine learning.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Python 廣泛用於資料分析與 <sub alias="A I">AI</sub> 開發。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Python's extensive ecosystem of libraries like <sub alias="Num Pie">NumPy</sub>, Pandas, and <sub alias="Pie Torch">PyTorch</sub> makes it the de facto language for machine learning.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Python 豐富的函式庫生態系，如 <sub alias="Num Pie">NumPy</sub>、Pandas 和 <sub alias="Pie Torch">PyTorch</sub>，使其成為機器學習事實上的標準語言。
   </voice>
 
@@ -109,10 +113,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Jupyter Notebook allows you to mix executable code, equations, and visualizations in one document.
-    Data scientists share Jupyter Notebooks as reproducible reports so colleagues can re-run the exact same analysis.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Jupyter Notebook 讓你能在同一份文件中混合可執行的程式碼、公式和視覺化圖表。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Data scientists share Jupyter Notebooks as reproducible reports so colleagues can re-run the exact same analysis.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     資料科學家以 Jupyter Notebook 分享可重現的報告，讓同事能夠重新執行完全相同的分析。
   </voice>
 
@@ -339,10 +347,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Quantization...
     Quantization reduces model size by lowering the precision of its weights.
-    Use 4-bit quantization to run a 7B model on a consumer <sub alias="G P U">GPU</sub>.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     量化透過降低模型權重的精度來縮小模型體積。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use 4-bit quantization to run a 7B model on a consumer <sub alias="G P U">GPU</sub>.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 4-bit 量化即可在消費級 <sub alias="G P U">GPU</sub> 上執行 70 億參數模型。
   </voice>
 
@@ -352,10 +364,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Distillation...
     Distillation trains a small student model to mimic a larger teacher model.
-    Distill the large model into a smaller one to cut inference cost while keeping most of the accuracy.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     蒸餾訓練一個小的學生模型去模仿較大的老師模型。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Distill the large model into a smaller one to cut inference cost while keeping most of the accuracy.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     把大模型蒸餾成小模型，在保留大部分準確度的同時降低推論成本。
   </voice>
 
@@ -412,10 +428,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Mixture of Experts...
     A mixture of experts model activates only a few specialized sub-networks for each input, so it runs faster than its total size suggests.
-    Models like Mixtral use a mixture of experts to reach large-model quality at a lower inference cost.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     專家混合模型對每個輸入只啟用少數幾個專門的子網路，因此跑起來比它的總參數量還快。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Models like Mixtral use a mixture of experts to reach large-model quality at a lower inference cost.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Mixtral 這類模型用專家混合，以較低的推論成本達到大模型的品質。
   </voice>
 
@@ -438,10 +458,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Reasoning Model...
     A reasoning model spends extra compute to think step by step before giving a final answer.
-    Use a reasoning model for math or multi-step planning, but expect higher latency and token cost.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     推理模型會花額外的運算逐步思考，再給出最終答案。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use a reasoning model for math or multi-step planning, but expect higher latency and token cost.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     數學或多步驟規劃用推理模型，但要預期更高的延遲與 Token 成本。
   </voice>
 
@@ -473,10 +497,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Context Window...
     The context window defines the maximum amount of text an <sub alias="L L M">LLM</sub> can process at once.
-    A larger context window lets the model reason over longer documents without losing track of earlier content.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     上下文視窗定義了 <sub alias="L L M">LLM</sub> 一次能處理的最大文字量。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A larger context window lets the model reason over longer documents without losing track of earlier content.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     更大的上下文視窗讓模型能對更長的文件進行推理，而不會遺忘前面的內容。
   </voice>
 
@@ -509,10 +537,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Open A I">OpenAI</sub> developed the <sub alias="G P T">GPT</sub> series and <sub alias="Chat G P T">ChatGPT</sub>.
-    <sub alias="Open A I">OpenAI</sub>'s <sub alias="A P I">API</sub> allows developers to integrate large language models into their products with just a few lines of code.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Open A I">OpenAI</sub> 開發了 <sub alias="G P T">GPT</sub> 系列與 <sub alias="Chat G P T">ChatGPT</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="Open A I">OpenAI</sub>'s <sub alias="A P I">API</sub> allows developers to integrate large language models into their products with just a few lines of code.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Open A I">OpenAI</sub> 的 <sub alias="A P I">API</sub> 讓開發者只需幾行程式碼就能將大型語言模型整合到他們的產品中。
   </voice>
 
@@ -521,10 +553,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Anthropic focuses on <sub alias="A I">AI</sub> safety and developed the Claude models.
-    Anthropic's Constitutional <sub alias="A I">AI</sub> training technique aims to make models more helpful, harmless, and honest.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Anthropic 專注於 <sub alias="A I">AI</sub> 安全並開發了 Claude 模型。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Anthropic's Constitutional <sub alias="A I">AI</sub> training technique aims to make models more helpful, harmless, and honest.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Anthropic 的 Constitutional <sub alias="A I">AI</sub> 訓練技術旨在使模型更有幫助、無害且誠實。
   </voice>
 
@@ -533,10 +569,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Hugging Face is the leading platform for sharing open-source <sub alias="A I">AI</sub> models.
-    You can download and run Hugging Face models locally with just a few lines using the Transformers library.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Hugging Face 是分享開源 <sub alias="A I">AI</sub> 模型的領先平台。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    You can download and run Hugging Face models locally with just a few lines using the Transformers library.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     你只需幾行程式碼，使用 Transformers 函式庫即可在本機下載和執行 Hugging Face 上的模型。
   </voice>
 
@@ -569,10 +609,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Chat G P T">ChatGPT</sub> by <sub alias="Open A I">OpenAI</sub> has set the standard for conversational <sub alias="A I">AI</sub>.
-    <sub alias="Chat G P T">ChatGPT</sub>'s custom instructions feature lets you set a persistent persona and behavior for all your conversations.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     由 <sub alias="Open A I">OpenAI</sub> 推出的 <sub alias="Chat G P T">ChatGPT</sub> 樹立了對話式 <sub alias="A I">AI</sub> 的標竿。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="Chat G P T">ChatGPT</sub>'s custom instructions feature lets you set a persistent persona and behavior for all your conversations.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Chat G P T">ChatGPT</sub> 的自訂指令功能讓你可以為所有對話設定持久的角色和行為。
   </voice>
 
@@ -581,10 +625,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Gemini is Google's most capable model, known for its massive context window and multimodal skills.
-    Gemini is natively integrated into Google Search and Workspace, bringing <sub alias="A I">AI</sub> into the tools millions already use daily.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Gemini 是 Google 最有能力的模型，以其龐大的上下文視窗與多模態能力聞名。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Gemini is natively integrated into Google Search and Workspace, bringing <sub alias="A I">AI</sub> into the tools millions already use daily.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Gemini 原生整合在 Google Search 和 Workspace 中，將 <sub alias="A I">AI</sub> 帶入數百萬人每天已在使用的工具裡。
   </voice>
 
@@ -593,10 +641,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Anthropic's Claude is highly praised for its natural reasoning and coding capabilities.
-    Claude's extended context window makes it ideal for analyzing long documents like legal contracts or research papers.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Anthropic 的 Claude 因其自然的推理與寫程式能力而廣受讚譽。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Claude's extended context window makes it ideal for analyzing long documents like legal contracts or research papers.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Claude 的超長上下文視窗使其非常適合分析法律合約或研究論文等長篇文件。
   </voice>
 
@@ -616,10 +668,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     NotebookLM turns your documents into an expert that you can interact with.
-    NotebookLM's audio overview feature can generate a podcast-style conversation summarizing your documents.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     NotebookLM 將你的文件轉變為可以互動的專家。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    NotebookLM's audio overview feature can generate a podcast-style conversation summarizing your documents.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     NotebookLM 的音訊概覽功能可以生成一段播客風格的對話，對你的文件進行摘要。
   </voice>
 
@@ -652,10 +708,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Llama is Meta's open-source large language model series.
-    The Llama models have become the most widely used foundation for fine-tuning and local deployment in the open-source community.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Llama 是 Meta 的開源大型語言模型系列。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The Llama models have become the most widely used foundation for fine-tuning and local deployment in the open-source community.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Llama 模型已成為開源社群中微調與本機部署最廣泛使用的基礎模型。
   </voice>
 
@@ -664,10 +724,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Mistral is a European open-source <sub alias="L L M">LLM</sub> known for strong performance despite its compact size.
-    Mistral's mixture-of-experts architecture delivers high quality results with lower computational cost.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Mistral 是一個歐洲開源 <sub alias="L L M">LLM</sub>，以小體積高效能著稱。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Mistral's mixture-of-experts architecture delivers high quality results with lower computational cost.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Mistral 的混合專家架構以更低的運算成本提供高品質的輸出結果。
   </voice>
 
@@ -676,10 +740,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     DeepSeek is a Chinese open-source model that has attracted attention for its reasoning performance.
-    DeepSeek-R1 demonstrated strong math and coding abilities while being fully open-sourced for local use.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     DeepSeek 是一個以推理能力受到廣泛關注的中國開源模型。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    DeepSeek-R1 demonstrated strong math and coding abilities while being fully open-sourced for local use.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     DeepSeek-R1 展現了強大的數學與寫程式能力，並完全開源供本機使用。
   </voice>
 
@@ -688,10 +756,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Ollama lets you run open-source models locally with a single command.
-    Use Ollama to pull and run Llama or Mistral on your laptop without sending data to any cloud service.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Ollama 讓你只需一行指令就能在本機執行開源模型。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use Ollama to pull and run Llama or Mistral on your laptop without sending data to any cloud service.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 Ollama 即可在筆電上下載並執行 Llama 或 Mistral，完全不需要將資料傳送到任何雲端服務。
   </voice>
 
@@ -768,10 +840,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Semantic Cache...
     A semantic cache reuses previous <sub alias="A I">AI</sub> responses when a new request has similar meaning.
-    Add a semantic cache for repeated support questions to reduce latency and token usage.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     語意快取會在新請求語意相近時重用先前的 <sub alias="A I">AI</sub> 回應。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Add a semantic cache for repeated support questions to reduce latency and token usage.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     對重複出現的支援問題加入語意快取，可以降低延遲與 Token 使用量。
   </voice>
 
@@ -792,10 +868,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Multimodal...
     A multimodal <sub alias="A I">AI</sub> model can process and generate multiple types of data, such as text, images, and audio.
-    Multimodal models like <sub alias="G P T">GPT</sub>-4o can analyze a screenshot of your code and explain the bug directly.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     多模態 <sub alias="A I">AI</sub> 模型可以處理和生成多種類型的資料，例如文字、圖像和音訊。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Multimodal models like <sub alias="G P T">GPT</sub>-4o can analyze a screenshot of your code and explain the bug directly.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 <sub alias="G P T">GPT</sub>-4o 這樣的多模態模型可以分析你程式碼的截圖並直接解釋 Bug。
   </voice>
 
@@ -813,10 +893,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="A I">AI</sub> Agent...
     An <sub alias="A I">AI</sub> agent uses a language model as its brain to reason, plan, and execute multi-step tasks autonomously.
-    <sub alias="A I">AI</sub> agents can browse the web, write and run code, and call external APIs to complete complex goals without human intervention.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A I">AI</sub> 代理人以語言模型作為大腦，自主地推理、規劃並執行多步驟任務。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <sub alias="A I">AI</sub> agents can browse the web, write and run code, and call external APIs to complete complex goals without human intervention.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A I">AI</sub> 代理人可以瀏覽網頁、撰寫並執行程式碼，以及呼叫外部 <sub alias="A P I">API</sub>，無需人工介入即可完成複雜目標。
   </voice>
 
@@ -826,10 +910,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Agentic <sub alias="A I">AI</sub>...
     Agentic <sub alias="A I">AI</sub> describes systems that can plan, use tools, and take actions toward a goal.
-    Treat agentic <sub alias="A I">AI</sub> as a junior teammate with clear permissions, checkpoints, and audit logs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     代理式 <sub alias="A I">AI</sub> 指的是能夠規劃、使用工具，並朝目標採取行動的系統。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Treat agentic <sub alias="A I">AI</sub> as a junior teammate with clear permissions, checkpoints, and audit logs.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     把代理式 <sub alias="A I">AI</sub> 視為需要明確權限、檢查點與稽核紀錄的初階隊友。
   </voice>
 
@@ -847,10 +935,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     System Prompt...
     A system prompt sets the <sub alias="A I">AI</sub>'s role, tone, and constraints before the conversation begins.
-    Use a system prompt to define the persona and output format for your <sub alias="A I">AI</sub>-powered application.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     系統提示詞在對話開始前設定 <sub alias="A I">AI</sub> 的角色、語氣與限制條件。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use a system prompt to define the persona and output format for your <sub alias="A I">AI</sub>-powered application.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用系統提示詞來定義你的 <sub alias="A I">AI</sub> 應用程式的角色人設與輸出格式。
   </voice>
 
@@ -860,10 +952,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Context Engineering...
     Context engineering designs what information enters the model before it generates an answer.
-    Good context engineering keeps the prompt focused, retrieves the right documents, and avoids leaking private data.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     情境工程設計模型在生成答案前能取得哪些資訊。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Good context engineering keeps the prompt focused, retrieves the right documents, and avoids leaking private data.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     良好的情境工程會讓提示保持聚焦、檢索正確文件，並避免洩漏私人資料。
   </voice>
 
@@ -873,10 +969,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Function Calling...
     Function calling allows a language model to trigger external tools or APIs based on user intent.
-    With function calling, the model decides when to call a weather <sub alias="A P I">API</sub> or a database query instead of answering from memory.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     函式呼叫讓語言模型能根據使用者意圖觸發外部工具或 <sub alias="A P I">API</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    With function calling, the model decides when to call a weather <sub alias="A P I">API</sub> or a database query instead of answering from memory.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     透過函式呼叫，模型能自行判斷何時呼叫天氣 <sub alias="A P I">API</sub> 或資料庫查詢，而不是憑記憶回答。
   </voice>
 
@@ -886,10 +986,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Tool Calling...
     Tool calling lets a model invoke approved tools instead of pretending it knows the answer.
-    The agent used tool calling to search the ticket system and update the incident timeline.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     工具呼叫讓模型呼叫已核准的工具，而不是假裝自己知道答案。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The agent used tool calling to search the ticket system and update the incident timeline.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     代理人透過工具呼叫搜尋工單系統，並更新事件時間線。
   </voice>
 
@@ -899,10 +1003,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Structured Outputs...
     Structured outputs force the model response to follow a schema that your application can parse.
-    Ask for structured outputs when the model must return <sub alias="J S O N">JSON</sub> for an automated workflow.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     結構化輸出要求模型回應遵循應用程式可解析的 Schema。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Ask for structured outputs when the model must return <sub alias="J S O N">JSON</sub> for an automated workflow.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當模型必須回傳 <sub alias="J S O N">JSON</sub> 給自動化流程時，應要求結構化輸出。
   </voice>
 
@@ -933,10 +1041,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Evals...
     Evals measure whether an <sub alias="A I">AI</sub> system behaves correctly across representative test cases.
-    Add evals before changing the prompt so you can catch regressions in answer quality.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     評測用代表性的測試案例衡量 <sub alias="A I">AI</sub> 系統是否表現正確。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Add evals before changing the prompt so you can catch regressions in answer quality.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     修改提示詞前先加入評測，才能抓到回答品質的退化。
   </voice>
 
@@ -946,10 +1058,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Guardrails...
     Guardrails constrain what an <sub alias="A I">AI</sub> system can say or do in risky situations.
-    Use guardrails to block unsafe tool calls and require human approval for high-impact actions.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     防護欄限制 <sub alias="A I">AI</sub> 系統在高風險情境中能說什麼、做什麼。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use guardrails to block unsafe tool calls and require human approval for high-impact actions.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用防護欄阻擋不安全的工具呼叫，並要求高影響行動先經人工核准。
   </voice>
 

@@ -35,10 +35,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     We deploy our <sub alias="Dot Net">.NET</sub> applications to Microsoft Azure App Service.
-    Microsoft Entra ID enables single sign-on for cloud and enterprise applications that have been integrated with the organization's identity environment.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     我們將 <sub alias="Dot Net">.NET</sub> 應用程式部署到 Microsoft Azure App Service。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Microsoft Entra ID enables single sign-on for cloud and enterprise applications that have been integrated with the organization's identity environment.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Microsoft Entra ID 可為已整合至組織身分環境的雲端與企業應用程式提供單一登入。
   </voice>
 
@@ -59,10 +63,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     We use Google Cloud Platform for its strong data analytics tools.
-    Google Cloud's BigQuery lets you run <sub alias="sequel">SQL</sub> queries across petabytes of data in seconds without managing infrastructure.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     我們使用 Google Cloud Platform，因為它有強大的資料分析工具。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Google Cloud's BigQuery lets you run <sub alias="sequel">SQL</sub> queries across petabytes of data in seconds without managing infrastructure.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Google Cloud 的 BigQuery 讓你無需管理基礎設施，就能在幾秒內對 PB 級資料執行 <sub alias="sequel">SQL</sub> 查詢。
   </voice>
 
@@ -278,10 +286,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="A I">AI</sub> Infrastructure...
     <sub alias="A I">AI</sub> infrastructure includes compute, storage, networking, and orchestration for training and serving models.
-    The platform team built shared <sub alias="A I">AI</sub> infrastructure so product teams do not manage <sub alias="G P U">GPU</sub> clusters by themselves.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A I">AI</sub> 基礎設施包含訓練與服務模型所需的運算、儲存、網路與調度。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The platform team built shared <sub alias="A I">AI</sub> infrastructure so product teams do not manage <sub alias="G P U">GPU</sub> clusters by themselves.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     平台團隊建立共用 <sub alias="A I">AI</sub> 基礎設施，讓產品團隊不必自行管理 <sub alias="G P U">GPU</sub> 叢集。
   </voice>
 
@@ -321,10 +333,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Model Serving...
     Model serving exposes a trained model as a reliable <sub alias="A P I">API</sub> for applications.
-    Model serving needs autoscaling, versioning, and monitoring because model latency affects user experience.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     模型服務將訓練好的模型以可靠的 <sub alias="A P I">API</sub> 提供給應用程式使用。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Model serving needs autoscaling, versioning, and monitoring because model latency affects user experience.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     模型服務需要自動擴展、版本控管與監控，因為模型延遲會影響使用者體驗。
   </voice>
 
@@ -334,10 +350,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="A I">AI</sub> Gateway...
     An <sub alias="A I">AI</sub> gateway routes model requests, applies policies, and tracks usage across providers.
-    Put an <sub alias="A I">AI</sub> gateway in front of multiple model providers to control cost, rate limits, and fallbacks.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="A I">AI</sub> 閘道負責路由模型請求、套用政策，並追蹤跨供應商的使用量。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Put an <sub alias="A I">AI</sub> gateway in front of multiple model providers to control cost, rate limits, and fallbacks.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在多個模型供應商前放置 <sub alias="A I">AI</sub> 閘道，可以控管成本、速率限制與備援。
   </voice>
 
@@ -454,10 +474,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Private <sub alias="A I">AI</sub>...
     Private <sub alias="A I">AI</sub> keeps sensitive data inside a controlled environment while still using <sub alias="A I">AI</sub> capabilities.
-    Use private <sub alias="A I">AI</sub> for customer support analysis when transcripts contain personal information.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     私有 <sub alias="A I">AI</sub> 在受控環境內保留敏感資料，同時仍使用 <sub alias="A I">AI</sub> 能力。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use private <sub alias="A I">AI</sub> for customer support analysis when transcripts contain personal information.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     當客服逐字稿包含個人資訊時，可使用私有 <sub alias="A I">AI</sub> 進行分析。
   </voice>
 
@@ -467,10 +491,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Sovereign Cloud...
     Sovereign cloud helps organizations meet data residency, legal, and operational control requirements.
-    A government agency may choose a sovereign cloud to keep regulated workloads within national boundaries.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     主權雲協助組織滿足資料落地、法律與營運控制需求。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A government agency may choose a sovereign cloud to keep regulated workloads within national boundaries.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     政府機關可能選擇主權雲，讓受監管工作負載保留在國家邊界內。
   </voice>
 
@@ -535,10 +563,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Disaster Recovery...
     Disaster recovery defines the procedures for restoring systems after a major outage or data loss event.
-    Cloud providers offer cross-region replication to reduce recovery time objectives to minutes instead of days.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     災難復原定義了在重大中斷或資料遺失事件後恢復系統的程序。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Cloud providers offer cross-region replication to reduce recovery time objectives to minutes instead of days.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     雲端供應商提供跨區域複寫，將恢復時間目標從幾天縮短至幾分鐘。
   </voice>
 

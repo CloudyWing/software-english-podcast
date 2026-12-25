@@ -45,10 +45,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Android's Jetpack Compose brings a declarative <sub alias="U I">UI</sub> approach similar to React and SwiftUI.
-    Android development requires understanding the Activity lifecycle.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Android 的 Jetpack Compose 帶來了類似 React 和 SwiftUI 的宣告式 <sub alias="U I">UI</sub> 方式。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Android development requires understanding the Activity lifecycle.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Android 開發需要理解 Activity 的生命週期。
   </voice>
 
@@ -57,10 +61,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Swift is the modern language for building iOS apps.
-    Swift's strong type system and optionals eliminate entire categories of runtime crashes.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Swift 是建構 iOS App 的現代語言。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Swift's strong type system and optionals eliminate entire categories of runtime crashes.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Swift 的強型別系統和可選值消除了整類的執行時期崩潰。
   </voice>
 
@@ -69,10 +77,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Kotlin is the preferred language for Android development.
-    Kotlin coroutines handle asynchronous operations more naturally than Java threads.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Kotlin 是 Android 開發的首選語言。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Kotlin coroutines handle asynchronous operations more naturally than Java threads.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Kotlin 協程比 Java 執行緒更自然地處理非同步操作。
   </voice>
 
@@ -81,10 +93,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Flutter allows you to build cross-platform apps from a single codebase.
-    Flutter's widget tree compiles to native code, giving it performance closer to native apps than web-based frameworks.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Flutter 讓你從單一程式碼庫建構跨平台 App。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Flutter's widget tree compiles to native code, giving it performance closer to native apps than web-based frameworks.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Flutter 的 Widget 樹編譯為原生程式碼，使其效能比基於 Web 的框架更接近原生 App。
   </voice>
 
@@ -93,10 +109,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     React Native uses <sub alias="Java Script">JavaScript</sub> to create native mobile apps.
-    With React Native's Expo framework, you can prototype a mobile app and test it on your phone in minutes.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     React Native 使用 <sub alias="Java Script">JavaScript</sub> 來建立原生行動 App。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    With React Native's Expo framework, you can prototype a mobile app and test it on your phone in minutes.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     透過 React Native 的 Expo 框架，你可以在幾分鐘內原型化一個行動 App 並在手機上測試。
   </voice>
 
@@ -105,10 +125,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     SwiftUI is Apple's modern declarative <sub alias="U I">UI</sub> framework that replaces UIKit for most new iOS apps.
-    SwiftUI's live preview in Xcode lets you see <sub alias="U I">UI</sub> changes in real time without running the full simulator.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     SwiftUI 是 Apple 現代的宣告式 <sub alias="U I">UI</sub> 框架，取代了 UIKit 用於大多數新 iOS App。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    SwiftUI's live preview in Xcode lets you see <sub alias="U I">UI</sub> changes in real time without running the full simulator.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     SwiftUI 在 Xcode 中的即時預覽讓你無需運行完整模擬器即可即時看到 <sub alias="U I">UI</sub> 變更。
   </voice>
 
@@ -117,10 +141,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Jetpack Compose is Android's modern declarative <sub alias="U I">UI</sub> toolkit, the counterpart to SwiftUI on iOS.
-    Jetpack Compose lets you build screens with composable functions instead of <sub alias="X M L">XML</sub> layouts.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Jetpack Compose 是 Android 現代的宣告式 <sub alias="U I">UI</sub> 工具組，對應 iOS 上的 SwiftUI。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Jetpack Compose lets you build screens with composable functions instead of <sub alias="X M L">XML</sub> layouts.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Jetpack Compose 讓你用可組合函式來建構畫面，而不是用 <sub alias="X M L">XML</sub> 佈局。
   </voice>
 
@@ -311,10 +339,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Core <sub alias="M L">ML</sub> integrates machine learning models into your iOS app.
-    Core <sub alias="M L">ML</sub> runs models entirely on-device, so sensitive health data never leaves the user's iPhone.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Core <sub alias="M L">ML</sub> 將機器學習模型整合進你的 iOS App。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Core <sub alias="M L">ML</sub> runs models entirely on-device, so sensitive health data never leaves the user's iPhone.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Core <sub alias="M L">ML</sub> 完全在裝置端執行模型，因此敏感的健康資料永遠不會離開使用者的 iPhone。
   </voice>
 
@@ -323,10 +355,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     TensorFlow Lite is designed for mobile and edge devices.
-    Quantizing a model for TensorFlow Lite reduces its size by four times with minimal accuracy loss.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     TensorFlow Lite 是專為行動與邊緣裝置所設計。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Quantizing a model for TensorFlow Lite reduces its size by four times with minimal accuracy loss.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     為 TensorFlow Lite 量化模型可將其大小縮小四倍，且準確率損失極小。
   </voice>
 

@@ -31,10 +31,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Solution...
     A solution acts as a container for organizing multiple related projects and their dependencies.
-    A single solution can contain both the main <sub alias="A P I">API</sub> project and the unit test project, making it easy to run all tests with one command.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     解決方案充當一個容器，用來組織多個相關的專案及其相依性。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A single solution can contain both the main <sub alias="A P I">API</sub> project and the unit test project, making it easy to run all tests with one command.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     一個解決方案可以同時包含主要 <sub alias="A P I">API</sub> 專案和單元測試專案，讓你只需一個命令就能執行所有測試。
   </voice>
 
@@ -44,10 +48,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Namespace...
     File-scoped namespaces reduce indentation and make code cleaner.
-    Consistent namespace naming prevents ambiguity when two libraries define classes with the same name.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     檔案範圍的命名空間減少了縮排，讓程式碼更乾淨。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Consistent namespace naming prevents ambiguity when two libraries define classes with the same name.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     一致的命名空間命名可防止在兩個函式庫定義了同名類別時產生歧義。
   </voice>
 
@@ -57,10 +65,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     NuGet...
     NuGet is the package manager for <sub alias="Dot Net">.NET</sub>.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    NuGet 是 <sub alias="Dot Net">.NET</sub> 的套件管理器。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Data protection laws require us to verify package licenses carefully.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    NuGet 是 <sub alias="Dot Net">.NET</sub> 的套件管理器。資料保護法規要求我們仔細驗證套件授權。
+    資料保護法規要求我們仔細驗證套件授權。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -76,11 +89,21 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Record...
-    Records are immutable reference types with value-based equality. Great for DTOs.
+    Records are immutable reference types with value-based equality.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    Records 是具有基於值相等性的不可變參考型別。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Great for DTOs.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    非常適合用於資料傳輸物件 (DTO)。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Use records for <sub alias="A P I">API</sub> response models because their built-in equality makes unit testing assertions much simpler.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Records 是具有基於值相等性的不可變參考型別。非常適合用於資料傳輸物件 (DTO)。
     將 Record 用於 <sub alias="A P I">API</sub> 回應模型，因為其內建的相等性使單元測試斷言更加簡單。
   </voice>
 
@@ -90,10 +113,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Interface...
     Interfaces decouple implementation from definition, allowing for flexible and testable code.
-    Designing to interfaces makes it trivial to swap out a real database with an in-memory fake during testing.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     介面將實作與定義解耦，從而允許彈性且可測試的程式碼。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Designing to interfaces makes it trivial to swap out a real database with an in-memory fake during testing.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     針對介面設計讓在測試時將真實資料庫替換為記憶體中的假實作變得輕而易舉。
   </voice>
 
@@ -111,10 +138,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Nullable Reference Types...
     When enabled, the compiler warns you about potential null reference issues at compile time.
-    Marking a method parameter as non-nullable documents your intent that callers must always provide a value.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     啟用後，編譯器會在編譯時警告你可能的 null 參考問題。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Marking a method parameter as non-nullable documents your intent that callers must always provide a value.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將方法參數標記為不可為 null，明確記錄了你的意圖：呼叫端必須始終提供值。
   </voice>
 
@@ -124,10 +155,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Pattern Matching...
     Pattern matching allows expressive logic in switch expressions.
-    The list pattern introduced in <sub alias="C Sharp">C#</sub> 11 lets switch expressions match the shape and elements of arrays or lists.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     模式比對允許在 switch 運算式中使用具表現力的邏輯。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    The list pattern introduced in <sub alias="C Sharp">C#</sub> 11 lets switch expressions match the shape and elements of arrays or lists.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="C Sharp">C#</sub> 11 引入的 List pattern，讓 switch 運算式可以比對 Array 或 List 的形狀與元素。
   </voice>
 
@@ -137,10 +172,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Required Members...
     The required modifier forces callers to set a property during object initialization.
-    Mark the Id and Email as required so the compiler rejects any object created without them.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     required 修飾詞強制呼叫端在物件初始化時設定某個屬性。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Mark the Id and Email as required so the compiler rejects any object created without them.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     把 Id 與 Email 標記為 required，編譯器就會拒絕任何未設定它們的物件。
   </voice>
 
@@ -150,10 +189,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Primary Constructor...
     A primary constructor lets you declare constructor parameters directly in the class or struct header.
-    Primary constructors cut boilerplate, but be careful: the captured parameters stay alive for the whole object.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     主要建構函式讓你直接在類別或結構的標頭宣告建構函式參數。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Primary constructors cut boilerplate, but be careful: the captured parameters stay alive for the whole object.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     主要建構函式能減少樣板程式碼，但要小心：被捕捉的參數會在整個物件存續期間保留。
   </voice>
 
@@ -163,10 +206,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Collection Expressions...
     Collection expressions give you one concise bracket syntax to create arrays, lists, and spans.
-    Replace the old new List with a collection expression to make the initializer easier to read.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     集合運算式提供一致且簡潔的中括號語法來建立陣列、清單與 span。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Replace the old new List with a collection expression to make the initializer easier to read.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     把舊的 new List 改成集合運算式，初始化的程式碼更好讀。
   </voice>
 
@@ -176,10 +223,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Generic...
     Generics let you write type-safe code once and reuse it for any type.
-    Defining a generic repository interface avoids duplicating data access code for every entity type.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     泛型讓你只需撰寫一次型別安全的程式碼，即可對任何型別重複使用。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Defining a generic repository interface avoids duplicating data access code for every entity type.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     定義泛型儲存庫介面，避免為每種實體型別重複撰寫資料存取程式碼。
   </voice>
 
@@ -189,10 +240,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Delegate...
     A delegate is a type that holds a reference to a method with a specific signature.
-    Built-in delegates like Func and Action let you pass behavior as arguments without defining custom delegate types.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     委派是一種持有特定簽章方法參考的型別。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Built-in delegates like Func and Action let you pass behavior as arguments without defining custom delegate types.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 Func 和 Action 這樣的內建委派讓你可以將行為作為引數傳遞，而無需定義自訂委派型別。
   </voice>
 

@@ -381,10 +381,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Contract Testing...
     Contract testing verifies that the <sub alias="A P I">API</sub> messages exchanged between services match a shared contract.
-    Tools like Pact run contract tests independently on each service so you can catch integration issues without a full staging environment.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     合約測試驗證服務之間交換的 <sub alias="A P I">API</sub> 訊息是否符合共享合約。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Tools like Pact run contract tests independently on each service so you can catch integration issues without a full staging environment.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     像 Pact 這樣的工具會在每個服務上獨立執行合約測試，讓你無需完整的預備環境即可找出整合問題。
   </voice>
 

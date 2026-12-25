@@ -32,10 +32,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Repository...
     The repository contains all your project files and the entire revision history.
-    A monorepo stores multiple related projects in one repository, simplifying dependency management.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     檔案庫包含你所有的專案檔案以及完整的修訂歷史。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A monorepo stores multiple related projects in one repository, simplifying dependency management.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Monorepo 將多個相關專案存放在同一個儲存庫中，簡化相依性管理。
   </voice>
 
@@ -45,10 +49,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Clone...
     Clone the repository to your local machine to start working.
-    Nowadays, we prefer cloning via <sub alias="S S H">SSH</sub> or <sub alias="Git Hub">GitHub</sub> <sub alias="C L I">CLI</sub> for better security.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     將儲存庫複製到你的本機以開始工作。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Nowadays, we prefer cloning via <sub alias="S S H">SSH</sub> or <sub alias="Git Hub">GitHub</sub> <sub alias="C L I">CLI</sub> for better security.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     現在，我們偏好透過 <sub alias="S S H">SSH</sub> 或 <sub alias="Git Hub">GitHub</sub> <sub alias="C L I">CLI</sub> 進行複製，以獲得更好的安全性。
   </voice>
 
@@ -58,10 +66,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Remote...
     The origin remote typically points to your <sub alias="Git Hub">GitHub</sub> repository.
-    You can add multiple remotes to sync your fork with both the upstream project and your own server.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     origin 遠端通常指向你的 <sub alias="Git Hub">GitHub</sub> 檔案庫。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    You can add multiple remotes to sync your fork with both the upstream project and your own server.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     你可以新增多個遠端，讓你的 Fork 與上游專案和你自己的伺服器保持同步。
   </voice>
 
@@ -72,10 +84,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Tag...
     Tags mark specific commits as important milestones, typically used for version releases.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    標籤將特定提交標記為重要里程碑，通常用於版本發佈。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     Annotated tags are preferred for releases because they store the tagger name, email, and date.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    標籤將特定提交標記為重要里程碑，通常用於版本發佈。帶注解的標籤更適合發佈使用，因為它們會儲存標記者的姓名、電子郵件和日期。
+    帶注解的標籤更適合發佈使用，因為它們會儲存標記者的姓名、電子郵件和日期。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -83,10 +100,15 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Fork the repository to your own account before submitting a pull request to an open-source project.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    在向開源專案提交 Pull Request 之前，先將儲存庫 Fork 到你自己的帳戶。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     A fork lets you experiment freely without affecting the original upstream repository.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    在向開源專案提交 Pull Request 之前，先將儲存庫 Fork 到你自己的帳戶。Fork 讓你可以自由實驗，而不會影響原始的上游儲存庫。
+    Fork 讓你可以自由實驗，而不會影響原始的上游儲存庫。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
@@ -119,10 +141,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Stage...
     Staging allows you to selectively choose which file changes are ready to be included in the next snapshot.
-    Use git add -p to interactively stage specific hunks instead of all changes in a file at once.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     暫存讓你能夠選擇性地挑選哪些檔案變更準備好要包含在下一個快照中。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use git add -p to interactively stage specific hunks instead of all changes in a file at once.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 git add -p 以互動方式暫存特定區塊，而不是一次暫存檔案中的所有變更。
   </voice>
 
@@ -132,10 +158,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Commit...
     A commit captures a snapshot of your currently staged changes.
-    Follow the Conventional Commits specification to make your history readable.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     提交會捕捉你目前已暫存更動的快照。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Follow the Conventional Commits specification to make your history readable.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     遵循約定式提交規範，讓你的歷史紀錄易於閱讀。
   </voice>
 
@@ -145,10 +175,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Push...
     Pushing synchronizes your local commits with the remote server, sharing your work with the team.
-    Use git push --force-with-lease instead of --force to avoid overwriting someone else's commits.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     推送將你的本機提交與遠端伺服器同步，與團隊分享你的工作成果。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use git push --force-with-lease instead of --force to avoid overwriting someone else's commits.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 git push --force-with-lease 而非 --force，以避免覆蓋他人的提交。
   </voice>
 
@@ -158,10 +192,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Fetch...
     Fetch downloads the latest changes from the remote but doesn't merge them.
-    It's safe because it doesn't mess up your working directory.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Fetch 從遠端下載最新的更動但不會合併它們。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    It's safe because it doesn't mess up your working directory.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     這很安全，因為它不會弄亂你的工作目錄。
   </voice>
 
@@ -170,10 +208,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Pull is essentially a Fetch followed by a Merge.
-    Always pull the latest changes before you start coding to avoid conflicts.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Pull 本質上就是 Fetch 加上 Merge。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Always pull the latest changes before you start coding to avoid conflicts.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在開始寫程式碼之前，務必先拉取最新的變更以避免衝突。
   </voice>
 
@@ -200,10 +242,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Branch...
     Branching creates an isolated environment to develop new features without affecting the stable code.
-    Short-lived feature branches reduce integration risk; aim to merge within one or two days of creation.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     分支建立了一個隔離環境來開發新功能，而不會影響穩定的程式碼。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Short-lived feature branches reduce integration risk; aim to merge within one or two days of creation.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     短期的功能分支可降低整合風險；目標是在建立後一到兩天內完成合併。
   </voice>
 
@@ -213,10 +259,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Merge...
     Merge the feature branch into main after the code review.
-    A fast-forward merge keeps the history linear, while a merge commit preserves the branch topology.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     在程式碼審查後，將功能分支合併進主分支。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A fast-forward merge keeps the history linear, while a merge commit preserves the branch topology.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Fast-forward 合併保持歷史線性，而 Merge Commit 則保留分支的拓樸結構。
   </voice>
 
@@ -226,12 +276,20 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Pull Request...
     Open a Pull Request to initiate a code review.
-    It's often abbreviated as <sub alias="P R">PR</sub>.
-    Link the pull request to a related issue so the issue closes automatically when the <sub alias="P R">PR</sub> is merged.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     開啟一個 Pull Request 來啟動程式碼審查。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    It's often abbreviated as <sub alias="P R">PR</sub>.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     它通常被縮寫為 <sub alias="P R">PR</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Link the pull request to a related issue so the issue closes automatically when the <sub alias="P R">PR</sub> is merged.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     將 Pull Request 連結到相關 Issue，這樣當 <sub alias="P R">PR</sub> 合併時 Issue 就會自動關閉。
   </voice>
 
@@ -241,10 +299,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Conflict...
     Resolve the merge conflict manually in your editor.
-    Running git pull --rebase before pushing reduces the chance of conflicts in shared branches.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     在你的編輯器中手動解決合併衝突。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Running git pull --rebase before pushing reduces the chance of conflicts in shared branches.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在推送前執行 git pull --rebase 可降低在共用分支中發生衝突的機率。
   </voice>
 
@@ -255,10 +317,15 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Hook...
     Git hooks are scripts that run automatically before or after events like commits and pushes.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    Git 鉤子是在提交和推送等事件之前或之後自動執行的腳本。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
     A pre-commit hook can run linters and tests to block low-quality code from entering the repository.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Git 鉤子是在提交和推送等事件之前或之後自動執行的腳本。Pre-commit 鉤子可以執行 linter 和測試，阻止低品質的程式碼進入儲存庫。
+    Pre-commit 鉤子可以執行 linter 和測試，阻止低品質的程式碼進入儲存庫。
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">

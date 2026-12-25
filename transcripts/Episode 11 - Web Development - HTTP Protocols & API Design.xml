@@ -191,10 +191,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Web Socket">WebSocket</sub>...
     <sub alias="Web Socket">WebSocket</sub> opens a persistent, two-way connection so the server can push data to the client instantly.
-    Use <sub alias="Web Socket">WebSocket</sub> for a live chat or trading dashboard where polling would be too slow and wasteful.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Web Socket">WebSocket</sub> 開啟一條持久的雙向連線，讓伺服器可以即時把資料推送給客戶端。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use <sub alias="Web Socket">WebSocket</sub> for a live chat or trading dashboard where polling would be too slow and wasteful.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     即時聊天或交易看板適合用 <sub alias="Web Socket">WebSocket</sub>，因為輪詢會太慢又浪費資源。
   </voice>
 
@@ -318,10 +322,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Kestrel is the cross-platform web server for <sub alias="A S P Dot Net">ASP.NET</sub> Core.
-    It's blazing fast but typically sits behind a reverse proxy.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Kestrel 是 <sub alias="A S P Dot Net">ASP.NET</sub> Core 的跨平台網頁伺服器。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    It's blazing fast but typically sits behind a reverse proxy.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     它速度極快，但通常位於反向代理之後。
   </voice>
 
@@ -330,10 +338,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Nginx is widely used as a reverse proxy and load balancer due to its high performance and event-driven architecture.
-    Nginx terminates <sub alias="T L S">TLS</sub> at the edge and forwards plain <sub alias="H T T P">HTTP</sub> to application servers, simplifying certificate management.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Nginx 因其高效能與事件驅動架構，被廣泛用作反向代理與負載平衡器。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Nginx terminates <sub alias="T L S">TLS</sub> at the edge and forwards plain <sub alias="H T T P">HTTP</sub> to application servers, simplifying certificate management.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     Nginx 在邊緣終止 <sub alias="T L S">TLS</sub> 並將純 <sub alias="H T T P">HTTP</sub> 轉發給應用程式伺服器，從而簡化憑證管理。
   </voice>
 
@@ -342,10 +354,14 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Apache <sub alias="H T T P">HTTP</sub> Server.
-    One of the oldest web servers, known for its flexibility with .htaccess files.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Apache <sub alias="H T T P">HTTP</sub> Server。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    One of the oldest web servers, known for its flexibility with .htaccess files.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     最古老的網頁伺服器之一，以 .htaccess 檔案的靈活性聞名。
   </voice>
 
@@ -381,10 +397,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Oh Auth">OAuth</sub> 2.0...
     <sub alias="Oh Auth">OAuth</sub> 2.0 is an authorization framework that lets an app access resources on behalf of a user without receiving their password.
-    Use <sub alias="Oh Auth">OAuth</sub> 2.0 to let a calendar app access selected events without receiving the user's password.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Oh Auth">OAuth</sub> 2.0 是一套授權框架，讓 App 能代表使用者存取資源，而不必取得使用者密碼。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use <sub alias="Oh Auth">OAuth</sub> 2.0 to let a calendar app access selected events without receiving the user's password.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 <sub alias="Oh Auth">OAuth</sub> 2.0，讓 Calendar App 能存取使用者選定的 Event，而不必取得使用者密碼。
   </voice>
 
@@ -420,10 +440,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Web Auth N">WebAuthn</sub>...
     <sub alias="Web Auth N">WebAuthn</sub> is a browser <sub alias="A P I">API</sub> for creating and using public-key credentials scoped to a relying party.
-    Use <sub alias="Web Auth N">WebAuthn</sub> so the server verifies a signed challenge instead of receiving a reusable password.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Web Auth N">WebAuthn</sub> 是瀏覽器用來建立與使用 Public Key Credential 的 <sub alias="A P I">API</sub>，每組 Credential 都綁定特定的 Relying Party。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Use <sub alias="Web Auth N">WebAuthn</sub> so the server verifies a signed challenge instead of receiving a reusable password.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     使用 <sub alias="Web Auth N">WebAuthn</sub> 後，伺服器驗證的是已簽署的 Challenge，而不是接收可重複使用的密碼。
   </voice>
 
@@ -433,10 +457,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Passkey...
     A passkey is a discoverable public-key credential that can support passwordless sign-in with user verification.
-    Register a passkey so the user can sign in with a device <sub alias="P I N">PIN</sub> or biometric check without sending a password to the server.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Passkey 是可探索的 Public Key Credential，可搭配 User Verification 完成無密碼登入。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Register a passkey so the user can sign in with a device <sub alias="P I N">PIN</sub> or biometric check without sending a password to the server.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     註冊 Passkey 後，使用者可透過裝置 <sub alias="P I N">PIN</sub> 或生物辨識登入，不必把密碼傳送給伺服器。
   </voice>
 
@@ -525,10 +553,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="Open A P I">OpenAPI</sub>...
     <sub alias="Open A P I">OpenAPI</sub> is a standard, language-agnostic specification that describes your <sub alias="rest">REST</sub> <sub alias="A P I">API</sub>.
-    Generate the client <sub alias="S D K">SDK</sub> straight from the <sub alias="Open A P I">OpenAPI</sub> document so the frontend always matches the backend.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="Open A P I">OpenAPI</sub> 是一套標準、與語言無關的規格，用來描述你的 <sub alias="rest">REST</sub> <sub alias="A P I">API</sub>。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Generate the client <sub alias="S D K">SDK</sub> straight from the <sub alias="Open A P I">OpenAPI</sub> document so the frontend always matches the backend.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     直接從 <sub alias="Open A P I">OpenAPI</sub> 文件產生用戶端 <sub alias="S D K">SDK</sub>，前端就能永遠與後端保持一致。
   </voice>
 
@@ -538,10 +570,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     Webhook...
     A webhook lets one system notify another by sending an <sub alias="H T T P">HTTP</sub> request when an event happens.
-    Register a webhook so your service reacts the moment a payment succeeds, instead of polling the gateway.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     Webhook 讓一個系統在事件發生時，透過發送 <sub alias="H T T P">HTTP</sub> 請求來通知另一個系統。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    Register a webhook so your service reacts the moment a payment succeeds, instead of polling the gateway.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     註冊一個 Webhook，付款一成功你的服務就立即反應，而不必一直輪詢金流閘道。
   </voice>
 
