@@ -184,14 +184,19 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     「完成」的定義意指已編碼、已測試且已撰寫文件。
-    有效管理任務狀態能避免進度延遲，接下來讓我們來看看常見的看板狀態。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        有效管理任務狀態能避免進度延遲，接下來讓我們來看看常見的看板狀態。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Speaking of status, my favorite status is "Done". My least favorite is "Blocked by Meetings".
-        </lang>
+        Speaking of status, my favorite status is "Done". My least favorite is "Blocked by Meetings".
       </prosody>
     </mstts:express-as>
   </voice>
@@ -260,6 +265,9 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     這是一個導致資料遺失的高嚴重性 Bug。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         接下來我們看看 <sub alias="Q A">QA</sub> 相關的術語，品質保證與驗收是交付前的最後一哩路。
@@ -269,15 +277,9 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          I love <sub alias="Q A">QA</sub>. They find the bugs so I don't have to fix them on the weekend.
-        </lang>
+        I love <sub alias="Q A">QA</sub>. They find the bugs so I don't have to fix them on the weekend.
       </prosody>
     </mstts:express-as>
-  </voice>
-
-  <voice name="zh-TW-HsiaoChenNeural">
-    品質保證
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     使用者驗收測試
@@ -327,17 +329,6 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    修補程式
-  </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    Hotfix...
-    We need to release a hotfix immediately to patch the hole.
-  </voice>
-  <voice name="zh-TW-HsiaoChenNeural">
-    我們需要立即發布 Hotfix 來修補這個漏洞。
-  </voice>
-
-  <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         產品上線後，維運與持續整合是確保穩定運行的關鍵。
@@ -347,9 +338,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Rule number one: Never deploy on a Friday. And rule number two: Pay your Tech Debt!
-        </lang>
+        Rule number one: Never deploy on a Friday. And rule number two: Pay your Tech Debt!
       </prosody>
     </mstts:express-as>
   </voice>
@@ -357,15 +346,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        修正這些錯字是能快速獲得成果的容易目標。
-      </prosody>
-    </mstts:express-as>
-  </voice>
-
-  <voice name="zh-TW-HsiaoChenNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        有些問題是系統性的嗎？
+        說到技術債，為什麼會用「債」來形容呢？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -373,7 +354,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          沒錯，我們稱之為「技術債」，需要定期償還。
+          因為當初為了趕時程走捷徑，省下來的時間之後要連本帶利還回去，所以需要定期償還。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -462,11 +443,11 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="D O R A">DORA</sub>...
     <sub alias="D O R A">DORA</sub> stands for DevOps Research and Assessment.
-    The <sub alias="D O R A">DORA</sub> metrics track deployment frequency, lead time for changes, change failure rate, and time to restore service to measure engineering team performance.
+    The <sub alias="D O R A">DORA</sub> metrics track deployment frequency, lead time for changes, change fail rate, failed deployment recovery time, and deployment rework rate to measure software delivery performance.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="D O R A">DORA</sub> 是 DevOps Research and Assessment 的縮寫。
-    <sub alias="D O R A">DORA</sub> 指標追蹤部署頻率、變更前置時間、變更失敗率和服務恢復時間，以衡量工程團隊績效。
+    <sub alias="D O R A">DORA</sub> 指標追蹤部署頻率、變更前置時間、變更失敗率、部署失敗復原時間與部署重工率，以衡量軟體交付績效。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

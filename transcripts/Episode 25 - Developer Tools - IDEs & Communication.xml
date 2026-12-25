@@ -49,10 +49,10 @@
     Visual Studio Code 是一個輕量但強大的原始碼編輯器。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Visual Studio Code's extensions marketplace has over thirty thousand extensions, covering everything from Git integration to <sub alias="A I">AI</sub>-powered autocompletion.
+    Visual Studio Code's extensions marketplace has tens of thousands of extensions, covering everything from Git integration to <sub alias="A I">AI</sub>-powered autocompletion.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Visual Studio Code 的擴充套件市集擁有超過三萬個擴充套件，涵蓋從 Git 整合到 <sub alias="A I">AI</sub> 驅動自動補全的所有功能。
+    Visual Studio Code 的擴充套件市集擁有數萬個擴充套件，涵蓋從 Git 整合到 <sub alias="A I">AI</sub> 驅動自動補全的所有功能。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -144,14 +144,14 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    Windsurf
+    Devin Desktop
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Windsurf...
-    Windsurf maintains deep context of your codebase to provide relevant <sub alias="A I">AI</sub> assistance.
+    Devin Desktop...
+    Devin Desktop, formerly Windsurf, combines a full code editor with a command center for managing <sub alias="A I">AI</sub> agents.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Windsurf 維持對程式碼庫的深度上下文了解，以提供相關的 <sub alias="A I">AI</sub> 協助。
+    Devin Desktop 的前身是 Windsurf，它結合了完整的程式碼編輯器與管理 <sub alias="A I">AI</sub> 代理的控制中心。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -173,7 +173,8 @@
     Cline is an open-source <sub alias="A I">AI</sub> agent that handles complex coding tasks.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Cline 是一個處理複雜程式設計任務的開源 <sub alias="A I">AI</sub> 代理。\n  </voice>
+    Cline 是一個處理複雜程式設計任務的開源 <sub alias="A I">AI</sub> 代理。
+  </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     模型上下文協議
@@ -185,7 +186,7 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="M C P">MCP</sub> 是 Model Context Protocol 的縮寫。
-    <sub alias="M C P">MCP</sub> 標准化了 <sub alias="A I">AI</sub> 模型與外部資料和工具的戶動方式。
+    <sub alias="M C P">MCP</sub> 標準化了 <sub alias="A I">AI</sub> 模型與外部資料和工具的互動方式。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -253,10 +254,10 @@
     整合前先使用 Postman 測試 <sub alias="A P I">API</sub> 端點。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Postman Collections let you group related requests and run them as automated tests in your C I pipeline.
+    Postman Collections let you group related requests and run them as automated tests in your <sub alias="C I">CI</sub> pipeline.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Postman Collections 讓你將相關的請求分組，並在 CI 流水線中作為自動化測試執行。
+    Postman Collections 讓你將相關的請求分組，並在 <sub alias="C I">CI</sub> 管線中作為自動化測試執行。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -269,10 +270,10 @@
     在建置映像檔前，確認 Docker Desktop 正在執行。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Docker Desktop's Dev Environments feature lets teams share a reproducible development setup as a single configuration file.
+    Docker Desktop includes Docker Compose, so teams can start the same development stack from a single configuration file.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Docker Desktop 的開發環境功能讓團隊能夠以單一設定檔分享可重現的開發環境。
+    Docker Desktop 內含 Docker Compose，團隊能用同一份設定檔啟動相同的開發環境。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -377,14 +378,6 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     透過縮短入職時間和提升本機建置速度來投資 DX，可以直接提高團隊速度並降低人員流動率。
-  </voice>
-
-  <voice name="zh-TW-HsiaoChenNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        好的工具是工程師最好的夥伴。希望這集的介紹能幫助你打造出最適合自己的開發環境。
-      </prosody>
-    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

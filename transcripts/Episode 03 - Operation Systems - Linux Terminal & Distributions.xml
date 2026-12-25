@@ -91,10 +91,10 @@
     務必使用 <sub alias="S S H">SSH</sub> 金鑰而非密碼進行驗證，以防止暴力破解攻擊。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    <sub alias="S S H">SSH</sub> key-based authentication is required by <sub alias="Git Hub">GitHub</sub> and most cloud providers to push code securely.
+    <sub alias="S S H">SSH</sub> key-based authentication lets you push code to <sub alias="Git Hub">GitHub</sub> without entering a token every time.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    <sub alias="Git Hub">GitHub</sub> 和大多數雲端供應商要求使用 <sub alias="S S H">SSH</sub> 金鑰驗證來安全地推送程式碼。
+    <sub alias="S S H">SSH</sub> 金鑰驗證讓你推送程式碼到 <sub alias="Git Hub">GitHub</sub> 時，不必每次輸入權杖。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

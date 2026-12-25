@@ -50,7 +50,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    要告訴伺服器做什麼動作，我們需要使用正確的 <sub alias="H T T P">HTTP</sub> 方法與參數設定。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        要告訴伺服器做什麼動作，我們需要使用正確的 <sub alias="H T T P">HTTP</sub> 方法與參數設定。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -384,7 +388,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="J W T">JWT</sub>...
     <sub alias="J W T">JWT</sub> stands for <sub alias="J S O N">JSON</sub> Web Token.
-    Use <sub alias="J W T">JWT</sub> s to pass authenticated user claims between services without hitting the database on every request.
+    Use <sub alias="J W Ts">JWTs</sub> to pass authenticated user claims between services without hitting the database on every request.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="J W T">JWT</sub> 是 <sub alias="J S O N">JSON</sub> Web Token 的縮寫。

@@ -111,7 +111,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="T P U">TPU</sub>...
     <sub alias="T P U">TPU</sub> stands for Tensor Processing Unit.
-    Google designed <sub alias="T P U">TPU</sub> s to accelerate deep learning workloads in data centers.
+    Google designed <sub alias="T P Us">TPUs</sub> to accelerate deep learning workloads in data centers.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="T P U">TPU</sub> 是 Tensor Processing Unit 的縮寫。Google 設計了 <sub alias="T P U">TPU</sub> 來加速資料中心的深度學習工作負載。
@@ -231,6 +231,11 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     「在本機上可以跑」是分散式系統開發中最危險的一句話。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    When debugging webhooks from third-party services, use a tunneling tool like ngrok to expose your localhost to the internet.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
     在偵錯來自第三方服務的 Webhook 時，可使用 ngrok 等通道工具將本機暴露至網際網路。
   </voice>
 
@@ -329,7 +334,7 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    插座
+    通訊端
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Socket...
@@ -348,7 +353,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        為了讓這條連線上傳輸的資料更有效率，我們需要定義溝通的規則。這也是現代後端效能優化的戰場。
+        為了讓這條連線上傳輸的資料更有效率，我們需要定義溝通的規則。這也是現代後端效能最佳化的戰場。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -461,8 +466,8 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        硬體與網路是基礎。下集，我們也會繼續探討讓電腦運作的核心原理。
-        我是曉臻，下集見！
+        硬體與網路是基礎。讓電腦運作的核心原理，還有很多值得探索。
+        我是曉臻，我們下次見！
       </prosody>
     </mstts:express-as>
   </voice>

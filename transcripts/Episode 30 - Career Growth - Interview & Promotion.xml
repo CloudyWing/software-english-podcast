@@ -45,7 +45,7 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Personal Branding...
-    Building a personal branding on LinkedIn can attract recruiters.
+    Building a personal brand on LinkedIn can attract recruiters.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     在 LinkedIn 上建立個人品牌可以吸引招聘人員。
@@ -321,19 +321,13 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Sometimes, bad things happen. It's not your fault. But we need to know these terms.
-        </lang>
+        Sometimes, bad things happen. It's not your fault. But we need to know these terms.
       </prosody>
     </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        績效改進計畫
-      </prosody>
-    </mstts:express-as>
+    績效改進計畫
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     PIP...

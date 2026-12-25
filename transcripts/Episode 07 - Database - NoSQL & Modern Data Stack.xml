@@ -227,6 +227,9 @@
     </mstts:express-as>
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    Supabase
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Supabase...
     Supabase is an open-source alternative to Firebase, built on top of <sub alias="post gres sequel">PostgreSQL</sub>.
@@ -307,7 +310,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        資料庫的選擇越來越多樣。關於資料處理，還有很多可以聊的，我們留到下集再說。
+        資料庫的選擇越來越多樣。依資料的特性挑對工具，才能發揮它的價值。
         我是曉臻，期待下次與你相會。
       </prosody>
     </mstts:express-as>

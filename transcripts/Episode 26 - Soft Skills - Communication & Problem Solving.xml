@@ -10,9 +10,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          曉臻，We need to circle back and deep dive into the low hanging fruits to maximize synergy.
-        </lang>
+        We need to circle back and deep dive into the low hanging fruits to maximize synergy.
       </prosody>
     </mstts:express-as>
   </voice>
@@ -226,7 +224,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        在討論複雜問題時，精確表達觀點至關重要。
+        除了深入研究，開會時也常需要表達自己的立場。Phoebe，你通常會怎麼開頭？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -234,8 +232,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          // 這句根本和上下文無關
-          從我的觀點來看，這個 Podcast 是最棒的！
+          我會先說 From my perspective，也就是「從我的觀點來看」，語氣會比較客氣。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -243,7 +240,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        謝謝你的觀點，Phoebe。我們接著來看更多表達觀點的詞彙。
+        很實用！我們接著來看更多表達觀點的詞彙。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -343,7 +340,7 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    意見
+    顧慮
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Concern...
@@ -481,13 +478,6 @@
       </prosody>
     </mstts:express-as>
   </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        Alright, let's wrap up and take this offline.
-      </prosody>
-    </mstts:express-as>
-  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
@@ -521,7 +511,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         軟實力跟硬技術一樣重要。
-        我是主持人曉臻，祝工作順心，下集見！
+        我是主持人曉臻，祝工作順心，下次見！
       </prosody>
     </mstts:express-as>
   </voice>

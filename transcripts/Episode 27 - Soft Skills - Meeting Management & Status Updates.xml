@@ -109,6 +109,13 @@
     請在關於 <sub alias="A P I">API</sub> 的郵件串中把我加入副本。
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        訊息都傳達到了，接下來就要做決定。Phoebe，你通常怎麼做決策？
+      </prosody>
+    </mstts:express-as>
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
@@ -398,13 +405,6 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         這些軟實力單字是你職涯晉升的關鍵。能用英文自信地表達，會讓你在外商環境中顯得非常道地。
-      </prosody>
-    </mstts:express-as>
-  </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        Kudos to everyone listening!
       </prosody>
     </mstts:express-as>
   </voice>

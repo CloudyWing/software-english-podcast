@@ -153,7 +153,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    開發 App 時，接下來我們需要熟悉這些控制畫面與流程的核心組件。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        開發 App 時，接下來我們需要熟悉這些控制畫面與流程的核心組件。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -228,7 +232,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    工欲善其事，必先利其器。熟練這些工具能讓你事半功倍，接著我們來看看有哪些好幫手。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        工欲善其事，必先利其器。熟練這些工具能讓你事半功倍，接著我們來看看有哪些好幫手。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -304,7 +312,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    隨著硬體進步，我們現在可以直接在手機上執行 <sub alias="A I">AI</sub> 模型，這帶來了新的技術名詞。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        隨著硬體進步，我們現在可以直接在手機上執行 <sub alias="A I">AI</sub> 模型，這帶來了新的技術名詞。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -318,7 +330,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        沒錯，Edge <sub alias="A I">AI</sub> 是未來的趨勢，學會如何優化模型體積是關鍵。
+        沒錯，Edge <sub alias="A I">AI</sub> 是未來的趨勢，學會如何最佳化模型體積是關鍵。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -351,23 +363,27 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    TensorFlow Lite
+    <sub alias="Lite R T">LiteRT</sub>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    TensorFlow Lite is designed for mobile and edge devices.
+    <sub alias="Lite R T">LiteRT</sub>, formerly TensorFlow Lite, is designed for mobile and edge devices.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    TensorFlow Lite 是專為行動與邊緣裝置所設計。
+    <sub alias="Lite R T">LiteRT</sub> 的前身是 TensorFlow Lite，專為行動與邊緣裝置所設計。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Quantizing a model for TensorFlow Lite reduces its size by four times with minimal accuracy loss.
+    Quantizing a model for <sub alias="Lite R T">LiteRT</sub> reduces its size by four times with minimal accuracy loss.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    為 TensorFlow Lite 量化模型可將其大小縮小四倍，且準確率損失極小。
+    為 <sub alias="Lite R T">LiteRT</sub> 量化模型可將其大小縮小四倍，且準確率損失極小。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    寫程式過程中，各種除錯手段與設計模式也是不可或缺，例如以下這幾個：
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        寫程式的過程中，各種除錯手段與設計模式也是不可或缺。Phoebe，你最怕遇到哪一種 Bug？
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -422,7 +438,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    發布 App 前，還有許多設定與審查流程需要注意，接下來別忘了這些步驟。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        發布 App 前，還有許多設定與審查流程需要注意。Phoebe，你送審的經驗還順利嗎？
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">

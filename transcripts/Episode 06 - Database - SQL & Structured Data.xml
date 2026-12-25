@@ -98,7 +98,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        有了結構，接下來是操作。在現代開發中，我們更依賴 <sub alias="O R M">ORM</sub>，但原生的 <sub alias="sequel">SQL</sub> 優化能力還是很重要。
+        有了結構，接下來是操作。在現代開發中，我們更依賴 <sub alias="O R M">ORM</sub>，但原生的 <sub alias="sequel">SQL</sub> 最佳化能力還是很重要。
         Phoebe，對於查詢效能，你有什麼慘痛經驗嗎？
       </prosody>
     </mstts:express-as>
@@ -374,8 +374,8 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        關聯式資料庫很強大，但還有一種不同的選擇。下集我們繼續聊聊資料庫系統。
-        我是曉臻，下集見！
+        關聯式資料庫很強大，但資料庫的世界還有不同的選擇。
+        我是曉臻，感謝大家的陪伴！
       </prosody>
     </mstts:express-as>
   </voice>

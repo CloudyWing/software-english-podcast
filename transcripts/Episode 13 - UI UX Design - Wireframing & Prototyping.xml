@@ -12,7 +12,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          曉臻，工程師也要懂 <sub alias="U X">UX</sub> 嗎？當然！不然做出來的功能如果沒人會用，那程式碼寫得再漂亮也沒意義啊。
+          曉臻，工程師也要懂 <sub alias="U X">UX</sub> 嗎？我以為照著設計稿做就好了。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -20,7 +20,23 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        完全正確，以使用者為中心才是產品成功的關鍵。我們要怎麼了解使用者呢？
+        當然要！不然做出來的功能如果沒人會用，程式碼寫得再漂亮也沒意義。
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        <lang xml:lang="zh-TW">
+          有道理，那我們要從哪裡開始呢？
+        </lang>
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        先從了解使用者開始，以使用者為中心才是產品成功的關鍵。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -159,7 +175,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        為了確保介面的美觀與易用性。Phoebe，如果不統一規範，大家的 <sub alias="C S S">CSS</sub> 可能會打架打得很慘烈吧？
+        為了確保介面的美觀與易用性，團隊需要一套共同的規範。Phoebe，如果沒有統一，會發生什麼事？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -167,7 +183,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          沒錯，設計系統就像是前端的元件庫，如果沒有定義好，大家的 <sub alias="C S S">CSS</sub> 就會開始打架了。
+          大家的 <sub alias="C S S">CSS</sub> 就會開始打架了！設計系統就像是前端的元件庫，先定義好，畫面才會一致。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -436,14 +452,14 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        有時候覺得工程師好像不需要懂 Design，只要按圖施工就好了？
+        還是常聽到有人說，工程師不需要懂 Design，只要按圖施工就好。Phoebe，你怎麼看？
       </prosody>
     </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Not really. If you understand the difference between a Wireframe and a high-fidelity Mockup, you can catch <sub alias="U X">UX</sub> issues early. Plus, implementing Responsive Design requires engineering logic.
+        I disagree. If you understand the difference between a Wireframe and a high-fidelity Mockup, you can catch <sub alias="U X">UX</sub> issues early. Plus, implementing Responsive Design requires engineering logic.
       </prosody>
     </mstts:express-as>
   </voice>

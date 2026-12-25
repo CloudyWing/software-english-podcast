@@ -36,7 +36,7 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="E L T">ELT</sub> 是 Extract, Load, Transform 的縮寫。
-    <sub alias="E L T">ELT</sub> 代表擷取、載入與轉換。我們使用像 dbt 這樣的工具直接在倉儲內轉換資料。
+    我們使用像 dbt 這樣的工具直接在倉儲內轉換資料。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -106,7 +106,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    存下來只是冷數據，我們要讓它流動起來。在這個講求即時的時代，Batch 已經太慢了。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        存下來只是冷數據，我們要讓它流動起來。在這個講求即時的時代，Batch 已經太慢了。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -134,7 +138,14 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     串流處理在資料抵達時即時分析，而非分批處理。
-    傳輸解決了，但面對 PB 級的資料量，我們需要一台運算怪獸。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        傳輸解決了，但面對 PB 級的資料量，我們需要一台運算怪獸。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

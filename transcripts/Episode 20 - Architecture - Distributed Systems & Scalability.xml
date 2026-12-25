@@ -386,7 +386,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        我是主持人曉臻，我們下集再聊！
+        我是主持人曉臻，我們下次再聊！
       </prosody>
     </mstts:express-as>
   </voice>

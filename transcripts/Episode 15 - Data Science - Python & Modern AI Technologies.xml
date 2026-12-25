@@ -167,7 +167,7 @@
     Think of a Dataframe as a programmable spreadsheet that handles millions of rows of data efficiently.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    把 Dataframe 想像成一個可編程式的電子表格，能有效率地處理數百萬筆資料。
+    把 Dataframe 想像成可程式化的試算表，能有效率地處理數百萬筆資料。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -445,11 +445,11 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="L L M">LLM</sub>...
     <sub alias="L L M">LLM</sub> stands for Large Language Model.
-    <sub alias="G P T four">GPT-4</sub> is a powerful Large Language Model (<sub alias="L L M">LLM</sub>).
+    OpenAI's <sub alias="G P T">GPT</sub> models are well-known examples of Large Language Models.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="L L M">LLM</sub> 是 Large Language Model 的縮寫。
-    <sub alias="G P T four">GPT-4</sub> 是一個強大的大型語言模型。
+    OpenAI 的 <sub alias="G P T">GPT</sub> 模型是大型語言模型的知名例子。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -568,10 +568,10 @@
     Hugging Face
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Hugging Face is the leading platform for sharing open-source <sub alias="A I">AI</sub> models.
+    Hugging Face is a platform for sharing open-source <sub alias="A I">AI</sub> models.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Hugging Face 是分享開源 <sub alias="A I">AI</sub> 模型的領先平台。
+    Hugging Face 是分享開源 <sub alias="A I">AI</sub> 模型的平台。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     You can download and run Hugging Face models locally with just a few lines using the Transformers library.
@@ -583,7 +583,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        接下來是目前市場上最強大的幾個 <sub alias="A I">AI</sub> 模型與服務。
+        接下來介紹幾個常見的 <sub alias="A I">AI</sub> 模型與服務。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -591,7 +591,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          Gemini 3 最近真的很紅，讀長文的能力超強。不過在寫 Code 方面，似乎還是有很多人習慣使用 <sub alias="Chat G P T">ChatGPT</sub>。
+          現在新模型推出的速度好快，Gemini 讀長文的能力很強，寫 Code 的時候也可以用 <sub alias="Chat G P T">ChatGPT</sub>，我都不知道該選哪一個了。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -624,16 +624,16 @@
     Gemini
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Gemini is Google's most capable model, known for its massive context window and multimodal skills.
+    Gemini is Google's family of multimodal models, known for its large context window.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Gemini 是 Google 最有能力的模型，以其龐大的上下文視窗與多模態能力聞名。
+    Gemini 是 Google 的多模態模型家族，以龐大的上下文視窗聞名。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Gemini is natively integrated into Google Search and Workspace, bringing <sub alias="A I">AI</sub> into the tools millions already use daily.
+    Gemini is natively integrated into Google Search and Workspace, bringing <sub alias="A I">AI</sub> into everyday tools.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Gemini 原生整合在 Google Search 和 Workspace 中，將 <sub alias="A I">AI</sub> 帶入數百萬人每天已在使用的工具裡。
+    Gemini 原生整合在 Google Search 和 Workspace 中，將 <sub alias="A I">AI</sub> 帶入日常使用的工具裡。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -657,10 +657,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Claude Family...
-    The family includes Haiku for speed, Sonnet for balance, and Opus for intelligence.
+    The family includes Haiku for speed, Sonnet for balance, Opus for complex coding, and Fable for the most demanding reasoning.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    這個家族包含了追求速度的 Haiku、平衡的 Sonnet 以及追求智慧的 Opus。
+    這個家族包含了追求速度的 Haiku、平衡的 Sonnet、處理複雜程式開發的 Opus，以及應付最高難度推理的 Fable。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -707,16 +707,16 @@
     Llama
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Llama is Meta's open-source large language model series.
+    Llama is Meta's family of open-weight large language models.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Llama 是 Meta 的開源大型語言模型系列。
+    Llama 是 Meta 的開放權重大型語言模型系列。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    The Llama models have become the most widely used foundation for fine-tuning and local deployment in the open-source community.
+    Llama popularized fine-tuning and running models locally, and many other open-weight models have followed.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Llama 模型已成為開源社群中微調與本機部署最廣泛使用的基礎模型。
+    Llama 帶動了微調模型與在本機執行模型的風氣，之後也出現了許多其他開放權重模型。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -873,10 +873,10 @@
     多模態 <sub alias="A I">AI</sub> 模型可以處理和生成多種類型的資料，例如文字、圖像和音訊。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Multimodal models like <sub alias="G P T">GPT</sub>-4o can analyze a screenshot of your code and explain the bug directly.
+    Multimodal models can analyze a screenshot of your code and explain the bug directly.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    像 <sub alias="G P T">GPT</sub>-4o 這樣的多模態模型可以分析你程式碼的截圖並直接解釋 Bug。
+    多模態模型可以分析你程式碼的截圖並直接解釋 Bug。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

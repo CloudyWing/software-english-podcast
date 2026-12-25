@@ -13,7 +13,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          曉臻，Span 是高效能的秘密武器。它允許我們在不複製記憶體的情況下操作資料片段。這對於高流量的 <sub alias="A P I">API</sub> 服務器來說至關重要。
+          曉臻，Span 是高效能的秘密武器。它允許我們在不複製記憶體的情況下操作資料片段。這對於高流量的 <sub alias="A P I">API</sub> 伺服器來說至關重要。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -142,7 +142,7 @@
     Register services with the correct lifetime (transient, scoped, singleton) to avoid subtle memory and concurrency bugs.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    以正確的生命週期（暫時性、範圍、單例）註冊服務，以避免細微的記憶體與並發 Bug。
+    以正確的生命週期（暫時性、範圍、單例）註冊服務，以避免細微的記憶體與併發 Bug。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">

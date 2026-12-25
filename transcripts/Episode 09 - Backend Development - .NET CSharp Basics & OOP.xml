@@ -70,10 +70,10 @@
     NuGet 是 <sub alias="Dot Net">.NET</sub> 的套件管理器。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Data protection laws require us to verify package licenses carefully.
+    Always check the license before adding a package to a commercial project.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    資料保護法規要求我們仔細驗證套件授權。
+    將套件加入商業專案前，務必確認它的授權條款。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -89,10 +89,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Record...
-    Records are immutable reference types with value-based equality.
+    Records provide value-based equality and are designed for immutable data.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Records 是具有基於值相等性的不可變參考型別。
+    Record 提供值相等性，專為不可變資料而設計。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Great for DTOs.
@@ -105,6 +105,12 @@
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     將 Record 用於 <sub alias="A P I">API</sub> 回應模型，因為其內建的相等性使單元測試斷言更加簡單。
+  </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    A record is a reference type by default, but a record struct is a value type.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    Record 預設是參考型別，record struct 則是實值型別。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -299,7 +305,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <sub alias="C Sharp">C#</sub> 的基礎有了，但要寫出好維護的系統，還有很多學問。下集我們再深入探討。
+        <sub alias="C Sharp">C#</sub> 的基礎有了，但要寫出好維護的系統，還有更多進階學問等你。
         我是主持人曉臻，感謝大家的陪伴。
       </prosody>
     </mstts:express-as>

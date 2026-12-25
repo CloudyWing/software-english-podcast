@@ -13,7 +13,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
-          沒錯，曉臻，雖然現在 Chrome 獨大，但 Safari 在 iOS 上的表現也是不能忽視的，常常是前端工程師的惡夢啊。
+          沒錯，曉臻，雖然大家常先用 Chrome 測試，但 Safari 在 iOS 上的表現也是不能忽視的，常常是前端工程師的惡夢啊。
         </lang>
       </prosody>
     </mstts:express-as>
@@ -30,10 +30,10 @@
     Chrome
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Google Chrome is the most widely used browser for web development.
+    Google Chrome includes built-in developer tools for debugging web pages.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Google Chrome 是網頁開發最廣泛使用的瀏覽器。
+    Google Chrome 內建開發者工具，可用來偵錯網頁。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Chrome's extension ecosystem allows developers to build productivity tools that integrate directly into the browsing experience.
@@ -147,7 +147,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="P W A">PWA</sub>...
     <sub alias="P W A">PWA</sub> stands for Progressive Web App.
-    <sub alias="A P W A">APWA</sub> can work offline and be installed to the home screen, blurring the line between web and native.
+    A <sub alias="P W A">PWA</sub> can work offline and be installed to the home screen, blurring the line between web and native.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="P W A">PWA</sub> 是 Progressive Web App 的縮寫。
@@ -227,10 +227,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Bundler...
-    Webpack is a module bundler that compiles your <sub alias="Java Script">JavaScript</sub>.
+    Webpack is a module bundler that combines your <sub alias="Java Script">JavaScript</sub> modules into files the browser can load.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Webpack 是一個編譯你 <sub alias="Java Script">JavaScript</sub> 的模組打包工具。
+    Webpack 是一個模組打包工具，會把你的 <sub alias="Java Script">JavaScript</sub> 模組合併成瀏覽器能載入的檔案。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -259,10 +259,10 @@
     Tailwind <sub alias="C S S">CSS</sub> 是一個功能優先的 <sub alias="C S S">CSS</sub> 框架，用於快速開發 <sub alias="U I">UI</sub>。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
-    Tailwind's PurgeCSS integration removes unused utility classes at build time, keeping production bundle sizes small.
+    Tailwind generates only the utility classes you actually use, keeping production bundle sizes small.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Tailwind 的 PurgeCSS 整合在建置時移除未使用的工具類別，使正式環境的套件大小保持精簡。
+    Tailwind 只產生你實際用到的工具類別，使正式環境的檔案大小保持精簡。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -403,7 +403,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    選擇合適的渲染架構，能大幅提升使用者體驗，接下來我們來看看各種常見的渲染模式。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        選擇合適的渲染架構，能大幅提升使用者體驗，接下來我們來看看各種常見的渲染模式。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="en-US-PhoebeMultilingualNeural">
@@ -592,10 +596,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Cookie...
-    Cookies are small data sent with every <sub alias="H T T P">HTTP</sub> request, mainly used for authentication.
+    A cookie is state stored by the browser, and it is sent with an <sub alias="H T T P">HTTP</sub> request only when its domain, path, and security rules match.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    Cookie 是瀏覽器儲存的狀態資料，可用於 Session 與使用者偏好；只有符合 Domain、Path、Secure 與有效期限等條件時，瀏覽器才會隨 <sub alias="H T T P">HTTP</sub> 請求送出。
+    Cookie 是瀏覽器儲存的狀態資料，只有符合網域、路徑與安全規則時，才會隨 <sub alias="H T T P">HTTP</sub> 請求送出。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -620,6 +624,13 @@
     將使用者偏好儲存在 LocalStorage，這樣重新整理後還會在。
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        資料存在瀏覽器裡之後，再來看需要即時更新的畫面。Phoebe，你會怎麼選？
+      </prosody>
+    </mstts:express-as>
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">

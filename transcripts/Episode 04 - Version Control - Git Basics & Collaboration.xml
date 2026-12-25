@@ -359,15 +359,15 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Git 基礎打穩了，但多人協作時衝突在所難免。下集我們會繼續探討這個話題。
-        曉臻在這邊和大家說再見，我們下集繼續聊。
+        Git 基礎打穩了，但多人協作時衝突在所難免。Git 還有更多進階功夫等你。
+        曉臻在這邊和大家說再見，我們下次見。
       </prosody>
     </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        And I'm Phoebe. See you in part two!
+        And I'm Phoebe. See you next time!
       </prosody>
     </mstts:express-as>
   </voice>

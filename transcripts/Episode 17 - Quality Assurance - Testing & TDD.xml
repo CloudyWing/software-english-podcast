@@ -132,6 +132,7 @@
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
         <lang xml:lang="zh-TW">
+          可以啊，<sub alias="A I">AI</sub> 能幫忙產生測試案例，但要測什麼還是得由我們決定。
           說到 <sub alias="T D D">TDD</sub>，理論上大家都知道很棒，但趕時程的時候真的有人能嚴格遵守「紅燈、綠燈、重構」嗎？
         </lang>
       </prosody>

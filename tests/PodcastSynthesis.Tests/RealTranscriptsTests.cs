@@ -28,6 +28,27 @@ public sealed class RealTranscriptsTests {
     }
 
     [Test]
+    public void AllEpisodes_KeywordTerms_FollowChineseTermBlock() {
+        List<string> missing = [];
+        foreach (string file in Directory.GetFiles(Path.Combine(TestPaths.Root, "transcripts"), "*.xml")) {
+            IReadOnlyList<Cue> previous = [];
+            foreach (VoiceBlock voice in new EpisodeParser().Parse(file).Voices) {
+                IReadOnlyList<Cue> cues = new CueSegmenter().Segment(voice);
+                bool isTerm = cues.Any(c => c.VoiceName.StartsWith("en-", StringComparison.Ordinal) && c.AncestorChain.Count == 0
+                    && c.DisplayText.EndsWith("...", StringComparison.Ordinal));
+                bool followsTermName = previous.Count == 1 && previous[0].AncestorChain.Count == 0
+                    && previous[0].VoiceName.StartsWith("zh-", StringComparison.Ordinal) && !previous[0].DisplayText.EndsWith('。');
+                if (isTerm && !followsTermName) {
+                    missing.Add($"{Path.GetFileName(file)}:{cues[0].SourceLine} {cues[0].DisplayText}");
+                }
+                previous = cues;
+            }
+        }
+
+        Assert.That(missing, Is.Empty);
+    }
+
+    [Test]
     public void AllEpisodes_KeywordSentences_AlternateEnglishAndChinese() {
         List<string> grouped = [];
         foreach (string file in Directory.GetFiles(Path.Combine(TestPaths.Root, "transcripts"), "*.xml")) {
@@ -43,5 +64,17 @@ public sealed class RealTranscriptsTests {
         }
 
         Assert.That(grouped, Is.Empty);
+    }
+
+    [Test]
+    public void AllEpisodes_SpokenText_DoesNotReferToNextEpisode() {
+        List<string> references = [];
+        foreach (string file in Directory.GetFiles(Path.Combine(TestPaths.Root, "transcripts"), "*.xml")) {
+            references.AddRange(new CueRequestBuilder().Build(new EpisodeParser().Parse(file)).Select(r => r.Cue)
+                .Where(c => Regex.IsMatch(c.DisplayText, "下集(?![合中])|下一集|part two", RegexOptions.IgnoreCase))
+                .Select(c => $"{Path.GetFileName(file)}:{c.SourceLine} {c.DisplayText}"));
+        }
+
+        Assert.That(references, Is.Empty);
     }
 }

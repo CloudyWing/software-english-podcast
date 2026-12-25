@@ -10,10 +10,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          曉臻，
-          Stop! Show me your ID badge.
-        </lang>
+        Stop! Show me your ID badge.
       </prosody>
     </mstts:express-as>
   </voice>
@@ -27,9 +24,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          I'm practicing Zero Trust. Trust no one, verify everything!
-        </lang>
+        I'm practicing Zero Trust. Trust no one, verify everything!
       </prosody>
     </mstts:express-as>
   </voice>
@@ -87,9 +82,14 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Salt makes food taste better, and passwords harder to crack.
-        </lang>
+        Salt makes food taste better, and passwords harder to crack.
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        哈，這個比喻很好記！保護完密碼，我們再來看軟體本身的成分表。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -202,7 +202,17 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <sub alias="T L S">TLS</sub> 是 Transport Layer Security 的縮寫。
     <sub alias="T L S">TLS</sub> 加密網際網路上的流量，取代了 <sub alias="S S L">SSL</sub>。
-    嚴格的存取控制能有效防止未經授權的行為。
+  </voice>
+
+  <voice name="zh-TW-HsiaoChenNeural">
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        嚴格的存取控制能有效防止未經授權的行為。
+      </prosody>
+    </mstts:express-as>
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    身分驗證
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Authentication...
@@ -257,14 +267,16 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-     管控了內部的權限還不夠，外部的敵人可是隨時準備攻進來的。網路安全設施就是我們的城牆。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        管控了內部的權限還不夠，外部的敵人可是隨時準備攻進來的。網路安全設施就是我們的城牆。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Check the firewall rule, nothing is getting through!
-        </lang>
+        Check the firewall rule, nothing is getting through!
       </prosody>
     </mstts:express-as>
   </voice>
@@ -354,6 +366,9 @@
     </mstts:express-as>
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    <sub alias="C I A">CIA</sub> 三要素
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <sub alias="C I A">CIA</sub> Triad...
     <sub alias="C I A">CIA</sub> stands for Confidentiality, Integrity, and Availability.
@@ -483,7 +498,7 @@
     Secret management centralizes the storage, rotation, and access control of credentials, <sub alias="A P I">API</sub> keys, and certificates.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    秘密管理集中處理憑證、<sub alias="A P I">API</sub> 金鑰和憑證的儲存、輪換和存取控制。
+    秘密管理集中處理帳號密碼、<sub alias="A P I">API</sub> 金鑰和憑證的儲存、輪換和存取控制。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Tools like HashiCorp Vault and Azure Key Vault reduce the risk of hardcoded secrets and can automate rotation for supported secret types after rotation is configured.
@@ -535,14 +550,9 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    資訊安全是不容忽視的領域，這裡提到的每個術語都可能關係到公司的生死存亡。
-  </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          Don't be the one who clicks the phishing link!
-        </lang>
+        資訊安全是不容忽視的領域，這裡提到的每個術語都可能關係到公司的生死存亡。
       </prosody>
     </mstts:express-as>
   </voice>

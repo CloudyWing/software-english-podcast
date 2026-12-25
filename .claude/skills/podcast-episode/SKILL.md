@@ -132,7 +132,7 @@ description: >
               「下次見！」「我們下次見。」「感謝大家的陪伴。」「拜拜！」
            ④ 若本集為系列的第一集（如 Git Basics → Git Advanced），
               可加一句方向性暗示（如「Git 還有更多進階功夫等你」），
-              禁止明說下集集數或下集標題。
+              不說「下集」「下一集」，也不說集數或標題。
               若非系列或最後一集，省略此句。
     Phoebe：英文道別，從以下取樣或類似變體（不固定，每集不同）：
               "Catch you later!", "Level up with us next time.",
@@ -174,12 +174,17 @@ description: >
 | --- | --- |
 | 關鍵字區塊誤加 `cheerful` / `prosody` | 關鍵字三段（曉臻詞彙、Phoebe 例句、曉臻翻譯）一律裸文字，不加任何 tag |
 | 兩句英文例句連續出現 | 每句例句後立即接該句的曉臻翻譯，再進入下一句。縮寫的 `stands for` 句可與第一句例句同區塊 |
+| 翻譯區塊混入過場白 | 翻譯區塊只放對應的翻譯，過場白另起一個 `cheerful` 區塊 |
+| Phoebe 自問自答 | Phoebe 提出的問題由曉臻回答。Phoebe 在詞彙區塊之後先開口時，下一個區塊由曉臻直接回應該句 |
+| 英文句包在 `<lang xml:lang="zh-TW">` 內 | 整句英文不加 `lang`，只有中文句子才包 |
 | Mock Discussion 重複插入 | 整份 XML 只允許一個 Mock Discussion 區塊，位於最後一組關鍵字之後、Outro 之前 |
 | Phoebe 在關鍵字區塊說中文 | 只有開場、過場、Mock Discussion、Outro 才允許 Phoebe 說中文（用 `<lang xml:lang="zh-TW">` 包覆） |
 | Phoebe 在 Mock Discussion 說中文未包 lang | Phoebe 的中文內容必須包 `<lang xml:lang="zh-TW">` |
 | `<speak>` 內層出現重複 xmlns 宣告 | xmlns 宣告只出現在根元素 `<speak>`，內層 voice 區塊不重複 |
 | Outro 說出集數編號 | 禁止出現「第 N 集」「這是第 N 集」等文字 |
-| Outro 透露下集標題 | 禁止出現「下一集我們將討論...」，系列銜接只能說方向不說題目 |
+| Outro 出現「下集」「下一集」或英文的 `part two` | 道別用「下次」，系列銜接只說方向，不說集數與題目 |
+| 例句或對白綁定會過期的事實 | 不寫產品版本號、年份、使用人數或「最新」「最多人用」，改寫長期成立的特性。工具名稱與規格先查官方文件確認仍為現況 |
+| 同一術語在各集譯法不同 | 先以 Grep 搜尋 `transcripts/` 的既有譯法並沿用，例如 concurrency 譯「併發」、pipeline 譯「管線」 |
 
 ---
 
@@ -194,4 +199,4 @@ description: >
 4. 生成 Mock Discussion，帶入本集至少 3 個關鍵字。
 5. 依 §1 Outro 規則動態生成告別詞，不固定用語，不說集數，系列性暗示僅說方向。
 6. 套用 §3 的格式防範規則，自我檢查後輸出。
-7. 執行 `dotnet test tests/PodcastSynthesis.Tests`，確認例句穿插的檢查通過。
+7. 執行 `dotnet test tests/PodcastSynthesis.Tests`，確認全部通過。

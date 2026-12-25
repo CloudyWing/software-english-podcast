@@ -521,6 +521,12 @@
   <voice name="zh-TW-HsiaoChenNeural">
     設定 Ingress 規則以將外部流量路由至內部服務。
   </voice>
+  <voice name="en-US-PhoebeMultilingualNeural">
+    For new clusters, consider the Gateway <sub alias="A P I">API</sub>, the recommended successor to Ingress.
+  </voice>
+  <voice name="zh-TW-HsiaoChenNeural">
+    新的叢集可以考慮 Gateway <sub alias="A P I">API</sub>，它是官方建議用來接替 Ingress 的方案。
+  </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
     機密資訊
@@ -570,7 +576,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        以前部署都要手動 copy 檔案，現在有了 <sub alias="C I C D">CI/CD</sub> Pipeline 真的方便很多。
+        以前部署都要手動 copy 檔案，現在有了 <sub alias="C I C D">CI/CD</sub> 管線真的方便很多。
       </prosody>
     </mstts:express-as>
   </voice>

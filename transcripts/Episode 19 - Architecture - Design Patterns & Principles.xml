@@ -135,7 +135,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        真的，過度設計比不設計更可怕。Phoebe，你不覺得感情其實也該追求「高內聚低耦合」嗎？？
+        真的，過度設計比不設計更可怕。Phoebe，你不覺得感情其實也該追求「高內聚低耦合」嗎？
       </prosody>
     </mstts:express-as>
   </voice>
@@ -427,7 +427,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        這就是所謂的「過早優化是萬惡之源」，選擇適合當下規模的架構才是最明智的。
+        這就是所謂的「過早最佳化是萬惡之源」，選擇適合當下規模的架構才是最明智的。
       </prosody>
     </mstts:express-as>
   </voice>

@@ -248,7 +248,7 @@
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        歡迎回來。運算資源是雲端轉型的核心，除了傳統虛擬機，<sub alias="G P U">GPU</sub> 也是 <sub alias="A I">AI</sub> 時代的算力關鍵。
+        運算資源是雲端轉型的核心，除了傳統虛擬機，<sub alias="G P U">GPU</sub> 也是 <sub alias="A I">AI</sub> 時代的算力關鍵。
       </prosody>
     </mstts:express-as>
   </voice>
@@ -598,7 +598,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Yes. Designing for failure meant leveraging multi-Availability Zone redundancy. Don't put all your eggs in one basket.
+        Yes. Designing for failure means leveraging multi-Availability Zone redundancy. Don't put all your eggs in one basket.
       </prosody>
     </mstts:express-as>
   </voice>

@@ -97,8 +97,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    供應鏈攻擊針對軟體供應鏈中較不安全的環節。
-    除了找漏洞，另一個更簡單的方法，就是直接騙過使用者。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        除了找漏洞，另一個更簡單的方法，就是直接騙過使用者。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -309,7 +312,11 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    這些都是 <sub alias="A I">AI</sub> 時代的新攻擊面。但別忘了，傳統的注入手法依然是排行榜上的常客。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        這些都是 <sub alias="A I">AI</sub> 時代的新攻擊面。但別忘了，傳統的注入手法依然是排行榜上的常客。
+      </prosody>
+    </mstts:express-as>
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
@@ -388,9 +395,16 @@
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
-    在網路層級，攻擊者試圖癱瘓服務或竊聽通訊，常見手法如下。
+    <mstts:express-as style="cheerful">
+      <prosody rate="+10%">
+        在網路層級，攻擊者試圖癱瘓服務或竊聽通訊，常見手法如下。
+      </prosody>
+    </mstts:express-as>
   </voice>
 
+  <voice name="zh-TW-HsiaoChenNeural">
+    分散式阻斷服務攻擊
+  </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     DDoS...
     DDoS stands for Distributed Denial of Service.
@@ -458,19 +472,10 @@
       </prosody>
     </mstts:express-as>
   </voice>
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        <lang xml:lang="zh-TW">
-          I'll be watching my logs tonight. Stay safe out there!
-        </lang>
-      </prosody>
-    </mstts:express-as>
-  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        每次看到新聞有資料外洩，通常都是什麼原因造成的？
+        Phoebe，每次看到新聞有資料外洩，通常都是什麼原因造成的？
       </prosody>
     </mstts:express-as>
   </voice>

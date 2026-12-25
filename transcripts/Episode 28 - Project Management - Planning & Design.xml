@@ -365,14 +365,6 @@
     <sub alias="O K R">OKR</sub> 是 Objectives and Key Results 的縮寫。
     工程團隊的 <sub alias="O K R">OKR</sub> 是提升部署頻率，以每週至少向正式環境發布十次來衡量。
   </voice>
-
-  <voice name="en-US-PhoebeMultilingualNeural">
-    <mstts:express-as style="cheerful">
-      <prosody rate="+10%">
-        That's all for this sprint. See you in the next iteration!
-      </prosody>
-    </mstts:express-as>
-  </voice>
   <voice name="zh-TW-HsiaoChenNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
@@ -397,7 +389,7 @@
   <voice name="en-US-PhoebeMultilingualNeural">
     <mstts:express-as style="cheerful">
       <prosody rate="+10%">
-        Exactly. Clear specs prevents rework.
+        Exactly. Clear specs prevent rework.
       </prosody>
     </mstts:express-as>
   </voice>

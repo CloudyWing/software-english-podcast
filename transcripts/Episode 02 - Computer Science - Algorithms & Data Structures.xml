@@ -56,7 +56,7 @@
     In mobile development, optimizing space complexity is often more critical than speed.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    在行動開發中，優化空間複雜度往往比速度更關鍵。
+    在行動開發中，最佳化空間複雜度往往比速度更關鍵。
   </voice>
 
   <voice name="zh-TW-HsiaoChenNeural">
@@ -140,10 +140,10 @@
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Stack...
-    A stack follows the First-In-Last-Out (<sub alias="last in first out">LIFO</sub>) principle.
+    A stack follows the Last-In-First-Out (<sub alias="last in first out">LIFO</sub>) principle.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    堆疊遵循先進後出 (<sub alias="last in first out">LIFO</sub>) 原則。
+    堆疊遵循後進先出 (<sub alias="last in first out">LIFO</sub>) 原則。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     Undo features in text editors are typically implemented using a stack.
@@ -330,7 +330,7 @@
     Dynamic Programming optimizes recursive problems by caching intermediate results.
   </voice>
   <voice name="zh-TW-HsiaoChenNeural">
-    動態規劃透過快取中間結果來優化遞迴問題。
+    動態規劃透過快取中間結果來最佳化遞迴問題。
   </voice>
   <voice name="en-US-PhoebeMultilingualNeural">
     The longest common subsequence algorithm, used in diff tools, is a classic dynamic programming problem.
